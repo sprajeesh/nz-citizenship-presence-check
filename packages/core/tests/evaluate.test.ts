@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { evaluate } from './evaluate';
-import { exampleInput } from './fixtures';
+import { evaluate } from '../src/evaluate';
+import { exampleInput } from '../src/fixtures';
 
 const trip = (left: string, returned: string) => ({ left, returned });
 

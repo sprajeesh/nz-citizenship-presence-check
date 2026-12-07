@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { addYears, fromDayNumber, toDayNumber } from './dates';
-import { evaluate } from './evaluate';
-import type { Input, Trip } from './types';
+import { addYears, fromDayNumber, toDayNumber } from '../src/dates';
+import { evaluate } from '../src/evaluate';
+import type { Input, Trip } from '../src/types';
 
 /** Small deterministic PRNG (mulberry32) so failures are reproducible. */
 function rng(seed: number) {
