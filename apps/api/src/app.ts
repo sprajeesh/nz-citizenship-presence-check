@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import type { Logger } from 'pino';
 import { loadConfig, type Config } from './config';
 import { createLogger, requestLogger } from './logger';
+import { openapi } from './openapi';
 import { errorHandler, notFound, sendProblem } from './problem';
 import { router } from './routes';
 
@@ -30,6 +31,9 @@ export function createApp(options: AppOptions = {}) {
   );
   app.use(express.json({ limit: '100kb' }));
 
+  app.get('/api/docs', (_req, res) => {
+    res.json(openapi);
+  });
   app.use('/api/v1', router);
 
   app.use(notFound);
