@@ -1,0 +1,16 @@
+{
+  "name": "@kcp/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "test:tz": "TZ=Pacific/Auckland vitest run && TZ=America/Los_Angeles vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0"
+  }
+}
