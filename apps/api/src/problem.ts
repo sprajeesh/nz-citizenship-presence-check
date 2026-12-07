@@ -1,4 +1,5 @@
 import type { NextFunction, Request, Response } from 'express';
+import type { ZodType, ZodTypeDef } from 'zod';
 
 /** RFC 7807 problem details. */
 export type Problem = {
@@ -51,4 +52,16 @@ export function errorHandler(err: unknown, _req: Request, res: Response, next: N
     return sendProblem(res, 400, 'Bad Request', { detail: 'Body is not valid JSON.' });
   }
   sendProblem(res, 500, 'Internal Server Error');
+}
+
+/** Parse a request body with a zod schema or throw a 400 problem listing each failing field. */
+export function parseBody<T>(schema: ZodType<T, ZodTypeDef, unknown>, body: unknown): T {
+  const result = schema.safeParse(body);
+  if (result.success) return result.data;
+  throw new ProblemError(
+    400,
+    'Validation Failed',
+    'The request body is invalid.',
+    result.error.issues.map((i) => ({ path: i.path.join('.'), message: i.message })),
+  );
 }
