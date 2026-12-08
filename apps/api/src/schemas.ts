@@ -6,21 +6,16 @@ const MAX_DATE = '2200-12-31';
 export const MAX_TRIPS = 100;
 export const MAX_SCAN_YEARS = 5;
 
-export const isoDate = z
-  .string()
-  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Expected an ISO date (YYYY-MM-DD)')
-  .refine((s) => {
-    try {
-      toDayNumber(s);
-      return true;
-    } catch {
-      return false;
-    }
-  }, 'Not a real calendar date')
-  .refine(
-    (s) => s >= MIN_DATE && s <= MAX_DATE,
-    `Date must be between ${MIN_DATE} and ${MAX_DATE}`,
-  );
+export const isoDate = z.string().superRefine((s, ctx) => {
+  const fail = (message: string) => ctx.addIssue({ code: 'custom', message });
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return fail('Expected an ISO date (YYYY-MM-DD)');
+  try {
+    toDayNumber(s);
+  } catch {
+    return fail('Not a real calendar date');
+  }
+  if (s < MIN_DATE || s > MAX_DATE) fail(`Date must be between ${MIN_DATE} and ${MAX_DATE}`);
+});
 
 export const tripSchema = z
   .object({

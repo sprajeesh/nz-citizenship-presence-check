@@ -6,6 +6,7 @@ import type { Logger } from 'pino';
 import { loadConfig, type Config } from './config';
 import { createLogger, requestLogger } from './logger';
 import { errorHandler, notFound, sendProblem } from './problem';
+import { router } from './routes';
 
 export type AppOptions = Partial<Config> & { logger?: Logger };
 
@@ -29,9 +30,7 @@ export function createApp(options: AppOptions = {}) {
   );
   app.use(express.json({ limit: '100kb' }));
 
-  app.get('/api/v1/health', (_req, res) => {
-    res.json({ status: 'ok' });
-  });
+  app.use('/api/v1', router);
 
   app.use(notFound);
   app.use(errorHandler);
