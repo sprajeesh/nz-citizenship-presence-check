@@ -1,1 +1,82 @@
 @import 'tailwindcss';
+
+/* Design tokens. One accent, restrained neutrals. Dark mode follows the system setting. */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --border: #d9dee6;
+  --text: #121826;
+  --muted: #4b5565;
+  --accent: #0b6b57;
+  --accent-contrast: #ffffff;
+  --ok: #0f7a4a;
+  --ok-bg: #d9f2e4;
+  --warn: #8a5a00;
+  --warn-bg: #fdecc0;
+  --bad: #a3262a;
+  --bad-bg: #f9dcdc;
+  --na: #5b6472;
+  --na-bg: #e6e9ee;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-2: #1f2630;
+    --border: #2f3846;
+    --text: #e8edf4;
+    --muted: #a6b0bf;
+    --accent: #4cc9a6;
+    --accent-contrast: #06251d;
+    --ok: #6fe0a6;
+    --ok-bg: #12382a;
+    --warn: #f2c15b;
+    --warn-bg: #3d2e0a;
+    --bad: #ff9b9e;
+    --bad-bg: #44181b;
+    --na: #a6b0bf;
+    --na-bg: #232a34;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-na: var(--na);
+  --color-na-bg: var(--na-bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
