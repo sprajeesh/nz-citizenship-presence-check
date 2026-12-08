@@ -7,10 +7,12 @@ import { DayDetail } from '@/components/DayDetail/DayDetail';
 import { EmptyState } from '@/components/EmptyState/EmptyState';
 import { Heatmap } from '@/components/Heatmap/Heatmap';
 import { Legend } from '@/components/Legend/Legend';
+import { TimelineStrip } from '@/components/TimelineStrip/TimelineStrip';
 import { VerdictCard } from '@/components/VerdictCard/VerdictCard';
 import { analyze, buildVerdict } from '@/lib/analysis';
 import { buildMonths } from '@/lib/calendar';
 import { buildDayDetail } from '@/lib/dayDetail';
+import { buildTimeline } from '@/lib/timeline';
 import { VerifyContainer } from '@/containers/VerifyContainer/VerifyContainer';
 import type { PlannerApi } from '@/containers/PlannerContainer/usePlannerState';
 
@@ -103,7 +105,10 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
       </Card>
       {shownResult ? (
         <Card title="Day detail">
-          <DayDetail view={buildDayDetail(shownResult, state.trips)} onJumpToTrip={jumpToTrip} />
+          <div className="flex flex-col gap-4">
+            <DayDetail view={buildDayDetail(shownResult, state.trips)} onJumpToTrip={jumpToTrip} />
+            <TimelineStrip timeline={buildTimeline(analysis.input, shownResult.date)} />
+          </div>
         </Card>
       ) : null}
     </>
