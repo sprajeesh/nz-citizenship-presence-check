@@ -9,9 +9,10 @@
 
 ## Possible next steps
 
-- **Cloudflare Workers deployment.** Run the Next.js app on Workers through an adapter (vinext or
-  OpenNext), with preview and production environments, security headers and Workers Logs. Check the
-  current Cloudflare documentation before choosing configuration.
+- **Security headers.** Add CSP (without `unsafe-inline` scripts, using nonces or hashes),
+  `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and HSTS, applied to both Worker
+  responses and static assets.
+- **Preview deployments.** Deploy a preview Worker per pull request.
 - **CI/CD and repository standards.** Preview deploys per pull request, Renovate or Dependabot,
   `CODEOWNERS`, commitlint, Husky and lint-staged, Playwright against the Workers preview.
 - **Web layering and enforced boundaries.** Move to `src/features/planner` and add
