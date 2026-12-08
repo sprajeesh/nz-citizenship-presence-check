@@ -14,3 +14,4 @@ export { bestDate } from './best-date';
 export { absentInterval, isAbsent, mergeIntervals, overlapDays, TripError } from './model/trips';
 export type { Interval } from './model/trips';
 export type { DateResult, Input, PeriodResult, Trip } from './model/types';
+export { inputSchema, isoDate, MAX_DATE, MAX_TRIPS, MIN_DATE, tripSchema } from './model/schemas';

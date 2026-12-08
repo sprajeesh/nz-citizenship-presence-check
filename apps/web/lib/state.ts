@@ -1,4 +1,4 @@
-import type { Trip } from '@kcp/domain';
+import { MAX_TRIPS, type Trip } from '@kcp/domain';
 import { EXAMPLE_RESIDENCE_START, EXAMPLE_TRIPS } from '@kcp/domain/testing';
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 
@@ -18,7 +18,7 @@ export type PlannerState = {
   settings: Settings;
 };
 
-export const MAX_TRIPS = 100;
+export { MAX_TRIPS };
 export const MONTH_OPTIONS = [12, 24, 36] as const;
 export const DEFAULT_SETTINGS: Settings = { strictCounting: false, buffer: 0, months: 24 };
 
