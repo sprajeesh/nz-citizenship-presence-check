@@ -34,6 +34,8 @@ npm run dev        # http://localhost:3000
 | `npm test`                           | Unit tests (domain and web)                                     |
 | `npm run test:tz -w packages/domain` | Domain tests under `Pacific/Auckland` and `America/Los_Angeles` |
 | `npm run test:e2e`                   | Playwright flows and axe accessibility checks                   |
+| `npm run preview -w apps/web`        | Build with OpenNext and run in the local Workers runtime        |
+| `npm run deploy -w apps/web`         | Build and deploy to Cloudflare (needs `wrangler login`)         |
 
 ## Folder map
 
@@ -61,5 +63,16 @@ serves the page and `GET /api/health` and never receives dates.
 - The source citations in `docs/rules.md` have not yet been verified against the Act and govt.nz.
 - The date field uses the browser's date input.
 
-See [docs/roadmap.md](docs/roadmap.md) for what may come next, including Cloudflare Workers
-deployment.
+## Deployment
+
+The app runs on Cloudflare Workers through OpenNext ([ADR 0004](docs/adr/0004-cloudflare-adapter.md)).
+CI deploys only from a push to `main` whose head commit message starts with `release:`, after lint,
+format, typecheck, tests and e2e pass. With squash merges the message is the PR title, so title the
+release PR `release: ...`.
+
+Set these repository secrets, with a GitHub environment named `production`:
+`CLOUDFLARE_API_TOKEN` (Workers edit permission) and `CLOUDFLARE_ACCOUNT_ID`. The app itself needs
+no secrets or environment variables. If it ever does, add them with `wrangler secret put`, and
+bindings in `apps/web/wrangler.jsonc`.
+
+See [docs/roadmap.md](docs/roadmap.md) for what may come next.
