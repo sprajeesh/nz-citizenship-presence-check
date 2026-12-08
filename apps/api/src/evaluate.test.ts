@@ -1,4 +1,4 @@
-import { EXAMPLE_RESIDENCE_START, EXAMPLE_TRIPS } from '@kcp/domain';
+import { EXAMPLE_RESIDENCE_START, EXAMPLE_TRIPS } from '@kcp/domain/testing';
 import pino from 'pino';
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
