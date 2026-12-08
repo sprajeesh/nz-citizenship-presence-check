@@ -15,6 +15,9 @@
     "test": "vitest run",
     "test:tz": "TZ=Pacific/Auckland vitest run && TZ=America/Los_Angeles vitest run"
   },
+  "dependencies": {
+    "zod": "^3.24.0"
+  },
   "devDependencies": {
     "vitest": "^3.0.0"
   }
