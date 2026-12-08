@@ -11,6 +11,7 @@ import { VerdictCard } from '@/components/VerdictCard/VerdictCard';
 import { analyze, buildVerdict } from '@/lib/analysis';
 import { buildMonths } from '@/lib/calendar';
 import { buildDayDetail } from '@/lib/dayDetail';
+import { VerifyContainer } from '@/containers/VerifyContainer/VerifyContainer';
 import type { PlannerApi } from '@/containers/PlannerContainer/usePlannerState';
 
 export type ResultsContainerProps = {
@@ -87,6 +88,7 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
         copied={copied}
         onCopy={copy}
       />
+      <VerifyContainer analysis={analysis} buffer={state.settings.buffer} />
       <Card title="Calendar">
         <div className="flex flex-col gap-3">
           <Legend />
