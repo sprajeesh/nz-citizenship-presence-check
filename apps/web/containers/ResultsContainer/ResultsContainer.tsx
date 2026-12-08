@@ -16,7 +16,6 @@ import { buildDayDetail } from '@/lib/dayDetail';
 import { buildPrintView } from '@/lib/printView';
 import { buildTimeline } from '@/lib/timeline';
 import { WhatIfContainer } from '@/containers/WhatIfContainer/WhatIfContainer';
-import { VerifyContainer } from '@/containers/VerifyContainer/VerifyContainer';
 import type { PlannerApi } from '@/containers/PlannerContainer/usePlannerState';
 
 export type ResultsContainerProps = {
@@ -96,7 +95,6 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
           onCopy={copy}
         />
         <WhatIfContainer planner={planner} />
-        <VerifyContainer analysis={analysis} buffer={state.settings.buffer} />
         <Card title="Calendar">
           <div className="flex flex-col gap-3">
             <Legend />
