@@ -1,6 +1,6 @@
 # Presence rules as implemented
 
-All logic lives in `packages/core`; the web app and the API import it. This page lets a reader audit
+All logic lives in `packages/domain`; the web app and the API import it. This page lets a reader audit
 that logic against the sources.
 
 ## Sources

@@ -1,2 +1,2 @@
 /** @type {import('next').NextConfig} */
-export default { transpilePackages: ['@kcp/core'], reactStrictMode: true };
+export default { transpilePackages: ['@kcp/domain'], reactStrictMode: true };

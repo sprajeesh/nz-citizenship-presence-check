@@ -1,4 +1,4 @@
-import { bestDate, evaluate, findWindows, scan } from '@kcp/core';
+import { bestDate, evaluate, findWindows, scan } from '@kcp/domain';
 import { Router } from 'express';
 import { parseBody } from './problem';
 import { evaluateBody, scanBody } from './schemas';

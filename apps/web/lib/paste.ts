@@ -1,4 +1,4 @@
-import { toDayNumber } from '@kcp/core';
+import { toDayNumber } from '@kcp/domain';
 
 export type ParsedRow = {
   /** 1-based line number in the pasted text. */

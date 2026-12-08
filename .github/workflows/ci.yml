@@ -17,7 +17,7 @@ jobs:
       - run: npm run format:check
       - run: npm run typecheck
       - run: npm test
-      - run: npm run test:tz -w packages/core
+      - run: npm run test:tz -w packages/domain
   e2e:
     runs-on: ubuntu-latest
     steps:

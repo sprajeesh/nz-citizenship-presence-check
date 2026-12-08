@@ -1,4 +1,4 @@
-import { addYears, toDayNumber } from '@kcp/core';
+import { addYears, toDayNumber } from '@kcp/domain';
 import { z } from 'zod';
 
 const MIN_DATE = '1900-01-01';
