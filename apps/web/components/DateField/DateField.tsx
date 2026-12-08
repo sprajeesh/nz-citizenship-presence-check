@@ -7,13 +7,15 @@ export type DateFieldProps = {
   value: string;
   onChange: (iso: string) => void;
   error?: string;
+  /** Mark invalid without a message (the message is shown elsewhere). */
+  invalid?: boolean;
   hideLabel?: boolean;
 };
 
 /**
  * Native date input: gives a picker and typed entry in the user's locale, and always reports ISO.
  */
-export function DateField({ label, value, onChange, error, hideLabel }: DateFieldProps) {
+export function DateField({ label, value, onChange, error, invalid, hideLabel }: DateFieldProps) {
   const id = useId();
   const errorId = `${id}-error`;
   return (
@@ -26,11 +28,11 @@ export function DateField({ label, value, onChange, error, hideLabel }: DateFiel
         type="date"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        aria-invalid={error ? true : undefined}
+        aria-invalid={error || invalid ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         className={cn(
           'min-h-10 rounded-lg border bg-surface px-3 text-sm',
-          error ? 'border-bad' : 'border-border',
+          error || invalid ? 'border-bad' : 'border-border',
         )}
       />
       {error ? (
