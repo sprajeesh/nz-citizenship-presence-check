@@ -1,4 +1,4 @@
-import { toDayNumber, type DayNumber } from './dates';
+import { toDayNumber, type DayNumber } from '../calendar/dates';
 import type { Trip } from './types';
 
 /** Half-open range of day numbers: `start` inclusive, `end` exclusive. */

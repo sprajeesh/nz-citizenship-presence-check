@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { exampleInput } from '../src/fixtures';
-import { bestDate, findWindows, nextEligible, scan } from '../src/scan';
-import type { DateResult } from '../src/types';
+import { exampleInput } from '../src/testing/fixtures';
+import { bestDate } from '../src/best-date';
+import { nextEligible, scan } from '../src/scan';
+import { findWindows } from '../src/windows';
+import type { DateResult } from '../src/model/types';
 
 const input = exampleInput({ left: '2026-11-25', returned: '2027-03-25' });
 
