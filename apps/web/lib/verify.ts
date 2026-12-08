@@ -1,4 +1,4 @@
-import type { DateResult } from '@kcp/core';
+import type { DateResult } from '@kcp/domain';
 import type { Analysis } from './analysis';
 
 export type ServerScan = {

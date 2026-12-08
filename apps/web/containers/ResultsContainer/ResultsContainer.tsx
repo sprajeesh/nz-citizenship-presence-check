@@ -1,6 +1,6 @@
 'use client';
 
-import { fromDayNumber, toDayNumber } from '@kcp/core';
+import { fromDayNumber, toDayNumber } from '@kcp/domain';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Card } from '@/components/Card/Card';
 import { DayDetail } from '@/components/DayDetail/DayDetail';

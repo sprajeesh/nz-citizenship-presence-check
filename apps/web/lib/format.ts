@@ -1,4 +1,4 @@
-import { toDayNumber } from '@kcp/core';
+import { toDayNumber } from '@kcp/domain';
 
 const UTC = 'UTC';
 const FORMATS = {

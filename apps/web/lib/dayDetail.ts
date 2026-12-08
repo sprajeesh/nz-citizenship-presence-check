@@ -4,7 +4,7 @@ import {
   toDayNumber,
   fromDayNumber,
   type DateResult,
-} from '@kcp/core';
+} from '@kcp/domain';
 import { formatDate, plural } from './format';
 import type { TripDraft } from './state';
 

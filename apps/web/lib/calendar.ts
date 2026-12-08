@@ -1,4 +1,4 @@
-import { toDayNumber } from '@kcp/core';
+import { toDayNumber } from '@kcp/domain';
 import { formatDate } from './format';
 import type { CellModel } from './analysis';
 

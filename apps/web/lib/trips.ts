@@ -1,4 +1,4 @@
-import { toDayNumber } from '@kcp/core';
+import { toDayNumber } from '@kcp/domain';
 import type { TripDraft } from './state';
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;

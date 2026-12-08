@@ -7,7 +7,7 @@ import {
   toDayNumber,
   type DateResult,
   type Input,
-} from '@kcp/core';
+} from '@kcp/domain';
 import { formatDate, plural } from './format';
 import { validTrips, type PlannerState } from './state';
 

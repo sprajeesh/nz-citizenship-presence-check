@@ -7,7 +7,7 @@ import {
   toDayNumber,
   type Input,
   type Interval,
-} from '@kcp/core';
+} from '@kcp/domain';
 import { formatDate, plural } from './format';
 
 export type Segment = {

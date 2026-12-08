@@ -1,4 +1,4 @@
-import { EXAMPLE_RESIDENCE_START, EXAMPLE_TRIPS, type Trip } from '@kcp/core';
+import { EXAMPLE_RESIDENCE_START, EXAMPLE_TRIPS, type Trip } from '@kcp/domain';
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 
 /** A trip row as edited: dates may be empty while the user is typing. */
@@ -52,7 +52,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const isIsoOrEmpty = (v: unknown): v is string =>
   typeof v === 'string' && (v === '' || ISO.test(v));
 
-/** Trips that are complete and in order, ready for `@kcp/core`. */
+/** Trips that are complete and in order, ready for `@kcp/domain`. */
 export function validTrips(trips: TripDraft[]): Trip[] {
   return trips
     .filter((t) => ISO.test(t.left) && ISO.test(t.returned) && t.returned >= t.left)

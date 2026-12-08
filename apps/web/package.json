@@ -11,7 +11,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@kcp/core": "*",
+    "@kcp/domain": "*",
     "clsx": "^2.1.1",
     "lucide-react": "^0.460.0",
     "lz-string": "^1.5.0",

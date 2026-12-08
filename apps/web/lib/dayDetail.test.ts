@@ -1,4 +1,4 @@
-import { evaluate } from '@kcp/core';
+import { evaluate } from '@kcp/domain';
 import { describe, expect, it } from 'vitest';
 import { buildDayDetail } from './dayDetail';
 import { exampleState, validTrips } from './state';
