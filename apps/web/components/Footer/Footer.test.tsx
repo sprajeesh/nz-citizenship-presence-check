@@ -1,0 +1,13 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { Footer } from './Footer';
+
+describe('Footer', () => {
+  it('carries the disclaimer', () => {
+    render(<Footer />);
+    const note = screen.getByRole('contentinfo');
+    expect(note).toHaveTextContent('not legal advice or an official assessment');
+    expect(note).toHaveTextContent('citizenship test is planned for late 2027');
+    expect(note).toHaveTextContent('Immigration New Zealand');
+  });
+});
