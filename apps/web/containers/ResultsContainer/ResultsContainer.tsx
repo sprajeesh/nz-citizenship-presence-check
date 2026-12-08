@@ -7,11 +7,13 @@ import { DayDetail } from '@/components/DayDetail/DayDetail';
 import { EmptyState } from '@/components/EmptyState/EmptyState';
 import { Heatmap } from '@/components/Heatmap/Heatmap';
 import { Legend } from '@/components/Legend/Legend';
+import { PrintSummary } from '@/components/PrintSummary/PrintSummary';
 import { TimelineStrip } from '@/components/TimelineStrip/TimelineStrip';
 import { VerdictCard } from '@/components/VerdictCard/VerdictCard';
 import { analyze, buildVerdict } from '@/lib/analysis';
 import { buildMonths } from '@/lib/calendar';
 import { buildDayDetail } from '@/lib/dayDetail';
+import { buildPrintView } from '@/lib/printView';
 import { buildTimeline } from '@/lib/timeline';
 import { WhatIfContainer } from '@/containers/WhatIfContainer/WhatIfContainer';
 import { VerifyContainer } from '@/containers/VerifyContainer/VerifyContainer';
@@ -37,7 +39,7 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
 
   if (!analysis || !verdict) {
     return (
-      <Card title="Results">
+      <Card title="Results" className="print:hidden">
         <EmptyState onLoadExample={actions.loadExample} />
       </Card>
     );
@@ -84,35 +86,41 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
 
   return (
     <>
-      <VerdictCard
-        tone={verdict.tone}
-        headline={verdict.headline}
-        detail={verdict.detail}
-        copied={copied}
-        onCopy={copy}
-      />
-      <WhatIfContainer planner={planner} />
-      <VerifyContainer analysis={analysis} buffer={state.settings.buffer} />
-      <Card title="Calendar">
-        <div className="flex flex-col gap-3">
-          <Legend />
-          <Heatmap
-            months={months}
-            selectedDate={shownDate}
-            focusDate={tabbable}
-            onSelect={select}
-            onMove={move}
-          />
-        </div>
-      </Card>
-      {shownResult ? (
-        <Card title="Day detail">
-          <div className="flex flex-col gap-4">
-            <DayDetail view={buildDayDetail(shownResult, state.trips)} onJumpToTrip={jumpToTrip} />
-            <TimelineStrip timeline={buildTimeline(analysis.input, shownResult.date)} />
+      <PrintSummary view={buildPrintView(state, analysis, verdict, today)} />
+      <div className="flex flex-col gap-4 print:hidden">
+        <VerdictCard
+          tone={verdict.tone}
+          headline={verdict.headline}
+          detail={verdict.detail}
+          copied={copied}
+          onCopy={copy}
+        />
+        <WhatIfContainer planner={planner} />
+        <VerifyContainer analysis={analysis} buffer={state.settings.buffer} />
+        <Card title="Calendar">
+          <div className="flex flex-col gap-3">
+            <Legend />
+            <Heatmap
+              months={months}
+              selectedDate={shownDate}
+              focusDate={tabbable}
+              onSelect={select}
+              onMove={move}
+            />
           </div>
         </Card>
-      ) : null}
+        {shownResult ? (
+          <Card title="Day detail">
+            <div className="flex flex-col gap-4">
+              <DayDetail
+                view={buildDayDetail(shownResult, state.trips)}
+                onJumpToTrip={jumpToTrip}
+              />
+              <TimelineStrip timeline={buildTimeline(analysis.input, shownResult.date)} />
+            </div>
+          </Card>
+        ) : null}
+      </div>
     </>
   );
 }
