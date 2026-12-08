@@ -1,0 +1,91 @@
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+import { exampleState } from '@/lib/state';
+import { writeHash } from '@/lib/storage';
+import { plannerReducer, usePlannerState } from './usePlannerState';
+
+afterEach(() => {
+  localStorage.clear();
+  window.history.replaceState(null, '', '/');
+});
+
+describe('plannerReducer', () => {
+  it('edits residence, trips and settings immutably', () => {
+    const start = exampleState();
+    const next = plannerReducer(start, { type: 'updateTrip', id: 'a', patch: { planned: true } });
+    expect(next.trips.find((t) => t.id === 'a')?.planned).toBe(true);
+    expect(start.trips.find((t) => t.id === 'a')?.planned).toBe(false);
+    expect(plannerReducer(start, { type: 'deleteTrip', id: 'a' }).trips).toHaveLength(3);
+    expect(plannerReducer(start, { type: 'settings', patch: { buffer: 5 } }).settings.buffer).toBe(
+      5,
+    );
+    expect(plannerReducer(start, { type: 'residence', value: '2020-01-01' }).residenceStart).toBe(
+      '2020-01-01',
+    );
+  });
+
+  it('stops adding trips at the cap', () => {
+    const trip = { id: 'x', left: '', returned: '', planned: false };
+    const full = {
+      ...exampleState(),
+      trips: Array.from({ length: 100 }, (_, i) => ({ ...trip, id: `t${i}` })),
+    };
+    expect(plannerReducer(full, { type: 'addTrip', trip }).trips).toHaveLength(100);
+  });
+});
+
+describe('usePlannerState', () => {
+  it('starts empty and hydrates from the URL hash', () => {
+    writeHash(exampleState());
+    const { result } = renderHook(() => usePlannerState());
+    expect(result.current.hydrated).toBe(true);
+    expect(result.current.state).toEqual(exampleState());
+  });
+
+  it('mirrors changes into the URL hash', () => {
+    const { result } = renderHook(() => usePlannerState());
+    act(() => result.current.actions.loadExample());
+    expect(window.location.hash.length).toBeGreaterThan(10);
+    act(() => result.current.actions.setResidenceStart('2020-02-02'));
+    expect(result.current.state.residenceStart).toBe('2020-02-02');
+  });
+
+  it('adds a blank trip', () => {
+    const { result } = renderHook(() => usePlannerState());
+    act(() => result.current.actions.addTrip());
+    expect(result.current.state.trips).toHaveLength(1);
+    expect(result.current.state.trips[0]).toMatchObject({ left: '', returned: '', planned: false });
+  });
+
+  it('does not touch localStorage unless remembering is switched on', () => {
+    const { result } = renderHook(() => usePlannerState());
+    act(() => result.current.actions.loadExample());
+    expect(localStorage.length).toBe(0);
+    act(() => result.current.setRemember(true));
+    expect(localStorage.getItem('kcp:state')).not.toBeNull();
+    act(() => result.current.setRemember(false));
+    expect(localStorage.length).toBe(0);
+  });
+
+  it('restores remembered state on a later visit', () => {
+    const first = renderHook(() => usePlannerState());
+    act(() => first.result.current.actions.loadExample());
+    act(() => first.result.current.setRemember(true));
+    first.unmount();
+    window.history.replaceState(null, '', '/');
+    const second = renderHook(() => usePlannerState());
+    expect(second.result.current.state).toEqual(exampleState());
+    expect(second.result.current.remember).toBe(true);
+  });
+
+  it('reset clears state, hash and storage', () => {
+    const { result } = renderHook(() => usePlannerState());
+    act(() => result.current.actions.loadExample());
+    act(() => result.current.setRemember(true));
+    act(() => result.current.actions.reset());
+    expect(result.current.state.trips).toEqual([]);
+    expect(result.current.remember).toBe(false);
+    expect(window.location.hash).toBe('');
+    expect(localStorage.length).toBe(0);
+  });
+});
