@@ -24,4 +24,9 @@ describe('DateField', () => {
     render(<DateField label="Left" value="" onChange={() => {}} error="Required" />);
     expect(screen.getByLabelText('Left')).toHaveAccessibleDescription('Required');
   });
+
+  it('can be marked invalid without a message', () => {
+    render(<DateField label="Left" value="" onChange={() => {}} invalid />);
+    expect(screen.getByLabelText('Left')).toBeInvalid();
+  });
 });
