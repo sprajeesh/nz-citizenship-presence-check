@@ -3,3 +3,5 @@ dist
 .next
 coverage
 package-lock.json
+.open-next
+.wrangler
