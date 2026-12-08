@@ -13,6 +13,7 @@ import { analyze, buildVerdict } from '@/lib/analysis';
 import { buildMonths } from '@/lib/calendar';
 import { buildDayDetail } from '@/lib/dayDetail';
 import { buildTimeline } from '@/lib/timeline';
+import { WhatIfContainer } from '@/containers/WhatIfContainer/WhatIfContainer';
 import { VerifyContainer } from '@/containers/VerifyContainer/VerifyContainer';
 import type { PlannerApi } from '@/containers/PlannerContainer/usePlannerState';
 
@@ -90,6 +91,7 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
         copied={copied}
         onCopy={copy}
       />
+      <WhatIfContainer planner={planner} />
       <VerifyContainer analysis={analysis} buffer={state.settings.buffer} />
       <Card title="Calendar">
         <div className="flex flex-col gap-3">
