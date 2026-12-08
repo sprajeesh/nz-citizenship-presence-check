@@ -1,4 +1,5 @@
-import { EXAMPLE_RESIDENCE_START, EXAMPLE_TRIPS, type Trip } from '@kcp/domain';
+import type { Trip } from '@kcp/domain';
+import { EXAMPLE_RESIDENCE_START, EXAMPLE_TRIPS } from '@kcp/domain/testing';
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 
 /** A trip row as edited: dates may be empty while the user is typing. */
