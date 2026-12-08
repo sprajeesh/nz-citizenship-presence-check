@@ -5,7 +5,7 @@ export function Footer() {
         Planning aid only. This is not legal advice or an official assessment. The rules may change
         (a citizenship test is planned for late 2027). Confirm with Immigration New Zealand or the
         Department of Internal Affairs before you apply. Your dates stay in your browser and are
-        never sent anywhere unless you press &quot;Verify on server&quot;.
+        never sent to a server.
       </p>
     </footer>
   );
