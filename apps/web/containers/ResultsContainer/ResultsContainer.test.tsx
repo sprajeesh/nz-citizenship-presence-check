@@ -79,6 +79,15 @@ describe('ResultsContainer', () => {
     expect(await screen.findByRole('button', { name: 'Copied' })).toBeInTheDocument();
   });
 
+  it('draws the five-year timeline for the selected date', async () => {
+    await loaded();
+    expect(
+      screen.getByRole('img', { name: /^Five years to 12 May 2027: 4 absences/ }),
+    ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: /^14 June 2027/ }));
+    expect(screen.getByRole('img', { name: /^Five years to 14 June 2027/ })).toBeInTheDocument();
+  });
+
   it('marks the 28-day abroad stretch as unavailable', async () => {
     await loaded();
     const abroad = screen.getByRole('button', {
