@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addYears, fromDayNumber, toDayNumber } from '../src/dates';
+import { addYears, fromDayNumber, toDayNumber } from '../../src/calendar/dates';
 
 describe('toDayNumber / fromDayNumber', () => {
   it('maps the epoch to 0', () => {

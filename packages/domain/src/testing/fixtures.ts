@@ -1,4 +1,4 @@
-import type { Input, Trip } from './types';
+import type { Input, Trip } from '../model/types';
 
 /** Section 4 fixtures: residence start 2019-04-05 plus three past trips. */
 export const EXAMPLE_RESIDENCE_START = '2019-04-05';

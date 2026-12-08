@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { toDayNumber as d } from '../src/dates';
-import { absentInterval, isAbsent, mergeIntervals, overlapDays, TripError } from '../src/trips';
+import { toDayNumber as d } from '../../src/calendar/dates';
+import {
+  absentInterval,
+  isAbsent,
+  mergeIntervals,
+  overlapDays,
+  TripError,
+} from '../../src/model/trips';
 
 const trip = (left: string, returned: string) => ({ id: 't', left, returned });
 

@@ -3,10 +3,16 @@ import {
   PERIOD_COUNT,
   REQUIRED_DAYS_PER_PERIOD,
   REQUIRED_DAYS_TOTAL,
-} from './constants';
-import { addYears, fromDayNumber, toDayNumber, type DayNumber } from './dates';
-import { absentInterval, isAbsent, mergeIntervals, overlapDays, type Interval } from './trips';
-import type { DateResult, Input, PeriodResult } from './types';
+} from './rules/constants';
+import { addYears, fromDayNumber, toDayNumber, type DayNumber } from './calendar/dates';
+import {
+  absentInterval,
+  isAbsent,
+  mergeIntervals,
+  overlapDays,
+  type Interval,
+} from './model/trips';
+import type { DateResult, Input, PeriodResult } from './model/types';
 
 /** Input parsed and validated once, so scanning many dates does not repeat the work. */
 export type Prepared = {
