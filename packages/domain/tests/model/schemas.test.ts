@@ -64,8 +64,8 @@ describe('inputSchema', () => {
     expect(inputSchema.safeParse({ ...input, extra: 1 }).success).toBe(false);
   });
 
-  it('parses to the hand-written domain types', () => {
-    expectTypeOf<z.infer<typeof inputSchema>>().toMatchTypeOf<Input>();
-    expectTypeOf<z.infer<typeof tripSchema>>().toMatchTypeOf<Trip>();
+  it('accepts every value of the hand-written domain types', () => {
+    expectTypeOf<Input>().toMatchTypeOf<z.infer<typeof inputSchema>>();
+    expectTypeOf<Trip>().toMatchTypeOf<z.infer<typeof tripSchema>>();
   });
 });
