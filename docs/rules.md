@@ -1,9 +1,12 @@
 # Presence rules as implemented
 
-All logic lives in `packages/domain`; the web app and the API import it. This page lets a reader audit
-that logic against the sources.
+All logic lives in `packages/domain` (`@kcp/domain`), which the web app imports. This page lets a
+reader audit that logic against the sources.
 
 ## Sources
+
+> The citations below were written from memory and have not been checked against the primary
+> sources. Verify them before relying on this page.
 
 - Citizenship Act 1977, section 8 (citizenship by grant: residence and presence requirements).
 - govt.nz, "Presence requirements for citizenship by grant" and the self-check tool:
@@ -26,7 +29,7 @@ For an application date `D`:
    least **1,350** days.
 4. `margin = min(lowestPeriod − 240, total − 1350)`. Eligible means `margin ≥ 0`.
 
-Constants: `REQUIRED_DAYS_PER_PERIOD`, `REQUIRED_DAYS_TOTAL` in `src/constants.ts`.
+Constants: `REQUIRED_DAYS_PER_PERIOD`, `REQUIRED_DAYS_TOTAL` in `src/rules/constants.ts`.
 
 ## Counting days
 
@@ -43,7 +46,7 @@ Constants: `REQUIRED_DAYS_PER_PERIOD`, `REQUIRED_DAYS_TOTAL` in `src/constants.t
 
 ## Dates
 
-- Dates are integer UTC day numbers (`src/dates.ts`); ISO `YYYY-MM-DD` is parsed and formatted only
+- Dates are integer UTC day numbers (`src/calendar/dates.ts`); ISO `YYYY-MM-DD` is parsed and formatted only
   at the edges, so results do not depend on the machine's time zone (CI runs the suite under
   `Pacific/Auckland` and `America/Los_Angeles`).
 - Subtracting a year from 29 February gives 28 February.
@@ -56,6 +59,9 @@ Constants: `REQUIRED_DAYS_PER_PERIOD`, `REQUIRED_DAYS_TOTAL` in `src/constants.t
 
 ## Choosing dates
 
+`findWindows` is in `src/windows.ts`, `bestDate` in `src/best-date.ts`, `nextEligible` in `src/scan.ts`.
+The web app's verdict follows the earliest window (ADR 0007).
+
 - `findWindows`: runs of consecutive eligible dates with `margin ≥ minMargin`.
 - `bestDate`: highest margin; among ties, the middle date of the longest run of tied dates (earliest
   run if equal), keeping the choice away from window edges.
@@ -65,5 +71,5 @@ Constants: `REQUIRED_DAYS_PER_PERIOD`, `REQUIRED_DAYS_TOTAL` in `src/constants.t
 
 Residence start 2019-04-05, trips 2022-03-12→2022-05-21, 2023-02-07→2023-08-14,
 2025-08-16→2025-10-07, plus a planned trip 2026-11-25→2027-03-25. The window is 2027-04-10 to
-2027-06-13 (margin 6 at best, centred on 2027-05-12). See `src/evaluate.test.ts` and
-`src/scan.test.ts`.
+2027-06-13 (margin 6 at best, centred on 2027-05-12). See `tests/evaluate.test.ts` and
+`tests/scan.test.ts` in the domain package.
