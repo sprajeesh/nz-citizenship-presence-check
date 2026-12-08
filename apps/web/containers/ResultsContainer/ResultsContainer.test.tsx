@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ResultsContainer } from './ResultsContainer';
@@ -86,6 +86,15 @@ describe('ResultsContainer', () => {
     ).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /^14 June 2027/ }));
     expect(screen.getByRole('img', { name: /^Five years to 14 June 2027/ })).toBeInTheDocument();
+  });
+
+  it('dragging the planned trip moves the window', async () => {
+    await loaded();
+    const slider = screen.getByRole('slider', { name: /^Trip 4/ });
+    fireEvent.change(slider, { target: { value: '20' } });
+    expect(screen.getByRole('status')).not.toHaveTextContent('10 Apr to 13 Jun 2027');
+    fireEvent.change(slider, { target: { value: '0' } });
+    expect(screen.getByRole('status')).toHaveTextContent('10 Apr to 13 Jun 2027');
   });
 
   it('marks the 28-day abroad stretch as unavailable', async () => {
