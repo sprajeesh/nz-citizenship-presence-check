@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "kiwi-citizen-planner",
+  "main": ".open-next/worker.js",
+  // Must be 2024-09-23 or later for OpenNext; keep at or before the installed workerd release.
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets",
+  },
+  // Workers Logs. The app logs nothing about user input.
+  "observability": { "enabled": true },
+}
