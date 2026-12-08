@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PlannerContainer } from './PlannerContainer';
 
 afterEach(() => {
@@ -40,6 +40,13 @@ describe('PlannerContainer', () => {
     window.history.replaceState(null, '', `/${hash}`);
     render(<PlannerContainer today="2026-12-08" />);
     expect(screen.getByRole('status')).toHaveTextContent('10 Apr to 13 Jun 2027');
+  });
+
+  it('prints via the browser', async () => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {});
+    render(<PlannerContainer today="2026-12-08" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Print summary' }));
+    expect(print).toHaveBeenCalledOnce();
   });
 
   it('reset clears everything', async () => {

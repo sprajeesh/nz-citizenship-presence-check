@@ -14,4 +14,11 @@ describe('PlannerLayout', () => {
     expect(within(screen.getByTestId('results-column')).getByText('out')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Reset' })).toBeInTheDocument();
   });
+
+  it('hides the chrome and inputs when printing', () => {
+    render(<PlannerLayout inputs={<p>in</p>} results={<p>out</p>} />);
+    expect(screen.getByRole('banner').className).toContain('print:hidden');
+    expect(screen.getByTestId('inputs-column').className).toContain('print:hidden');
+    expect(screen.getByTestId('results-column').className).not.toContain('print:hidden');
+  });
 });

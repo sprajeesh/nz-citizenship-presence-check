@@ -97,6 +97,13 @@ describe('ResultsContainer', () => {
     expect(screen.getByRole('status')).toHaveTextContent('10 Apr to 13 Jun 2027');
   });
 
+  it('includes a print-only summary of the same result', async () => {
+    await loaded();
+    const doc = screen.getByLabelText('Printable summary', { selector: 'article' });
+    expect(doc).toHaveTextContent('You can apply from 10 Apr to 13 Jun 2027');
+    expect(doc).toHaveTextContent('Days in New Zealand if you apply on 12 May 2027');
+  });
+
   it('marks the 28-day abroad stretch as unavailable', async () => {
     await loaded();
     const abroad = screen.getByRole('button', {

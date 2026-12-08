@@ -1,6 +1,6 @@
 'use client';
 
-import { Trash2 } from 'lucide-react';
+import { Printer, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/Button/Button';
 import { PlannerLayout } from '@/components/PlannerLayout/PlannerLayout';
@@ -22,9 +22,14 @@ export function PlannerContainer({ today }: PlannerContainerProps) {
   return (
     <PlannerLayout
       actions={
-        <Button variant="ghost" icon={<Trash2 size={16} />} onClick={planner.actions.reset}>
-          Reset and clear data
-        </Button>
+        <div className="flex flex-wrap justify-end gap-2">
+          <Button variant="ghost" icon={<Printer size={16} />} onClick={() => window.print()}>
+            Print summary
+          </Button>
+          <Button variant="ghost" icon={<Trash2 size={16} />} onClick={planner.actions.reset}>
+            Reset and clear data
+          </Button>
+        </div>
       }
       inputs={<InputsContainer planner={planner} />}
       results={<ResultsContainer planner={planner} today={now} />}
