@@ -24,6 +24,22 @@ describe('plannerReducer', () => {
     );
   });
 
+  it('appends imported trips and respects the cap', () => {
+    const start = exampleState();
+    const next = plannerReducer(start, {
+      type: 'addTrips',
+      trips: [{ id: 'n1', left: '2020-01-01', returned: '2020-01-05', planned: false }],
+    });
+    expect(next.trips).toHaveLength(5);
+    const many = Array.from({ length: 150 }, (_, i) => ({
+      id: `m${i}`,
+      left: '',
+      returned: '',
+      planned: false,
+    }));
+    expect(plannerReducer(start, { type: 'addTrips', trips: many }).trips).toHaveLength(100);
+  });
+
   it('stops adding trips at the cap', () => {
     const trip = { id: 'x', left: '', returned: '', planned: false };
     const full = {

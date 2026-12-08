@@ -51,6 +51,16 @@ describe('InputsContainer', () => {
     expect(screen.getAllByText('Overlaps another trip.')).toHaveLength(2);
   });
 
+  it('imports pasted trips into the list', async () => {
+    render(<Harness />);
+    await userEvent.click(screen.getByRole('button', { name: 'Paste trips' }));
+    await userEvent.click(screen.getByLabelText(/One trip per line/));
+    await userEvent.paste('12 Mar 2022, 21 May 2022');
+    await userEvent.click(screen.getByRole('button', { name: 'Import 1 trip' }));
+    expect(screen.getByTestId('count')).toHaveTextContent('1');
+    expect(screen.getByLabelText('Trip 1 left')).toHaveValue('2022-03-12');
+  });
+
   it('remembers on this device only when asked', async () => {
     render(<Harness />);
     await userEvent.click(screen.getByRole('button', { name: 'Load example' }));

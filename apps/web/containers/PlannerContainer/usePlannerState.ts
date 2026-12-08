@@ -23,6 +23,7 @@ type Action =
   | { type: 'replace'; state: PlannerState }
   | { type: 'residence'; value: string }
   | { type: 'addTrip'; trip: TripDraft }
+  | { type: 'addTrips'; trips: TripDraft[] }
   | { type: 'updateTrip'; id: string; patch: Partial<Omit<TripDraft, 'id'>> }
   | { type: 'deleteTrip'; id: string }
   | { type: 'settings'; patch: Partial<Settings> };
@@ -37,6 +38,8 @@ export function plannerReducer(state: PlannerState, action: Action): PlannerStat
       return state.trips.length >= MAX_TRIPS
         ? state
         : { ...state, trips: [...state.trips, action.trip] };
+    case 'addTrips':
+      return { ...state, trips: [...state.trips, ...action.trips].slice(0, MAX_TRIPS) };
     case 'updateTrip':
       return {
         ...state,
@@ -86,6 +89,11 @@ export function usePlannerState() {
     () => ({
       setResidenceStart: (value: string) => dispatch({ type: 'residence', value }),
       addTrip: () => dispatch({ type: 'addTrip', trip: newTrip() }),
+      addTrips: (rows: Array<{ left: string; returned: string }>) =>
+        dispatch({
+          type: 'addTrips',
+          trips: rows.map((r) => ({ ...newTrip(), left: r.left, returned: r.returned })),
+        }),
       updateTrip: (id: string, patch: Partial<Omit<TripDraft, 'id'>>) =>
         dispatch({ type: 'updateTrip', id, patch }),
       deleteTrip: (id: string) => dispatch({ type: 'deleteTrip', id }),
