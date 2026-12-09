@@ -66,7 +66,8 @@ serves the page and `GET /api/health` and never receives dates.
 ## Deployment
 
 The app runs on Cloudflare Workers through OpenNext ([ADR 0004](docs/adr/0004-cloudflare-adapter.md)).
-CI deploys only from a push to `main` whose head commit message starts with `release:`, after lint,
+CI deploys only from a push to `main` whose head commit message starts with `release:` or
+`chore(main): release ` (release-please's merge), after lint,
 format, typecheck, tests and e2e pass. With squash merges the message is the PR title, so title the
 release PR `release: ...`.
 
@@ -74,6 +75,9 @@ Set these repository secrets, with a GitHub environment named `production`:
 `CLOUDFLARE_API_TOKEN` (Workers edit permission) and `CLOUDFLARE_ACCOUNT_ID`. The app itself needs
 no secrets or environment variables. If it ever does, add them with `wrangler secret put`, and
 bindings in `apps/web/wrangler.jsonc`.
+
+Releases and tags for the web app and the domain package are handled by release-please; see
+[docs/releasing.md](docs/releasing.md).
 
 Security headers, including a per-request nonce CSP, are set by `apps/web/middleware.ts`
 ([ADR 0008](docs/adr/0008-security-headers.md)).
