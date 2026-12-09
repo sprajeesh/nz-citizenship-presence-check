@@ -9,9 +9,6 @@
 
 ## Possible next steps
 
-- **Security headers.** Add CSP (without `unsafe-inline` scripts, using nonces or hashes),
-  `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and HSTS, applied to both Worker
-  responses and static assets.
 - **Preview deployments.** Deploy a preview Worker per pull request.
 - **CI/CD and repository standards.** Preview deploys per pull request, Renovate or Dependabot,
   `CODEOWNERS`, commitlint, Husky and lint-staged, Playwright against the Workers preview.
