@@ -37,8 +37,8 @@ jobs:
           path: apps/web/playwright-report
 
   # Deploy to Cloudflare Workers (OpenNext). Runs only for a push to main whose head commit message
-  # starts with "release:", and only after verify and e2e pass. With squash merges the head commit
-  # message is the PR title, so title the release PR "release: ...".
+  # starts with "release:" or is release-please's own "chore(main): release ..." merge, and only
+  # after verify and e2e pass. With squash merges the head commit message is the PR title.
   # Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (environment:
   # production). The app itself needs no secrets.
   deploy:
@@ -47,7 +47,8 @@ jobs:
     if: |
       github.event_name == 'push' &&
       github.ref == 'refs/heads/main' &&
-      startsWith(github.event.head_commit.message, 'release:')
+      (startsWith(github.event.head_commit.message, 'release:') ||
+       startsWith(github.event.head_commit.message, 'chore(main): release '))
     runs-on: ubuntu-latest
     environment: production
     concurrency:
