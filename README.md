@@ -37,6 +37,9 @@ npm run dev        # http://localhost:3000
 | `npm run preview -w apps/web`        | Build with OpenNext and run in the local Workers runtime        |
 | `npm run deploy -w apps/web`         | Build and deploy to Cloudflare (needs `wrangler login`)         |
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute and [docs/releasing.md](docs/releasing.md)
+for how a release reaches production.
+
 ## Folder map
 
 ```
