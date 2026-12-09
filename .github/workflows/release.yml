@@ -1,0 +1,43 @@
+name: Release Please
+
+on:
+  workflow_run:
+    workflows: ['CI']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  # Refreshes the per-component version-bump and changelog PRs, or tags and creates the GitHub
+  # Release when a pending PR was just merged. Gated like the deploy job: a "release:" commit
+  # opens or updates the PRs, and release-please's own merge commit ("chore(main): release ...")
+  # lets the second run cut the release.
+  release-please:
+    name: Update release PRs
+    runs-on: ubuntu-latest
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+        (startsWith(github.event.workflow_run.head_commit.message, 'release:') ||
+          startsWith(github.event.workflow_run.head_commit.message, 'chore(main): release ')))
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release Please
+        id: release
+        uses: googleapis/release-please-action@v4
+        with:
+          # RELEASE_PLEASE_TOKEN must be a personal access token, not GITHUB_TOKEN, which cannot
+          # trigger the CI run on the release PR. Scopes: Contents (read and write), Pull requests
+          # (read and write), Actions (read).
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
+          target-branch: main
+          config-file: .release-please-config.json
+          manifest-file: .release-please-manifest.json
+      - name: Show the outputs
+        run: echo "$RELEASE_OUTPUT"
+        env:
+          RELEASE_OUTPUT: ${{ toJson(steps.release.outputs) }}
