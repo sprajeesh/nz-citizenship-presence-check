@@ -75,4 +75,7 @@ Set these repository secrets, with a GitHub environment named `production`:
 no secrets or environment variables. If it ever does, add them with `wrangler secret put`, and
 bindings in `apps/web/wrangler.jsonc`.
 
+Security headers, including a per-request nonce CSP, are set by `apps/web/middleware.ts`
+([ADR 0008](docs/adr/0008-security-headers.md)).
+
 See [docs/roadmap.md](docs/roadmap.md) for what may come next.

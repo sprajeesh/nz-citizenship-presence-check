@@ -23,5 +23,5 @@ Workers Logs is enabled in `wrangler.jsonc`.
   was written, so the observability setting and the choice of compatibility date (2026-12-01) are
   not checked against it. Re-check them before relying on them.
 - vinext was not evaluated. Switching later means replacing the adapter files only.
-- Security headers (CSP, HSTS and so on) are not yet configured. `next.config` headers do not apply
-  to static assets on Workers, so a complete set needs a Worker-level approach. See the roadmap.
+- Security headers are covered in ADR 0008. `next.config` headers do not apply to static assets on
+  Workers, so a middleware and a `_headers` file are both used.
