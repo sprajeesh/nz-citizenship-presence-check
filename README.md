@@ -16,7 +16,7 @@ safest date inside it. Details and sources: [docs/rules.md](docs/rules.md).
 
 ## Quick start
 
-Requires Node 20 (see `.nvmrc`).
+Requires Node 24 (see `.nvmrc`).
 
 ```bash
 npm install
