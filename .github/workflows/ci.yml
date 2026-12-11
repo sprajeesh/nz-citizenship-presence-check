@@ -50,14 +50,14 @@ jobs:
         uses: snyk/actions/node@master
         with:
           command: code test
-          args: --all-projects --severity-threshold=high
+          args: --all-projects --severity-threshold=medium
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
       - name: Test dependencies for vulnerabilities
         uses: snyk/actions/node@master
         with:
           command: test
-          args: --all-projects --severity-threshold=high
+          args: --all-projects --severity-threshold=medium
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
