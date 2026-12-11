@@ -35,6 +35,31 @@ jobs:
         with:
           name: playwright-report
           path: apps/web/playwright-report
+  security-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Install Snyk CLI
+        uses: snyk/actions/setup@9adf32b1121593767fc3c057af55b55db032dc04 # v1.0.0
+      - name: Test code for vulnerabilities
+        uses: snyk/actions/node@master
+        with:
+          command: code test
+          args: --all-projects --severity-threshold=medium
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+      - name: Test dependencies for vulnerabilities
+        uses: snyk/actions/node@master
+        with:
+          command: test
+          args: --all-projects --severity-threshold=medium
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
   # Deploy to Cloudflare Workers (OpenNext). Runs only for a push to main whose head commit message
   # starts with "release:" or is release-please's own "chore(main): release ..." merge, and only
@@ -43,7 +68,7 @@ jobs:
   # production). The app itself needs no secrets.
   deploy:
     name: Deploy to Cloudflare
-    needs: [verify, e2e]
+    needs: [verify, e2e, security-scan]
     if: |
       github.event_name == 'push' &&
       github.ref == 'refs/heads/main' &&
