@@ -68,7 +68,7 @@ jobs:
   # production). The app itself needs no secrets.
   deploy:
     name: Deploy to Cloudflare
-    needs: [verify, e2e]
+    needs: [verify, e2e, security-scan]
     if: |
       github.event_name == 'push' &&
       github.ref == 'refs/heads/main' &&
