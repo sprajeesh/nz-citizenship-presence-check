@@ -8,6 +8,10 @@ updates:
       day: monday
       timezone: Pacific/Auckland
     open-pull-requests-limit: 10
+    ignore:
+      # typescript-eslint does not yet support TypeScript 7 (peer range <6.1.0)
+      - dependency-name: 'typescript'
+        update-types: ['version-update:semver-major']
     commit-message:
       prefix: 'chore'
       prefix-development: 'chore'
