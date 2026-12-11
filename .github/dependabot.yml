@@ -9,8 +9,8 @@ updates:
       timezone: Pacific/Auckland
     open-pull-requests-limit: 10
     commit-message:
-      prefix: "chore"
-      prefix-development: "chore"
+      prefix: 'chore'
+      prefix-development: 'chore'
       include: scope
     groups:
       minor-and-patch:
@@ -25,8 +25,8 @@ updates:
       day: monday
       timezone: Pacific/Auckland
     commit-message:
-      prefix: "ci"
+      prefix: 'ci'
     groups:
       actions:
         patterns:
-          - "*"
+          - '*'
