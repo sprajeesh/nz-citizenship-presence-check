@@ -12,6 +12,12 @@ export function PrintSummary({ view }: PrintSummaryProps) {
       </p>
 
       <h2 className="mt-4 font-semibold">Result</h2>
+      <p>{view.presence.status}</p>
+      <p>
+        Earliest potential application date:{' '}
+        <strong>{view.presence.earliest ?? 'none found in the next 10 years'}</strong>
+      </p>
+      {view.presence.buffered ? <p>Buffered planning date: {view.presence.buffered}</p> : null}
       <p>{view.headline}</p>
       {view.detail ? <p>{view.detail}</p> : null}
 
@@ -40,6 +46,45 @@ export function PrintSummary({ view }: PrintSummaryProps) {
             </tr>
           ))}
         </tbody>
+      </table>
+
+      <h2 className="mt-4 font-semibold">
+        Five-year presence breakdown, counted to {view.presence.countedTo}
+      </h2>
+      <table className="mt-2 w-full border-collapse text-left">
+        <caption className="sr-only">Presence by 12-month period</caption>
+        <thead>
+          <tr>
+            <th className="border-b py-1 pr-2">Year</th>
+            <th className="border-b py-1 pr-2">Dates</th>
+            <th className="border-b py-1 pr-2">Days (240 needed)</th>
+            <th className="border-b py-1">Result</th>
+          </tr>
+        </thead>
+        <tbody>
+          {view.presence.periods.map((p) => (
+            <tr key={p.index}>
+              <td className="py-0.5 pr-2">{p.index}</td>
+              <td className="pr-2">{p.range}</td>
+              <td className="pr-2">{p.days}</td>
+              <td>{p.result}</td>
+            </tr>
+          ))}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colSpan={2} className="border-t py-1 pr-2 text-left">
+              Total ({view.presence.totalRequired.toLocaleString('en-NZ')} needed)
+            </th>
+            <td colSpan={2} className="border-t">
+              {view.presence.total} (
+              {view.presence.totalSpare >= 0
+                ? `${view.presence.totalSpare} to spare`
+                : `${-view.presence.totalSpare} short`}
+              ); {view.presence.absentTotal} days outside New Zealand
+            </td>
+          </tr>
+        </tfoot>
       </table>
 
       {view.bestDate ? (
@@ -80,6 +125,10 @@ export function PrintSummary({ view }: PrintSummaryProps) {
           </table>
         </>
       ) : null}
+
+      <h2 className="mt-4 font-semibold">Assumptions and disclaimer</h2>
+      <p>{view.disclaimer}</p>
+      <p>Official guidance: {view.officialUrl}</p>
     </article>
   );
 }

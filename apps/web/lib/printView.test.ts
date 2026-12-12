@@ -1,11 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { analyze, buildVerdict } from './analysis';
+import { buildDashboard } from './dashboard';
 import { buildPrintView } from './printView';
 import { exampleState } from './state';
 
 const state = exampleState();
 const analysis = analyze(state, '2026-12-08')!;
-const view = buildPrintView(state, analysis, buildVerdict(analysis), '2026-12-08');
+const view = buildPrintView(
+  state,
+  analysis,
+  buildVerdict(analysis),
+  '2026-12-08',
+  buildDashboard(state, analysis),
+);
 
 describe('buildPrintView', () => {
   it('summarises inputs', () => {
@@ -34,6 +41,9 @@ describe('buildPrintView', () => {
 
   it('has no best date table when nothing qualifies', () => {
     const none = analyze({ ...state, trips: [], residenceStart: '2026-06-01' }, '2026-12-08')!;
-    expect(buildPrintView(state, none, buildVerdict(none), '2026-12-08').bestDate).toBeNull();
+    expect(
+      buildPrintView(state, none, buildVerdict(none), '2026-12-08', buildDashboard(state, none))
+        .bestDate,
+    ).toBeNull();
   });
 });
