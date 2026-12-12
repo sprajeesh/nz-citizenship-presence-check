@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.3.0...web@v0.4.0) (2026-12-12)
+
+
+### Features
+
+* **web:** phase 1 UI/UX visual foundation redesign ([#99](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/99)) ([141d117](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/141d1176f34ce74bbab809cb215f38160777ec2c))
+* **web:** phase 2 input experience and travel history redesign ([#100](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/100)) ([0a6ae2b](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/0a6ae2b330a24d8ecd0e778b8dc937c816080a67))
+
+
+### Bug Fixes
+
+* **web:** remove redundant date format hint ([#103](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/103)) ([bdf9ea7](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/bdf9ea7ad390a8fabe29b2b7363778d992f524a5))
+
 ## [0.3.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.2.0...web@v0.3.0) (2026-12-12)
 
 
