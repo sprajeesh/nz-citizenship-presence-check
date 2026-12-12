@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.5.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.4.0...web@v0.5.0) (2026-12-12)
+
+
+### Features
+
+* **web:** results presence dashboard ([#106](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/106)) ([34754c1](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/34754c1c2eaff82d21c63f5dd8ee655e23367943))
+
+
+### Bug Fixes
+
+* **web:** fit calendar nav at 320px and enlarge small touch targets ([#107](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/107)) ([1844995](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/1844995a75d8ded2292d0a6c7a1b00e1d4d8cb15))
+* **web:** print summary keeps rows together and includes the explanation ([#108](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/108)) ([4e596b9](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/4e596b9b8f0b6092c6441429b1bfe22e1f10836e))
+
 ## [0.4.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.3.0...web@v0.4.0) (2026-12-12)
 
 
