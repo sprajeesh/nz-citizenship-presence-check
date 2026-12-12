@@ -240,7 +240,11 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
             {shownDay ? (
               <p aria-live="polite" className="text-sm">
                 <strong>{shownDay.title}:</strong> {shownDay.statusText}{' '}
-                <span className="text-muted">Shown in the five-year breakdown above.</span>
+                <span className="text-muted">
+                  {basis === 'selected'
+                    ? 'Shown in the five-year breakdown above.'
+                    : 'Choose "Selected date" in the five-year breakdown above to see how it adds up.'}
+                </span>
               </p>
             ) : null}
           </div>

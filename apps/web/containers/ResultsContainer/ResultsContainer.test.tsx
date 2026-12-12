@@ -46,9 +46,13 @@ describe('ResultsContainer', () => {
       name: /12 May 2027, eligible, 6 days to spare, best date/,
     });
     expect(best).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/Shown in the five-year breakdown/).closest('p')).toHaveTextContent(
-      '12 May 2027: Eligible, 6 days to spare.',
-    );
+    const line = screen.getByText(/12 May 2027:/).closest('p')!;
+    expect(line).toHaveTextContent('12 May 2027: Eligible, 6 days to spare.');
+    // The breakdown is on the earliest date, so do not claim it shows this one.
+    expect(line).toHaveTextContent('Choose "Selected date"');
+    expect(line).not.toHaveTextContent('Shown in the five-year breakdown');
+    await userEvent.click(screen.getByRole('button', { name: 'Selected date' }));
+    expect(line).toHaveTextContent('Shown in the five-year breakdown above.');
   });
 
   it('selecting a failing date explains why', async () => {
