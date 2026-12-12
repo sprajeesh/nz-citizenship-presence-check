@@ -19,6 +19,7 @@ export function PlannerContainer({ today }: PlannerContainerProps) {
 
   return (
     <PlannerLayout
+      onSkipToContent={() => document.getElementById('main')?.focus()}
       inputs={<InputsContainer planner={planner} />}
       results={<ResultsContainer planner={planner} today={now} />}
     />
