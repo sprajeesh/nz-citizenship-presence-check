@@ -141,3 +141,36 @@ test('reduced motion removes dialog transitions', async ({ page }) => {
   );
   expect(ms).toBeLessThan(1);
 });
+
+for (const width of [390, 420, 480]) {
+  test(`calendar header at ${width}px: heading and four 44px nav buttons, no overlap`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await openPlanner(page);
+    await page.getByRole('button', { name: 'Load example' }).first().click();
+    const heading = page.getByRole('heading', { name: /^[A-Z][a-z]+ \d{4}$/ }).last();
+    await expect(heading).toBeVisible();
+    const boxes = [heading];
+    for (const n of ['Previous year', 'Previous month', 'Next month', 'Next year']) {
+      const b = page.getByRole('button', { name: n });
+      await expect(b).toBeVisible();
+      const box = (await b.boundingBox())!;
+      expect(box.width).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+      boxes.push(b);
+    }
+    const rects = await Promise.all(boxes.map((l) => l.boundingBox()));
+    for (let i = 0; i < rects.length; i++)
+      for (let j = i + 1; j < rects.length; j++) {
+        const a = rects[i]!;
+        const b = rects[j]!;
+        const overlap =
+          a.x < b.x + b.width &&
+          b.x < a.x + a.width &&
+          a.y < b.y + b.height &&
+          b.y < a.y + a.height;
+        expect(overlap, `${i} overlaps ${j}`).toBe(false);
+      }
+  });
+}
