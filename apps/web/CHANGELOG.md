@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.2.0...web@v0.3.0) (2026-12-12)
+
+
+### Features
+
+* create app brand and logo ([#87](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/87)) ([fd0857e](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/fd0857ec65b016392851f66e94777c58a38dbee0))
+
 ## [0.2.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.1.0...web@v0.2.0) (2026-12-09)
 
 
