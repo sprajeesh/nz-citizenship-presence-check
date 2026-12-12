@@ -56,7 +56,6 @@ export function TripRow({ trip, lengthDays, error, active, onEdit, onDelete }: T
       </div>
       <Button
         variant="ghost"
-        className="w-11 px-0"
         icon={<Pencil size={16} />}
         onClick={onEdit}
         aria-label={`Edit trip ${name}`}
@@ -64,7 +63,6 @@ export function TripRow({ trip, lengthDays, error, active, onEdit, onDelete }: T
       />
       <Button
         variant="danger"
-        className="w-11 px-0"
         icon={<Trash2 size={16} />}
         onClick={onDelete}
         aria-label={`Delete trip ${name}`}

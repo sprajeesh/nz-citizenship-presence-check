@@ -140,7 +140,7 @@ export function PresenceCalendar({
         </li>
       </ul>
 
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <div className="flex gap-1">
           <Button
             variant="secondary"
@@ -157,7 +157,10 @@ export function PresenceCalendar({
             icon={<ChevronLeft size={16} />}
           />
         </div>
-        <h3 className="text-center text-base font-semibold" aria-live="polite">
+        <h3
+          className="order-first w-full text-center text-base font-semibold min-[480px]:order-none min-[480px]:w-auto"
+          aria-live="polite"
+        >
           {month.title}
         </h3>
         <div className="flex gap-1">

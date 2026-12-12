@@ -38,7 +38,7 @@ export function WhatIfPanel({ items, range = 60, onShift, onShiftEnd }: WhatIfPa
               onPointerUp={() => onShiftEnd(item.id)}
               onKeyUp={() => onShiftEnd(item.id)}
               onBlur={() => onShiftEnd(item.id)}
-              className="accent-[var(--accent)]"
+              className="h-control w-full cursor-pointer accent-[var(--accent)]"
             />
           </div>
         );

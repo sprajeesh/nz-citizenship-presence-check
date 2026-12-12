@@ -64,7 +64,7 @@ export function SettingsPanel({ settings, onChange }: SettingsPanelProps) {
             onChange={(e) => onChange({ buffer: Number(e.target.value) })}
             aria-describedby={`${bufferId}-hint`}
             aria-valuetext={`${settings.buffer} ${settings.buffer === 1 ? 'day' : 'days'}`}
-            className="h-6 w-full cursor-pointer accent-[var(--accent)]"
+            className="h-control w-full cursor-pointer accent-[var(--accent)]"
           />
           <div className="flex justify-between text-xs text-muted" aria-hidden="true">
             <span>0 days</span>

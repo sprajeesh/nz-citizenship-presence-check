@@ -26,3 +26,18 @@ describe('Button', () => {
     expect(screen.getByRole('button')).toBeDisabled();
   });
 });
+
+describe('Button padding', () => {
+  it('pads text buttons and squares icon-only buttons', () => {
+    render(
+      <>
+        <Button>Save</Button>
+        <Button aria-label="Next" icon={<svg />} />
+      </>,
+    );
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveClass('px-4');
+    const icon = screen.getByRole('button', { name: 'Next' });
+    expect(icon).toHaveClass('w-control');
+    expect(icon).not.toHaveClass('px-4');
+  });
+});

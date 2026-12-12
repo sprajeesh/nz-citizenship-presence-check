@@ -16,7 +16,7 @@ export function HeatmapMonth({ month, selectedDate, focusDate, onSelect }: Heatm
       <h3 className="mb-1 text-sm font-semibold">{month.title}</h3>
       <div className="grid grid-cols-7 gap-1" aria-hidden="true">
         {WEEKDAYS.map((d, i) => (
-          <span key={i} className="text-center text-[10px] text-muted">
+          <span key={i} className="text-center text-xs text-muted">
             {d}
           </span>
         ))}

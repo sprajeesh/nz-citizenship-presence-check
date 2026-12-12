@@ -29,7 +29,8 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'inline-flex min-h-control items-center justify-center gap-2 rounded-control px-4 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50',
+        'inline-flex min-h-control items-center justify-center gap-2 rounded-control text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50',
+        children ? 'px-4' : 'w-control', // icon-only buttons are square, not padded text buttons
         VARIANTS[variant],
         className,
       )}
