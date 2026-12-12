@@ -1,11 +1,15 @@
+import type { Explanation } from '@/lib/explanation';
 import type { PrintView } from '@/lib/printView';
 
-export type PrintSummaryProps = { view: PrintView };
+export type PrintSummaryProps = { view: PrintView; explanation?: Explanation | null };
 
 /** One-page summary shown only when printing or saving as PDF. */
-export function PrintSummary({ view }: PrintSummaryProps) {
+export function PrintSummary({ view, explanation }: PrintSummaryProps) {
   return (
-    <article aria-label="Printable summary" className="hidden text-sm text-black print:block">
+    <article
+      aria-label="Printable summary"
+      className="kcp-print hidden text-sm text-black print:block"
+    >
       <h1 className="text-xl font-semibold">Kiwi Citizen Planner: summary</h1>
       <p className="text-xs">
         Prepared {view.generated}. Planning aid only, not an official assessment.
@@ -123,6 +127,22 @@ export function PrintSummary({ view }: PrintSummaryProps) {
               </tr>
             </tfoot>
           </table>
+        </>
+      ) : null}
+
+      {explanation?.steps.length ? (
+        <>
+          <h2 className="mt-4 font-semibold">How this was calculated</h2>
+          <ol className="mt-1 flex flex-col gap-1">
+            {explanation.steps.map((step, i) => (
+              <li key={step.id}>
+                <strong>
+                  {i + 1}. {step.title}.
+                </strong>{' '}
+                {step.body}
+              </li>
+            ))}
+          </ol>
         </>
       ) : null}
 

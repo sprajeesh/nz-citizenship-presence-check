@@ -82,9 +82,29 @@ body {
 }
 
 @media print {
+  @page {
+    margin: 15mm;
+  }
   body {
     background: #fff;
     color: #000;
+    font-size: 11pt;
+  }
+  /* Keep rows, headings and short blocks together; repeat table headers across pages. */
+  .kcp-print h1,
+  .kcp-print h2 {
+    break-after: avoid;
+  }
+  .kcp-print tr,
+  .kcp-print li,
+  .kcp-print caption {
+    break-inside: avoid;
+  }
+  .kcp-print thead {
+    display: table-header-group;
+  }
+  .kcp-print table {
+    break-inside: auto;
   }
 }
 
