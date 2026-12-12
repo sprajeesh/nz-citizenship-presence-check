@@ -24,4 +24,12 @@ describe('PresenceProgressIndicator', () => {
     );
     expect(screen.getByTestId('requirement-marker')).toHaveStyle({ left: '66.66666666666666%' });
   });
+  it('keeps the marker inside the track when the requirement fills it', () => {
+    render(
+      <PresenceProgressIndicator label="Y" value={100} required={240} tone="bad" status="short" />,
+    );
+    const marker = screen.getByTestId('requirement-marker');
+    expect(marker).toHaveStyle({ right: '0px' });
+    expect(marker.style.left).toBe('');
+  });
 });

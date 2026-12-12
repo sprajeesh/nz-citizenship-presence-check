@@ -63,7 +63,11 @@ export function PresenceProgressIndicator({
           aria-hidden="true"
           data-testid="requirement-marker"
           className="absolute inset-y-0 w-0.5 bg-text"
-          style={{ left: `${Math.min(100, (required / full) * 100)}%` }}
+          style={
+            required >= full
+              ? { right: 0 } // keep the marker inside the track when the requirement is the full width
+              : { left: `${(required / full) * 100}%` }
+          }
         />
       </div>
     </div>
