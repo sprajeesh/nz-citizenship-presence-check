@@ -17,11 +17,11 @@ test('load the example and see the 10 Apr to 13 Jun window', async ({ page }) =>
   await expect(
     page.getByRole('button', { name: /^12 May 2027, eligible, 6 days to spare, best date/ }),
   ).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByText(/246 \/ 240 days/)).toBeVisible();
+  await expect(page.locator('p', { hasText: '12 May 2027:' })).toContainText('6 days to spare');
 
   // The day after the window fails, and the detail says why.
   await page.getByRole('button', { name: /^14 June 2027, not eligible/ }).click();
-  await expect(page.getByText(/Why this date fails: period 5 has 239 days/)).toBeVisible();
+  await expect(page.getByText(/Not met: year 5 is 1 day short of 240/)).toBeVisible();
 });
 
 test('the example survives a reload through the URL hash', async ({ page }) => {

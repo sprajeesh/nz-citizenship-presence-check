@@ -1,10 +1,10 @@
 import { ExternalLink, Sparkles } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
+import { GOVT_NZ_PRESENCE_URL } from '@/lib/links';
+
+export { GOVT_NZ_PRESENCE_URL };
 
 export type EmptyStateProps = { onLoadExample: () => void };
-
-export const GOVT_NZ_PRESENCE_URL =
-  'https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/';
 
 export function EmptyState({ onLoadExample }: EmptyStateProps) {
   return (

@@ -73,3 +73,19 @@ Residence start 2019-04-05, trips 2022-03-12→2022-05-21, 2023-02-07→2023-08-
 2025-08-16→2025-10-07, plus a planned trip 2026-11-25→2027-03-25. The window is 2027-04-10 to
 2027-06-13 (margin 6 at best, centred on 2027-05-12). See `tests/evaluate.test.ts` and
 `tests/scan.test.ts` in the domain package.
+
+## Dashboard presentation (not rules)
+
+`apps/web/lib/dashboard.ts` words and subtracts engine outputs; it decides nothing about
+eligibility. Presentation-only thresholds, which do not affect any date:
+
+- Status "approaching": today does not meet the tests but the engine's earliest date is within 90
+  days (`APPROACHING_DAYS`).
+- Amber instead of red on a progress bar: shortfall of at most 30 days (`CLOSE_SHORTFALL`).
+- "Earliest potential date" is `nextEligible(input, today, 10, 0)`; the "buffered planning date" is
+  `nextEligible(input, today, 10, buffer)`. The buffer is a minimum margin in spare days, not days
+  added to a date.
+- "What if I travel again?" runs `nextEligible` and `evaluate` on the recorded trips plus one
+  hypothetical trip held in component state only.
+- Days outside New Zealand per period are derived as `calendar days − days before residence start −
+daysPresent`; per-trip figures reuse `absentInterval` and `overlapDays`.

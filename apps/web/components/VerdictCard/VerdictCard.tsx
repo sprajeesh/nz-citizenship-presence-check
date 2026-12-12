@@ -1,13 +1,10 @@
-import { AlertTriangle, CheckCircle2, Copy, XCircle } from 'lucide-react';
-import { Button } from '@/components/Button/Button';
+import { AlertTriangle, CheckCircle2, XCircle } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 export type VerdictCardProps = {
   tone: 'ok' | 'warn' | 'bad';
   headline: string;
   detail?: string;
-  copied?: boolean;
-  onCopy: () => void;
 };
 
 const TONE = {
@@ -15,23 +12,23 @@ const TONE = {
     box: 'border-ok bg-ok-bg',
     icon: <CheckCircle2 size={20} />,
     text: 'text-ok',
-    label: 'Eligible',
+    label: 'Presence met',
   },
   warn: {
     box: 'border-warn bg-warn-bg',
     icon: <AlertTriangle size={20} />,
     text: 'text-warn',
-    label: 'Eligible, thin margin',
+    label: 'Presence met, thin margin',
   },
   bad: {
     box: 'border-bad bg-bad-bg',
     icon: <XCircle size={20} />,
     text: 'text-bad',
-    label: 'Not eligible yet',
+    label: 'Presence not met yet',
   },
 } as const;
 
-export function VerdictCard({ tone, headline, detail, copied, onCopy }: VerdictCardProps) {
+export function VerdictCard({ tone, headline, detail }: VerdictCardProps) {
   const t = TONE[tone];
   return (
     <section
@@ -46,11 +43,6 @@ export function VerdictCard({ tone, headline, detail, copied, onCopy }: VerdictC
         {headline}
       </p>
       {detail ? <p className="mt-2 text-sm text-muted">{detail}</p> : null}
-      <div className="mt-4">
-        <Button variant="secondary" icon={<Copy size={16} />} onClick={onCopy}>
-          {copied ? 'Copied' : 'Copy summary'}
-        </Button>
-      </div>
     </section>
   );
 }

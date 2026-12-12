@@ -12,6 +12,22 @@ const view: PrintView = {
   ],
   headline: 'You can apply from 10 Apr to 13 Jun 2027.',
   detail: 'Detail line.',
+  presence: {
+    earliest: '10 April 2027',
+    buffered: null,
+    countedTo: '10 April 2027 (earliest potential date)',
+    status: 'You do not yet meet the presence requirements.',
+    span: '11 Apr 2022 to 9 Apr 2027',
+    periods: [
+      { index: 1, range: '10 Apr 2026 to 9 Apr 2027', days: 240, spare: 0, result: 'Passed' },
+    ],
+    total: 1400,
+    totalRequired: 1350,
+    totalSpare: 50,
+    absentTotal: 100,
+  },
+  disclaimer: 'Planning aid only. Other requirements apply.',
+  officialUrl: 'https://example.test/official',
   bestDate: {
     date: '12 May 2027',
     total: 1460,
@@ -33,9 +49,12 @@ describe('PrintSummary', () => {
     expect(doc).toHaveTextContent('You can apply from 10 Apr to 13 Jun 2027.');
     expect(doc).toHaveTextContent('Residence visa start: 5 April 2019');
     const tables = within(doc).getAllByRole('table', { hidden: true });
-    expect(tables).toHaveLength(2);
+    expect(tables).toHaveLength(3);
     expect(tables[0]).toHaveTextContent('12 Mar 2022');
-    expect(tables[1]).toHaveTextContent('1460');
+    expect(tables[1]).toHaveTextContent('Passed');
+    expect(tables[2]).toHaveTextContent('1460');
+    expect(doc).toHaveTextContent('Earliest potential application date: 10 April 2027');
+    expect(doc).toHaveTextContent('https://example.test/official');
     expect(doc).toHaveTextContent('Days in New Zealand if you apply on 12 May 2027');
   });
 
