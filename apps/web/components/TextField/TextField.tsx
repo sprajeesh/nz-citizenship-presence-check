@@ -1,39 +1,41 @@
 import { useId, type InputHTMLAttributes } from 'react';
 import { cn } from '@/lib/cn';
+import {
+  CONTROL_CLASS,
+  FormField,
+  controlBorder,
+  describedBy,
+} from '@/components/FormField/FormField';
 
 export type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> & {
   label: string;
   value: string;
   onChange: (value: string) => void;
   error?: string;
+  hint?: string;
 };
 
-export function TextField({ label, value, onChange, error, className, ...rest }: TextFieldProps) {
+export function TextField({
+  label,
+  value,
+  onChange,
+  error,
+  hint,
+  className,
+  ...rest
+}: TextFieldProps) {
   const id = useId();
-  const errorId = `${id}-error`;
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className="text-sm font-medium">
-        {label}
-      </label>
+    <FormField id={id} label={label} hint={hint} error={error}>
       <input
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-        className={cn(
-          'min-h-10 rounded-lg border bg-surface px-3 text-sm',
-          error ? 'border-bad' : 'border-border',
-          className,
-        )}
+        aria-describedby={describedBy(id, { hint: Boolean(hint), error: Boolean(error) })}
+        className={cn(CONTROL_CLASS, controlBorder(Boolean(error)), className)}
         {...rest}
       />
-      {error ? (
-        <p id={errorId} className="text-sm text-bad">
-          {error}
-        </p>
-      ) : null}
-    </div>
+    </FormField>
   );
 }
