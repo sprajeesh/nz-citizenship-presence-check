@@ -44,7 +44,7 @@ export function HeatmapCell({ cell, selected, tabbable, onSelect }: HeatmapCellP
       aria-label={notes ? `${cell.label}, ${notes}` : cell.label}
       onClick={() => onSelect(cell.date)}
       className={cn(
-        'relative flex aspect-square motion-safe:transition-colors motion-safe:duration-300 min-h-9 flex-col items-center justify-center rounded-md border text-[11px] leading-none',
+        'relative flex aspect-square motion-safe:transition-colors motion-safe:duration-300 min-h-9 flex-col items-center justify-center rounded-md border text-xs leading-none',
         STYLE[cell.status],
         cell.isToday && 'outline outline-2 outline-offset-1 outline-text',
         selected && 'ring-2 ring-accent ring-offset-1',

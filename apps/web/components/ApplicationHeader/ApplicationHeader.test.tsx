@@ -1,0 +1,18 @@
+import { render, screen } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { ApplicationHeader } from './ApplicationHeader';
+
+describe('ApplicationHeader', () => {
+  it('shows the title and subtitle as a banner with no actions', () => {
+    render(<ApplicationHeader />);
+    expect(screen.getByRole('heading', { level: 1, name: 'Kiwi Citizen Planner' })).toBeVisible();
+    expect(screen.getByText(/check your presence days/)).toBeInTheDocument();
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('hides the logo from assistive tech and the header from print', () => {
+    const { container } = render(<ApplicationHeader />);
+    expect(container.querySelector('img')).toHaveAttribute('alt', '');
+    expect(screen.getByRole('banner').className).toContain('print:hidden');
+  });
+});

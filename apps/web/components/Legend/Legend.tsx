@@ -22,7 +22,7 @@ const ITEMS = [
 
 export function Legend() {
   return (
-    <ul aria-label="Calendar legend" className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+    <ul aria-label="Calendar legend" className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted">
       {ITEMS.map((item) => (
         <li key={item.label} className="flex items-center gap-1.5">
           <span

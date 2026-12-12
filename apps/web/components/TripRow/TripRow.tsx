@@ -20,10 +20,10 @@ export function TripRow({ trip, position, lengthDays, error, onChange, onDelete 
   return (
     <li
       data-trip-id={trip.id}
-      className="rounded-xl border border-border bg-surface-2 p-3"
+      className="@container rounded-control border border-border bg-surface-2 p-4"
       aria-label={`Trip ${position}`}
     >
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 @xs:grid-cols-2">
         <DateField
           label={`Trip ${position} left`}
           value={trip.left}
@@ -37,7 +37,7 @@ export function TripRow({ trip, position, lengthDays, error, onChange, onDelete 
           invalid={Boolean(error)}
         />
       </div>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
         <div className="flex items-center gap-3">
           <Toggle
             label="Planned"
@@ -56,7 +56,7 @@ export function TripRow({ trip, position, lengthDays, error, onChange, onDelete 
         </Button>
       </div>
       {error ? (
-        <p role="alert" className="mt-2 text-sm text-bad">
+        <p role="alert" className="mt-3 text-sm font-medium text-bad">
           {error}
         </p>
       ) : null}

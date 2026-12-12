@@ -1,43 +1,51 @@
 @import 'tailwindcss';
 
-/* Design tokens. One accent, restrained neutrals. Dark mode follows the system setting. */
+/*
+ * Design tokens. One accent, restrained slate neutrals. Dark is the default; light follows the
+ * system setting. Spacing uses Tailwind's 4px scale in 8px steps; shape and control size are
+ * tokens below (`rounded-card`, `rounded-control`, `min-h-control`).
+ */
 :root {
-  --bg: #f7f8fa;
-  --surface: #ffffff;
-  --surface-2: #eef1f5;
-  --border: #d9dee6;
-  --text: #121826;
-  --muted: #4b5565;
-  --accent: #0b6b57;
-  --accent-contrast: #ffffff;
-  --ok: #0f7a4a;
-  --ok-bg: #d9f2e4;
-  --warn: #8a5a00;
-  --warn-bg: #fdecc0;
-  --bad: #a3262a;
-  --bad-bg: #f9dcdc;
-  --na: #5b6472;
-  --na-bg: #e6e9ee;
+  --bg: #111827;
+  --surface: #1f2937;
+  --surface-2: #273444;
+  --border: #374151;
+  --border-strong: #6b7280;
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --accent: #14b89a;
+  --accent-hover: #2dd4b6;
+  --accent-contrast: #04211b;
+  --ok: #22c55e;
+  --ok-bg: #0f3321;
+  --warn: #f59e0b;
+  --warn-bg: #3a2a08;
+  --bad: #f87171;
+  --bad-bg: #44181b;
+  --na: #9ca3af;
+  --na-bg: #232a34;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: light) {
   :root {
-    --bg: #0d1117;
-    --surface: #161b22;
-    --surface-2: #1f2630;
-    --border: #2f3846;
-    --text: #e8edf4;
-    --muted: #a6b0bf;
-    --accent: #4cc9a6;
-    --accent-contrast: #06251d;
-    --ok: #6fe0a6;
-    --ok-bg: #12382a;
-    --warn: #f2c15b;
-    --warn-bg: #3d2e0a;
-    --bad: #ff9b9e;
-    --bad-bg: #44181b;
-    --na: #a6b0bf;
-    --na-bg: #232a34;
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --surface-2: #eef1f5;
+    --border: #d9dee6;
+    --border-strong: #7a8494;
+    --text: #121826;
+    --muted: #4b5565;
+    --accent: #0b6b57;
+    --accent-hover: #095645;
+    --accent-contrast: #ffffff;
+    --ok: #0f7a4a;
+    --ok-bg: #d9f2e4;
+    --warn: #8a5a00;
+    --warn-bg: #fdecc0;
+    --bad: #a3262a;
+    --bad-bg: #f9dcdc;
+    --na: #5b6472;
+    --na-bg: #e6e9ee;
   }
 }
 
@@ -47,9 +55,11 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --color-accent-contrast: var(--accent-contrast);
   --color-ok: var(--ok);
   --color-ok-bg: var(--ok-bg);
@@ -59,12 +69,23 @@
   --color-bad-bg: var(--bad-bg);
   --color-na: var(--na);
   --color-na-bg: var(--na-bg);
+  --radius-card: 1rem;
+  --radius-control: 0.75rem;
+  --spacing-control: 2.75rem;
 }
 
 body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
 }
 
 :focus-visible {

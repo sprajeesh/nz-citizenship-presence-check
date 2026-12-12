@@ -1,5 +1,11 @@
 import { useId } from 'react';
 import { cn } from '@/lib/cn';
+import {
+  CONTROL_CLASS,
+  FormField,
+  controlBorder,
+  describedBy,
+} from '@/components/FormField/FormField';
 
 export type DateFieldProps = {
   label: string;
@@ -10,36 +16,35 @@ export type DateFieldProps = {
   /** Mark invalid without a message (the message is shown elsewhere). */
   invalid?: boolean;
   hideLabel?: boolean;
+  /** Helper text shown under the input. */
+  hint?: string;
 };
 
 /**
  * Native date input: gives a picker and typed entry in the user's locale, and always reports ISO.
  */
-export function DateField({ label, value, onChange, error, invalid, hideLabel }: DateFieldProps) {
+export function DateField({
+  label,
+  value,
+  onChange,
+  error,
+  invalid,
+  hideLabel,
+  hint,
+}: DateFieldProps) {
   const id = useId();
-  const errorId = `${id}-error`;
+  const isInvalid = Boolean(error || invalid);
   return (
-    <div className="flex flex-col gap-1">
-      <label htmlFor={id} className={cn('text-sm font-medium', hideLabel && 'sr-only')}>
-        {label}
-      </label>
+    <FormField id={id} label={label} hint={hint} error={error} hideLabel={hideLabel}>
       <input
         id={id}
         type="date"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        aria-invalid={error || invalid ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-        className={cn(
-          'min-h-10 rounded-lg border bg-surface px-3 text-sm',
-          error || invalid ? 'border-bad' : 'border-border',
-        )}
+        aria-invalid={isInvalid ? true : undefined}
+        aria-describedby={describedBy(id, { hint: Boolean(hint), error: Boolean(error) })}
+        className={cn(CONTROL_CLASS, controlBorder(isInvalid))}
       />
-      {error ? (
-        <p id={errorId} className="text-sm text-bad">
-          {error}
-        </p>
-      ) : null}
-    </div>
+    </FormField>
   );
 }

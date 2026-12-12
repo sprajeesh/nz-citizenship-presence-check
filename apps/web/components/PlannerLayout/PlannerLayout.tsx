@@ -1,36 +1,42 @@
 import type { ReactNode } from 'react';
+import { ApplicationHeader } from '@/components/ApplicationHeader/ApplicationHeader';
 
 export type PlannerLayoutProps = {
   inputs: ReactNode;
   results: ReactNode;
-  /** Right-hand slot in the header, e.g. a reset button. */
-  actions?: ReactNode;
+  /** Moves focus to the main content. Kept out of the URL because the hash holds the plan. */
+  onSkipToContent: () => void;
 };
 
-/** Stacked on phones; inputs left and results right from tablet width. */
-export function PlannerLayout({ inputs, results, actions }: PlannerLayoutProps) {
+/** Stacked on phones and tablets; inputs left and results right from desktop width. */
+export function PlannerLayout({ inputs, results, onSkipToContent }: PlannerLayoutProps) {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
-      <header className="mb-6 flex print:hidden items-start justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <img src="/logo-mark.svg" alt="" width={40} height={40} className="mt-0.5 shrink-0" />
-          <div>
-            <h1 className="text-2xl font-semibold tracking-tight">Kiwi Citizen Planner</h1>
-            <p className="text-sm text-muted">
-              NZ citizenship by grant: check your presence days and find the best date to apply.
-            </p>
+    <>
+      <a
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          onSkipToContent();
+        }}
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-control focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-contrast print:hidden"
+      >
+        Skip to content
+      </a>
+      <ApplicationHeader />
+      <main
+        id="main"
+        tabIndex={-1}
+        className="mx-auto max-w-[72rem] focus:outline-none px-4 py-6 sm:px-6 sm:py-8"
+      >
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start print:block">
+          <div className="flex flex-col gap-6 print:hidden" data-testid="inputs-column">
+            {inputs}
+          </div>
+          <div className="flex min-w-0 flex-col gap-6" data-testid="results-column">
+            {results}
           </div>
         </div>
-        {actions}
-      </header>
-      <div className="grid gap-6 md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] print:block">
-        <div className="flex flex-col gap-4 print:hidden" data-testid="inputs-column">
-          {inputs}
-        </div>
-        <div className="flex min-w-0 flex-col gap-4" data-testid="results-column">
-          {results}
-        </div>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
