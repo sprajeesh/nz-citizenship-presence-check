@@ -30,8 +30,8 @@ test('the calendar is operable with the keyboard', async ({ page }) => {
   await page.getByRole('button', { name: 'Load example' }).first().click();
   await page.getByRole('button', { name: /^12 May 2027/ }).focus();
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('heading', { name: '13 May 2027' })).toBeVisible();
+  await expect(page.getByText(/13 May 2027:/).first()).toBeVisible();
   await page.keyboard.press('ArrowDown');
-  await expect(page.getByRole('heading', { name: '20 May 2027' })).toBeVisible();
+  await expect(page.getByText(/20 May 2027:/).first()).toBeVisible();
   await expect(page.getByRole('button', { name: /^20 May 2027/ })).toBeFocused();
 });

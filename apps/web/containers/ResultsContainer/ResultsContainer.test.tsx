@@ -46,14 +46,19 @@ describe('ResultsContainer', () => {
       name: /12 May 2027, eligible, 6 days to spare, best date/,
     });
     expect(best).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('heading', { name: '12 May 2027' })).toBeInTheDocument();
+    expect(screen.getByText(/Shown in the five-year breakdown/).closest('p')).toHaveTextContent(
+      '12 May 2027: Eligible, 6 days to spare.',
+    );
   });
 
   it('selecting a failing date explains why', async () => {
     await loaded();
     await userEvent.click(screen.getByRole('button', { name: /^14 June 2027, not eligible/ }));
-    expect(screen.getByRole('heading', { name: '14 June 2027' })).toBeInTheDocument();
-    expect(screen.getByText(/Why this date fails: period 5 has 239 days/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Selected date' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.getByText(/Not met: year 5 is 1 day short of 240/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Go to Trip 2/ })).toBeInTheDocument();
   });
 
@@ -62,9 +67,9 @@ describe('ResultsContainer', () => {
     const cell = screen.getByRole('button', { name: /^12 May 2027/ });
     cell.focus();
     await userEvent.keyboard('{ArrowRight}');
-    expect(screen.getByRole('heading', { name: '13 May 2027' })).toBeInTheDocument();
+    expect(screen.getByText(/13 May 2027:/)).toBeInTheDocument();
     await userEvent.keyboard('{ArrowDown}');
-    expect(screen.getByRole('heading', { name: '20 May 2027' })).toBeInTheDocument();
+    expect(screen.getByText(/20 May 2027:/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^20 May 2027/ })).toHaveFocus();
   });
 
@@ -81,6 +86,7 @@ describe('ResultsContainer', () => {
 
   it('draws the five-year timeline for the selected date', async () => {
     await loaded();
+    await userEvent.click(screen.getByRole('button', { name: 'Selected date' }));
     expect(
       screen.getByRole('img', { name: /^Five years to 12 May 2027: 4 absences/ }),
     ).toBeInTheDocument();
@@ -111,5 +117,57 @@ describe('ResultsContainer', () => {
     });
     expect(within(abroad).getByText('15')).toBeInTheDocument();
     expect(abroad).toHaveAttribute('data-status', 'unavailable');
+  });
+
+  it('leads with the earliest potential date and the five-period breakdown', async () => {
+    await loaded();
+    const card = screen.getByRole('region', { name: 'Presence assessment' });
+    expect(within(card).getByText('10 April 2027')).toBeInTheDocument();
+    expect(within(card).getByText('Not yet meeting the requirements')).toBeInTheDocument();
+    expect(
+      within(card).getByText(/other requirements, such as good character/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Each period is a rolling/)).toHaveTextContent(
+      'Counted to 10 April 2027',
+    );
+    expect(screen.getByText(/246 \/ 240 days · Passed/)).toBeInTheDocument();
+  });
+
+  it('switches the breakdown to the earliest date', async () => {
+    await loaded();
+    await userEvent.click(screen.getByRole('button', { name: 'Earliest date' }));
+    expect(screen.getByText('All five annual requirements are met.')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Today' }));
+    expect(screen.getByText('1 of 5 annual requirements not met.')).toBeInTheDocument();
+  });
+
+  it('keeps summary actions inside the results and confirms before clearing', async () => {
+    await loaded();
+    const group = screen.getByRole('group', { name: 'Summary actions' });
+    await userEvent.click(within(group).getByRole('button', { name: 'Reset and clear data' }));
+    expect(screen.getByText('Reset and clear all data?')).toBeInTheDocument();
+  });
+
+  it('asks for the residence date before showing anything', () => {
+    render(<Harness />);
+    expect(screen.getByText(/Still needed:/)).toBeInTheDocument();
+    expect(screen.queryByText('Presence assessment')).toBeNull();
+  });
+
+  it('a what-if trip does not change the recorded verdict', async () => {
+    await loaded();
+    fireEvent.change(screen.getByLabelText('Hypothetical departure date'), {
+      target: { value: '2027-01-01' },
+    });
+    fireEvent.change(screen.getByLabelText('Hypothetical return date'), {
+      target: { value: '2027-08-01' },
+    });
+    expect(screen.getByText(/Hypothetical result, not your recorded/)).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('10 Apr to 13 Jun 2027');
+  });
+
+  it('explains the calculation on demand', async () => {
+    await loaded();
+    expect(screen.getByText('How is this calculated?')).toBeInTheDocument();
   });
 });
