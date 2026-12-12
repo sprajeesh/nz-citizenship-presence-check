@@ -101,3 +101,56 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Stop the page scrolling behind an open modal. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/*
+ * Dialog motion: fade and rise on larger screens, slide up as a bottom sheet on phones. Uses
+ * @starting-style and allow-discrete so the exit animates too. The reduced-motion rule above
+ * shortens these to near-instant.
+ */
+dialog.kcp-dialog {
+  opacity: 0;
+  transform: translateY(0.5rem) scale(0.98);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+dialog.kcp-dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+dialog.kcp-dialog::backdrop {
+  background: rgb(0 0 0 / 0);
+  transition:
+    background-color 200ms ease,
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+dialog.kcp-dialog[open]::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+@starting-style {
+  dialog.kcp-dialog[open] {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+  dialog.kcp-dialog[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+  }
+}
+@media (max-width: 639px) {
+  dialog.kcp-dialog {
+    transform: translateY(100%);
+  }
+  @starting-style {
+    dialog.kcp-dialog[open] {
+      transform: translateY(100%);
+    }
+  }
+}

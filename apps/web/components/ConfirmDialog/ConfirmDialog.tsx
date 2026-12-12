@@ -1,6 +1,7 @@
-import { useEffect, useId, useRef } from 'react';
+import { useId } from 'react';
 import { TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
+import { Dialog } from '@/components/Dialog/Dialog';
 
 export type ConfirmDialogProps = {
   open: boolean;
@@ -20,28 +21,10 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
-  const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (open && !el.open) {
-      if (typeof el.showModal === 'function') el.showModal();
-      else el.setAttribute('open', '');
-    } else if (!open && el.open) {
-      if (typeof el.close === 'function') el.close();
-      else el.removeAttribute('open');
-    }
-  }, [open]);
-
+  const descId = useId();
   return (
-    <dialog
-      ref={ref}
-      aria-labelledby={titleId}
-      onClose={onCancel}
-      className="m-auto w-[min(28rem,calc(100vw-2rem))] rounded-card border border-border bg-surface p-6 text-text backdrop:bg-black/60"
-    >
+    <Dialog open={open} onClose={onCancel} labelledBy={titleId} describedBy={descId} size="sm">
       <div className="flex items-start gap-3">
         <span
           aria-hidden="true"
@@ -53,7 +36,9 @@ export function ConfirmDialog({
           <h2 id={titleId} className="text-lg font-semibold leading-7">
             {title}
           </h2>
-          <p className="mt-1 text-sm text-muted">{description}</p>
+          <p id={descId} className="mt-1 text-sm text-muted">
+            {description}
+          </p>
         </div>
       </div>
       <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
@@ -64,6 +49,6 @@ export function ConfirmDialog({
           {confirmLabel}
         </Button>
       </div>
-    </dialog>
+    </Dialog>
   );
 }
