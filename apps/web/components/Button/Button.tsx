@@ -1,13 +1,15 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
+type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'danger-solid';
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-accent text-accent-contrast hover:opacity-90',
-  secondary: 'bg-surface-2 text-text border border-border hover:bg-border',
+  primary: 'bg-accent text-accent-contrast hover:bg-accent-hover',
+  secondary:
+    'border border-border-strong bg-surface-2 text-text hover:border-muted hover:bg-border',
   ghost: 'text-text hover:bg-surface-2',
-  danger: 'text-bad hover:bg-bad-bg',
+  danger: 'border border-bad/50 text-bad hover:bg-bad-bg',
+  'danger-solid': 'bg-bad text-bg hover:opacity-90',
 };
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -27,7 +29,7 @@ export function Button({
     <button
       type={type}
       className={cn(
-        'inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors disabled:opacity-50',
+        'inline-flex min-h-control items-center justify-center gap-2 rounded-control px-4 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50',
         VARIANTS[variant],
         className,
       )}
