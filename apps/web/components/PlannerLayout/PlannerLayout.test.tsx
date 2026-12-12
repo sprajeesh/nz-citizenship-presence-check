@@ -4,15 +4,18 @@ import { PlannerLayout } from './PlannerLayout';
 
 describe('PlannerLayout', () => {
   it('puts inputs and results in their own columns under one h1', () => {
-    render(
-      <PlannerLayout inputs={<p>in</p>} results={<p>out</p>} actions={<button>Reset</button>} />,
-    );
+    render(<PlannerLayout inputs={<p>in</p>} results={<p>out</p>} />);
     expect(
       screen.getByRole('heading', { level: 1, name: 'Kiwi Citizen Planner' }),
     ).toBeInTheDocument();
     expect(within(screen.getByTestId('inputs-column')).getByText('in')).toBeInTheDocument();
     expect(within(screen.getByTestId('results-column')).getByText('out')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Reset' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main');
+  });
+
+  it('keeps summary actions out of the header', () => {
+    render(<PlannerLayout inputs={<p>in</p>} results={<p>out</p>} />);
+    expect(within(screen.getByRole('banner')).queryByRole('button')).toBeNull();
   });
 
   it('hides the chrome and inputs when printing', () => {

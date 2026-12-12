@@ -42,9 +42,19 @@ describe('PlannerContainer', () => {
     expect(screen.getByRole('status')).toHaveTextContent('10 Apr to 13 Jun 2027');
   });
 
+  it('offers print and reset only once a summary exists', async () => {
+    render(<PlannerContainer today="2026-12-08" />);
+    expect(screen.queryByRole('button', { name: 'Print summary' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Reset and clear data' })).toBeNull();
+    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
+    expect(screen.getByRole('button', { name: 'Print summary' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reset and clear data' })).toBeInTheDocument();
+  });
+
   it('prints via the browser', async () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => {});
     render(<PlannerContainer today="2026-12-08" />);
+    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
     await userEvent.click(screen.getByRole('button', { name: 'Print summary' }));
     expect(print).toHaveBeenCalledOnce();
   });
@@ -53,8 +63,21 @@ describe('PlannerContainer', () => {
     render(<PlannerContainer today="2026-12-08" />);
     await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
     await userEvent.click(screen.getByRole('button', { name: 'Reset and clear data' }));
+    // Nothing is cleared until the user confirms.
+    expect(window.location.hash).not.toBe('');
+    await userEvent.click(screen.getByRole('button', { name: 'Clear all data' }));
     expect(screen.getByLabelText('Residence visa start date')).toHaveValue('');
     expect(window.location.hash).toBe('');
     expect(screen.getByText(/240 days in each of the 5 years/)).toBeInTheDocument();
+  });
+});
+
+describe('PlannerContainer reset confirmation', () => {
+  it('keeps the data when the user cancels', async () => {
+    render(<PlannerContainer today="2026-12-08" />);
+    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
+    await userEvent.click(screen.getByRole('button', { name: 'Reset and clear data' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    expect(screen.getByRole('status')).toHaveTextContent('10 Apr to 13 Jun 2027');
   });
 });
