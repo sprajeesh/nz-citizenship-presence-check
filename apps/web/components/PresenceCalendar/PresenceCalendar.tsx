@@ -145,7 +145,6 @@ export function PresenceCalendar({
           <Button
             variant="secondary"
             aria-label="Previous year"
-            className="w-control px-0"
             disabled={!canPrev}
             onClick={() => onMove(-12)}
             icon={<ChevronsLeft size={16} />}
@@ -153,14 +152,13 @@ export function PresenceCalendar({
           <Button
             variant="secondary"
             aria-label="Previous month"
-            className="w-control px-0"
             disabled={!canPrev}
             onClick={() => onMove(-1)}
             icon={<ChevronLeft size={16} />}
           />
         </div>
         <h3
-          className="order-first w-full text-center text-base font-semibold min-[420px]:order-none min-[420px]:w-auto"
+          className="order-first w-full text-center text-base font-semibold min-[480px]:order-none min-[480px]:w-auto"
           aria-live="polite"
         >
           {month.title}
@@ -169,7 +167,6 @@ export function PresenceCalendar({
           <Button
             variant="secondary"
             aria-label="Next month"
-            className="w-control px-0"
             disabled={!canNext}
             onClick={() => onMove(1)}
             icon={<ChevronRight size={16} />}
@@ -177,7 +174,6 @@ export function PresenceCalendar({
           <Button
             variant="secondary"
             aria-label="Next year"
-            className="w-control px-0"
             disabled={!canNext}
             onClick={() => onMove(12)}
             icon={<ChevronsRight size={16} />}
