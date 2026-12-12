@@ -25,6 +25,8 @@ export type DateFieldProps = {
   describedByExtra?: string;
   /** On blur, put back the last valid date if the text cannot be read. */
   revertOnInvalid?: boolean;
+  /** Exposed to assistive technology; validation messages stay custom. */
+  required?: boolean;
 };
 
 export const DATE_FORMAT_HINT = 'Format: DD/MM/YYYY';
@@ -44,6 +46,7 @@ export function DateField({
   hint = DATE_FORMAT_HINT,
   describedByExtra,
   revertOnInvalid,
+  required,
 }: DateFieldProps) {
   const id = useId();
   const pickerRef = useRef<HTMLInputElement>(null);
@@ -86,7 +89,7 @@ export function DateField({
           id={id}
           ref={textRef}
           type="text"
-          inputMode="numeric"
+          inputMode="text"
           autoComplete="off"
           placeholder="DD/MM/YYYY"
           value={text}
@@ -102,6 +105,7 @@ export function DateField({
               if (lastValid.current !== value) onChange(lastValid.current);
             }
           }}
+          aria-required={required || undefined}
           aria-invalid={isInvalid ? true : undefined}
           aria-describedby={
             [

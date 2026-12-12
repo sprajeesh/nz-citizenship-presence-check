@@ -45,12 +45,13 @@ describe('tripIssues', () => {
 describe('sortTrips', () => {
   it('orders by departure with incomplete trips last, without mutating', () => {
     const input = [
+      t('d', '2021-01-01', ''),
       t('c', '', ''),
       t('b', '2023-01-01', '2023-01-02'),
       t('a', '2022-01-01', '2022-01-02'),
     ];
-    expect(sortTrips(input).map((x) => x.id)).toEqual(['a', 'b', 'c']);
-    expect(input[0]?.id).toBe('c');
+    expect(sortTrips(input).map((x) => x.id)).toEqual(['a', 'b', 'd', 'c']);
+    expect(input[0]?.id).toBe('d');
   });
 });
 

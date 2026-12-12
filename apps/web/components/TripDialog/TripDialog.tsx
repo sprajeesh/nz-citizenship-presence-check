@@ -109,6 +109,7 @@ function TripForm({
           error={showErrors ? result.left : undefined}
           invalid={showErrors && Boolean(result.conflict)}
           describedByExtra={conflictId}
+          required
         />
         <DateField
           label="Return date"
@@ -117,6 +118,7 @@ function TripForm({
           error={showErrors ? result.returned : undefined}
           invalid={showErrors && Boolean(result.conflict)}
           describedByExtra={conflictId}
+          required
         />
       </div>
       <Toggle

@@ -35,8 +35,8 @@ const isComplete = (t: Dates) => ISO.test(t.left) && ISO.test(t.returned) && t.r
 /** Chronological order for display; trips with missing dates go last. Does not touch state order. */
 export function sortTrips(trips: TripDraft[]): TripDraft[] {
   return [...trips].sort((a, b) => {
-    const ka = ISO.test(a.left) ? a.left : '9999-99-99';
-    const kb = ISO.test(b.left) ? b.left : '9999-99-99';
+    const ka = isComplete(a) ? a.left : '9999-99-99';
+    const kb = isComplete(b) ? b.left : '9999-99-99';
     return ka === kb ? a.returned.localeCompare(b.returned) : ka.localeCompare(kb);
   });
 }
