@@ -62,4 +62,29 @@ describe('PrintSummary', () => {
     render(<PrintSummary view={{ ...view, bestDate: null }} />);
     expect(screen.queryByText(/Days in New Zealand if you apply/)).toBeNull();
   });
+
+  it('prints the calculation explanation when provided', () => {
+    const explanation = {
+      steps: [
+        {
+          id: 'residence',
+          title: 'Where counting starts',
+          body: 'Counting starts on 5 April 2019.',
+        },
+      ],
+      trips: [],
+    };
+    render(<PrintSummary view={view} explanation={explanation} />);
+    expect(screen.getByRole('heading', { name: 'How this was calculated' })).toBeInTheDocument();
+    expect(screen.getByText(/Where counting starts/)).toBeInTheDocument();
+    expect(screen.getByText(/Counting starts on 5 April 2019/)).toBeInTheDocument();
+  });
+
+  it.each([undefined, null, { steps: [], trips: [] }])(
+    'omits the explanation section when there is nothing to show (%j)',
+    (explanation) => {
+      render(<PrintSummary view={view} explanation={explanation} />);
+      expect(screen.queryByRole('heading', { name: 'How this was calculated' })).toBeNull();
+    },
+  );
 });

@@ -143,13 +143,17 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
 
   function jumpToTrip(id: string) {
     const row = document.querySelector<HTMLElement>(`[data-trip-id="${CSS.escape(id)}"]`);
-    row?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
     row?.querySelector<HTMLElement>('input')?.focus({ preventScroll: true });
   }
 
   return (
     <>
-      <PrintSummary view={buildPrintView(state, analysis, verdict, today, dash)} />
+      <PrintSummary
+        view={buildPrintView(state, analysis, verdict, today, dash)}
+        explanation={explanation}
+      />
       <div className="flex flex-col gap-6 print:hidden">
         <ConfirmDialog
           dialog={resetDialog}
