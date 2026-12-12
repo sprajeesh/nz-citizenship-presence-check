@@ -3,7 +3,7 @@
 import { CalendarDays, Database, Sparkles } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
 import { Card } from '@/components/Card/Card';
-import { DateField } from '@/components/DateField/DateField';
+import { DateFieldContainer } from '@/containers/DateFieldContainer/DateFieldContainer';
 import { SettingsPanel } from '@/components/SettingsPanel/SettingsPanel';
 import { Toggle } from '@/components/Toggle/Toggle';
 import { TripsContainer } from '@/containers/TripsContainer/TripsContainer';
@@ -22,7 +22,7 @@ export function InputsContainer({ planner }: InputsContainerProps) {
         description="Days in New Zealand are counted from the date your residence visa started."
         icon={<CalendarDays size={18} />}
       >
-        <DateField
+        <DateFieldContainer
           label="Residence visa start date"
           value={state.residenceStart}
           onChange={actions.setResidenceStart}

@@ -1,16 +1,16 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { TripDialog } from './TripDialog';
+import { TripDialogContainer } from './TripDialogContainer';
 
 const others = [{ id: 'o', left: '2022-03-12', returned: '2022-05-21', planned: false }];
 const initial = { left: '2023-01-01', returned: '2023-01-10', planned: false };
 
-function setup(props: Partial<React.ComponentProps<typeof TripDialog>> = {}) {
+function setup(props: Partial<React.ComponentProps<typeof TripDialogContainer>> = {}) {
   const onSave = vi.fn();
   const onClose = vi.fn();
   render(
-    <TripDialog
+    <TripDialogContainer
       open
       mode="edit"
       initial={initial}

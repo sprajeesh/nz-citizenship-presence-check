@@ -1,10 +1,10 @@
 import { useId } from 'react';
 import { TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
-import { Dialog } from '@/components/Dialog/Dialog';
+import { Dialog, type DialogBindings } from '@/components/Dialog/Dialog';
 
 export type ConfirmDialogProps = {
-  open: boolean;
+  dialog: DialogBindings;
   title: string;
   description: string;
   confirmLabel: string;
@@ -14,7 +14,7 @@ export type ConfirmDialogProps = {
 
 /** Modal confirmation for destructive actions. Cancel is the default; Escape cancels. */
 export function ConfirmDialog({
-  open,
+  dialog,
   title,
   description,
   confirmLabel,
@@ -24,7 +24,7 @@ export function ConfirmDialog({
   const titleId = useId();
   const descId = useId();
   return (
-    <Dialog open={open} onClose={onCancel} labelledBy={titleId} describedBy={descId} size="sm">
+    <Dialog bindings={dialog} labelledBy={titleId} describedBy={descId} size="sm">
       <div className="flex items-start gap-3">
         <span
           aria-hidden="true"

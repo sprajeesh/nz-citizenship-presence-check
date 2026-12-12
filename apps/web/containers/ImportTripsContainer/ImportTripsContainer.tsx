@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import { ImportDialog } from '@/components/ImportDialog/ImportDialog';
+import { useModalDialog } from '@/containers/DialogContainer/useModalDialog';
 import { previewImport } from '@/lib/importPreview';
 import { parseTrips } from '@/lib/paste';
 import type { TripDraft } from '@/lib/state';
@@ -33,6 +34,7 @@ export function ImportTripsContainer({
     setText('');
     onClose();
   }
+  const dialog = useModalDialog(open, close);
 
   function importRows() {
     onImport(
@@ -46,7 +48,7 @@ export function ImportTripsContainer({
 
   return (
     <ImportDialog
-      open={open}
+      dialog={dialog}
       text={text}
       preview={preview}
       onTextChange={setText}

@@ -1,7 +1,6 @@
 import { CalendarDays } from 'lucide-react';
-import { useId, useRef, useState } from 'react';
+import { useId, type ChangeEventHandler, type Ref } from 'react';
 import { cn } from '@/lib/cn';
-import { fromInputText, toInputText } from '@/lib/dateInput';
 import {
   CONTROL_CLASS,
   FormField,
@@ -11,79 +10,56 @@ import {
 
 export type DateFieldProps = {
   label: string;
-  /** ISO `YYYY-MM-DD`, or empty. */
-  value: string;
-  /** Called with ISO, or empty when the text is blank or not (yet) a valid date. */
-  onChange: (iso: string) => void;
+  /** What the text box shows, e.g. `12/03/2022`. */
+  text: string;
+  onTextChange: (text: string) => void;
+  onBlur: () => void;
+  /** ISO value for the native picker behind the calendar button. */
+  pickerValue: string;
+  onPickerChange: (iso: string) => void;
+  onOpenPicker: () => void;
+  textRef: Ref<HTMLInputElement>;
+  pickerRef: Ref<HTMLInputElement>;
+  /** Message shown under the field. */
   error?: string;
-  /** Mark invalid without a message (the message is shown elsewhere). */
+  /** Mark invalid even without a message of its own (a form-level message explains it). */
   invalid?: boolean;
   hideLabel?: boolean;
   /** Helper text shown under the input. */
   hint?: string;
-  /** Extra element id(s) that explain why the field is invalid, e.g. a form-level message. */
+  /** Extra element id(s) that explain why the field is invalid. */
   describedByExtra?: string;
-  /** On blur, put back the last valid date if the text cannot be read. */
-  revertOnInvalid?: boolean;
-  /** Exposed to assistive technology; validation messages stay custom. */
   required?: boolean;
 };
 
 export const DATE_FORMAT_HINT = 'Format: DD/MM/YYYY';
-const FORMAT_ERROR = 'Enter a real date as DD/MM/YYYY, for example 12/03/2022.';
 
 /**
- * Typed entry in New Zealand day-first order (DD/MM/YYYY) plus a calendar button that opens the
- * browser's date picker. Always reports ISO. A visible message explains unreadable text.
+ * Typed day-first date (DD/MM/YYYY) with a calendar button. Purely presentational: the text,
+ * parsing and picker behaviour come from `DateFieldContainer`.
  */
 export function DateField({
   label,
-  value,
-  onChange,
+  text,
+  onTextChange,
+  onBlur,
+  pickerValue,
+  onPickerChange,
+  onOpenPicker,
+  textRef,
+  pickerRef,
   error,
   invalid,
   hideLabel,
   hint = DATE_FORMAT_HINT,
   describedByExtra,
-  revertOnInvalid,
   required,
 }: DateFieldProps) {
   const id = useId();
-  const pickerRef = useRef<HTMLInputElement>(null);
-  const textRef = useRef<HTMLInputElement>(null);
-  const lastValid = useRef(value);
-  if (value) lastValid.current = value;
-  const [text, setText] = useState(() => toInputText(value));
-  const [seen, setSeen] = useState(value);
-  const [touched, setTouched] = useState(false);
-
-  // Follow outside changes (example data, picker, editing another trip) but never overwrite
-  // half-typed text that currently maps to the same value.
-  if (value !== seen) {
-    setSeen(value);
-    if ((fromInputText(text) ?? '') !== value) setText(toInputText(value));
-  }
-
-  const unreadable = text.trim() !== '' && fromInputText(text) === null;
-  const formatError =
-    unreadable && (touched || Boolean(error || invalid)) ? FORMAT_ERROR : undefined;
-  const shownError = formatError ?? error;
-  const isInvalid = Boolean(shownError || invalid);
-
-  function openPicker() {
-    const el = pickerRef.current;
-    if (!el) return;
-    // The picker input is invisible, so fall back to the visible text field, never to it.
-    try {
-      if (typeof el.showPicker === 'function') el.showPicker();
-      else textRef.current?.focus();
-    } catch {
-      textRef.current?.focus();
-    }
-  }
-
+  const isInvalid = Boolean(error || invalid);
+  const onChange: ChangeEventHandler<HTMLInputElement> = (e) => onTextChange(e.target.value);
   return (
-    <FormField id={id} label={label} hint={hint} error={shownError} hideLabel={hideLabel}>
+    <FormField id={id} label={label} hint={hint} error={error} hideLabel={hideLabel}>
       <div className="relative">
         <input
           id={id}
@@ -93,23 +69,13 @@ export function DateField({
           autoComplete="off"
           placeholder="DD/MM/YYYY"
           value={text}
-          onChange={(e) => {
-            setText(e.target.value);
-            const iso = fromInputText(e.target.value) ?? '';
-            if (iso !== value) onChange(iso);
-          }}
-          onBlur={() => {
-            setTouched(true);
-            if (revertOnInvalid && unreadable && lastValid.current) {
-              setText(toInputText(lastValid.current));
-              if (lastValid.current !== value) onChange(lastValid.current);
-            }
-          }}
+          onChange={onChange}
+          onBlur={onBlur}
           aria-required={required || undefined}
           aria-invalid={isInvalid ? true : undefined}
           aria-describedby={
             [
-              describedBy(id, { hint: Boolean(hint), error: Boolean(shownError) }),
+              describedBy(id, { hint: Boolean(hint), error: Boolean(error) }),
               isInvalid && describedByExtra,
             ]
               .filter(Boolean)
@@ -119,20 +85,20 @@ export function DateField({
         />
         <button
           type="button"
-          onClick={openPicker}
+          onClick={onOpenPicker}
           aria-label={`Choose ${label.toLowerCase()} from a calendar`}
           className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-text"
         >
           <CalendarDays size={18} aria-hidden="true" />
         </button>
-        {/* Native picker only; typed text above is the accessible control. */}
+        {/* Native picker only; the typed text above is the accessible control. */}
         <input
           ref={pickerRef}
           type="date"
           tabIndex={-1}
           aria-hidden="true"
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
+          value={pickerValue}
+          onChange={(e) => onPickerChange(e.target.value)}
           className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-0"
         />
       </div>

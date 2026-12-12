@@ -17,6 +17,7 @@ import { buildMonths } from '@/lib/calendar';
 import { buildDayDetail } from '@/lib/dayDetail';
 import { buildPrintView } from '@/lib/printView';
 import { buildTimeline } from '@/lib/timeline';
+import { useModalDialog } from '@/containers/DialogContainer/useModalDialog';
 import { WhatIfContainer } from '@/containers/WhatIfContainer/WhatIfContainer';
 import type { PlannerApi } from '@/containers/PlannerContainer/usePlannerState';
 
@@ -35,6 +36,7 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
   const [selected, setSelected] = useState<string | null>(null);
   const [focusDate, setFocusDate] = useState<string | null>(null);
   const [confirmingReset, setConfirmingReset] = useState(false);
+  const resetDialog = useModalDialog(confirmingReset, () => setConfirmingReset(false));
   const [copied, setCopied] = useState(false);
   const copiedTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(copiedTimer.current), []);
@@ -96,7 +98,7 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
       <div className="flex flex-col gap-6 print:hidden">
         <ResultsHeader onPrint={() => window.print()} onReset={() => setConfirmingReset(true)} />
         <ConfirmDialog
-          open={confirmingReset}
+          dialog={resetDialog}
           title="Reset and clear all data?"
           description="This removes your residence date, every trip and any saved copy on this device. It cannot be undone."
           confirmLabel="Clear all data"

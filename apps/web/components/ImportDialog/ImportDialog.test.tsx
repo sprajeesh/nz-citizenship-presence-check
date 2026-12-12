@@ -2,7 +2,13 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import type { PreviewRow } from '@/lib/importPreview';
-import { ImportDialog } from './ImportDialog';
+import { useModalDialog } from '@/containers/DialogContainer/useModalDialog';
+import { ImportDialog, type ImportDialogProps } from './ImportDialog';
+
+function Wrapped(props: Omit<ImportDialogProps, 'dialog'>) {
+  const dialog = useModalDialog(true, props.onClose);
+  return <ImportDialog dialog={dialog} {...props} />;
+}
 
 const rows: PreviewRow[] = [
   { line: 1, status: 'new', left: '2022-03-12', returned: '2022-05-21' },
@@ -32,7 +38,7 @@ const rows: PreviewRow[] = [
 
 const setup = (preview: PreviewRow[] = rows) => {
   const h = { onTextChange: vi.fn(), onImport: vi.fn(), onClose: vi.fn() };
-  render(<ImportDialog open text="" preview={preview} {...h} />);
+  render(<Wrapped text="" preview={preview} {...h} />);
   return h;
 };
 

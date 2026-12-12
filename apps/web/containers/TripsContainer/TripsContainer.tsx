@@ -5,8 +5,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Badge } from '@/components/Badge/Badge';
 import { Card } from '@/components/Card/Card';
 import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog';
-import { TripDialog, type TripValues } from '@/components/TripDialog/TripDialog';
 import { TripList } from '@/components/TripList/TripList';
+import { useModalDialog } from '@/containers/DialogContainer/useModalDialog';
+import {
+  TripDialogContainer,
+  type TripValues,
+} from '@/containers/TripDialogContainer/TripDialogContainer';
 import { ImportTripsContainer } from '@/containers/ImportTripsContainer/ImportTripsContainer';
 import type { PlannerApi } from '@/containers/PlannerContainer/usePlannerState';
 import { plural } from '@/lib/format';
@@ -38,6 +42,7 @@ export function TripsContainer({ planner }: { planner: PlannerApi }) {
   const editing = dialog?.mode === 'edit' ? state.trips.find((t) => t.id === dialog.id) : undefined;
   const deleting = state.trips.find((t) => t.id === deleteId);
   const full = state.trips.length >= MAX_TRIPS;
+  const deleteDialog = useModalDialog(deleting !== undefined, () => setDeleteId(null));
 
   // When the control that opened a dialog disappears (deleted row, or the empty state turning into
   // a list), focus would fall to <body>. Move it once every dialog has closed, not while the
@@ -109,7 +114,7 @@ export function TripsContainer({ planner }: { planner: PlannerApi }) {
           ) : null}
         </p>
       </div>
-      <TripDialog
+      <TripDialogContainer
         open={dialog !== null}
         mode={dialog?.mode ?? 'add'}
         initial={
@@ -123,7 +128,7 @@ export function TripsContainer({ planner }: { planner: PlannerApi }) {
         onClose={() => setDialog(null)}
       />
       <ConfirmDialog
-        open={deleting !== undefined}
+        dialog={deleteDialog}
         title="Delete this trip?"
         description={
           deleting?.left && deleting.returned

@@ -1,13 +1,13 @@
 import { Check, CircleAlert, Copy, Layers, X } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
 import { Button } from '@/components/Button/Button';
-import { Dialog } from '@/components/Dialog/Dialog';
+import { Dialog, type DialogBindings } from '@/components/Dialog/Dialog';
 import { cn } from '@/lib/cn';
 import { plural } from '@/lib/format';
 import { rowLabel, type PreviewRow, type PreviewStatus } from '@/lib/importPreview';
 
 export type ImportDialogProps = {
-  open: boolean;
+  dialog: DialogBindings;
   text: string;
   preview: PreviewRow[];
   onTextChange: (text: string) => void;
@@ -27,7 +27,7 @@ const STATUS: Record<PreviewStatus, { label: string; icon: ReactNode; tone: stri
 
 /** Paste (or type) trips, review what was understood, then import. Nothing saves until Import. */
 export function ImportDialog({
-  open,
+  dialog,
   text,
   preview,
   onTextChange,
@@ -41,7 +41,7 @@ export function ImportDialog({
   const skipped = preview.length - ready;
 
   return (
-    <Dialog open={open} onClose={onClose} labelledBy={titleId} size="lg">
+    <Dialog bindings={dialog} labelledBy={titleId} size="lg">
       <h2 id={titleId} className="text-lg font-semibold leading-7">
         Import trips
       </h2>
