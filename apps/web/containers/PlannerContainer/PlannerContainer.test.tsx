@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PlannerContainer } from './PlannerContainer';
@@ -26,9 +26,15 @@ describe('PlannerContainer', () => {
     render(<PlannerContainer today="2026-12-08" />);
     await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
     expect(screen.getByRole('status')).toHaveTextContent('6 days to spare');
-    fireEvent.change(screen.getByLabelText('Trip 4 returned'), { target: { value: '2027-03-24' } });
+    const setReturn = async (value: string) => {
+      await userEvent.click(screen.getByRole('button', { name: /Edit trip 25 Nov 2026/ }));
+      const dialog = screen.getByRole('dialog', { name: 'Edit trip' });
+      fireEvent.change(within(dialog).getByLabelText('Return date'), { target: { value } });
+      await userEvent.click(within(dialog).getByRole('button', { name: 'Save changes' }));
+    };
+    await setReturn('24/03/2027');
     expect(screen.getByRole('status')).toHaveTextContent('7 days to spare');
-    fireEvent.change(screen.getByLabelText('Trip 4 returned'), { target: { value: '2027-03-30' } });
+    await setReturn('30/03/2027');
     expect(screen.getByRole('status')).toHaveTextContent(/Safest date: .* \(1 day to spare/);
   });
 

@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { tripIssues, tripLength } from './trips';
+import {
+  findConflict,
+  hasBlockingIssue,
+  sortTrips,
+  summarizeTrips,
+  tripIssues,
+  tripLength,
+  validateTrip,
+} from './trips';
 
 const t = (id: string, left: string, returned: string) => ({ id, left, returned, planned: false });
 
@@ -31,5 +39,70 @@ describe('tripIssues', () => {
     expect(
       tripIssues([t('a', '2022-01-01', '2022-01-10'), t('b', '2022-01-10', '2022-01-20')]),
     ).toEqual({});
+  });
+});
+
+describe('sortTrips', () => {
+  it('orders by departure with incomplete trips last, without mutating', () => {
+    const input = [
+      t('d', '2021-01-01', ''),
+      t('c', '', ''),
+      t('b', '2023-01-01', '2023-01-02'),
+      t('a', '2022-01-01', '2022-01-02'),
+    ];
+    expect(sortTrips(input).map((x) => x.id)).toEqual(['a', 'b', 'd', 'c']);
+    expect(input[0]?.id).toBe('d');
+  });
+});
+
+describe('findConflict', () => {
+  const others = [t('a', '2022-01-01', '2022-01-10')];
+  it('finds duplicates before overlaps', () => {
+    expect(findConflict({ left: '2022-01-01', returned: '2022-01-10' }, others)?.kind).toBe(
+      'duplicate',
+    );
+    expect(findConflict({ left: '2022-01-05', returned: '2022-01-12' }, others)?.kind).toBe(
+      'overlap',
+    );
+  });
+  it('allows touching trips and incomplete input', () => {
+    expect(findConflict({ left: '2022-01-10', returned: '2022-01-12' }, others)).toBeNull();
+    expect(findConflict({ left: '', returned: '2022-01-12' }, others)).toBeNull();
+  });
+});
+
+describe('summarizeTrips', () => {
+  it('totals complete trips only', () => {
+    expect(
+      summarizeTrips([{ ...t('a', '2022-01-01', '2022-01-11'), planned: true }, t('b', '', '')]),
+    ).toEqual({ count: 2, totalDays: 10, planned: 1 });
+  });
+});
+
+describe('validateTrip', () => {
+  const others = [t('a', '2022-01-01', '2022-01-10')];
+  it('asks for missing dates', () => {
+    expect(validateTrip({ left: '', returned: '' }, others, '')).toEqual({
+      left: 'Enter the departure date.',
+      returned: 'Enter the return date.',
+    });
+  });
+  it('rejects a return before departure', () => {
+    expect(
+      validateTrip({ left: '2022-02-01', returned: '2022-01-20' }, others, '').returned,
+    ).toMatch(/cannot be before/);
+  });
+  it('names the conflicting dates', () => {
+    expect(
+      validateTrip({ left: '2022-01-05', returned: '2022-01-20' }, others, '').conflict,
+    ).toMatch(/1 Jan 2022 to 10 Jan 2022/);
+    expect(
+      validateTrip({ left: '2022-01-01', returned: '2022-01-10' }, others, '').conflict,
+    ).toMatch(/already have this trip/);
+  });
+  it('only warns about a trip before the residence start', () => {
+    const v = validateTrip({ left: '2018-01-01', returned: '2018-01-10' }, [], '2019-04-05');
+    expect(v.warning).toMatch(/before your residence visa started/);
+    expect(hasBlockingIssue(v)).toBe(false);
   });
 });

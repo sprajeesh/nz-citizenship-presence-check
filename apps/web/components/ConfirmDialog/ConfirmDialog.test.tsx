@@ -1,13 +1,19 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { ConfirmDialog } from './ConfirmDialog';
+import { useModalDialog } from '@/containers/DialogContainer/useModalDialog';
+import { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog';
+
+function Wrapped({ open, ...props }: Omit<ConfirmDialogProps, 'dialog'> & { open: boolean }) {
+  const dialog = useModalDialog(open, props.onCancel);
+  return <ConfirmDialog dialog={dialog} {...props} />;
+}
 
 const setup = (open = true) => {
   const onConfirm = vi.fn();
   const onCancel = vi.fn();
   render(
-    <ConfirmDialog
+    <Wrapped
       open={open}
       title="Clear it?"
       description="Cannot be undone."
