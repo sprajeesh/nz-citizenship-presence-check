@@ -41,6 +41,7 @@ export function ImportTripsContainer({
       ),
     );
     setText('');
+    onClose();
   }
 
   return (

@@ -68,4 +68,39 @@ describe('DateField', () => {
     render(<DateField label="Left" value="" onChange={() => {}} invalid />);
     expect(screen.getByLabelText('Left')).toBeInvalid();
   });
+
+  it('opens the native picker from the calendar button', () => {
+    const showPicker = vi.fn();
+    const { container } = render(<DateField label="Left" value="" onChange={() => {}} />);
+    container.querySelector<HTMLInputElement>('input[type="date"]')!.showPicker = showPicker;
+    fireEvent.click(screen.getByRole('button', { name: /left from a calendar/ }));
+    expect(showPicker).toHaveBeenCalledOnce();
+  });
+
+  it('falls back to the visible text field when there is no picker', () => {
+    const { container } = render(<DateField label="Left" value="" onChange={() => {}} />);
+    container.querySelector<HTMLInputElement>('input[type="date"]')!.showPicker = () => {
+      throw new Error('not allowed');
+    };
+    fireEvent.click(screen.getByRole('button', { name: /left from a calendar/ }));
+    expect(screen.getByLabelText('Left')).toHaveFocus();
+  });
+
+  it('can put back the last valid date when abandoned with unreadable text', () => {
+    function Harness() {
+      const [v, setV] = useState('2019-04-05');
+      return <DateField label="Start" value={v} onChange={setV} revertOnInvalid />;
+    }
+    render(<Harness />);
+    const input = screen.getByLabelText('Start');
+    fireEvent.change(input, { target: { value: '05/04/20' } });
+    fireEvent.blur(input);
+    expect(input).toHaveValue('05/04/2019');
+  });
+
+  it('follows an outside change while the field is mounted', () => {
+    const { rerender } = render(<DateField label="Left" value="2022-03-12" onChange={() => {}} />);
+    rerender(<DateField label="Left" value="2023-01-02" onChange={() => {}} />);
+    expect(screen.getByLabelText('Left')).toHaveValue('02/01/2023');
+  });
 });

@@ -1,7 +1,7 @@
 'use client';
 
 import { CircleCheck, Plane } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Badge } from '@/components/Badge/Badge';
 import { Card } from '@/components/Card/Card';
 import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog';
@@ -25,6 +25,7 @@ export function TripsContainer({ planner }: { planner: PlannerApi }) {
   const [importing, setImporting] = useState(false);
   const [message, setMessage] = useState('');
   const bodyRef = useRef<HTMLDivElement>(null);
+  const refocus = useRef(false);
 
   const sorted = useMemo(() => sortTrips(state.trips), [state.trips]);
   const lengths = useMemo(
@@ -38,7 +39,19 @@ export function TripsContainer({ planner }: { planner: PlannerApi }) {
   const deleting = state.trips.find((t) => t.id === deleteId);
   const full = state.trips.length >= MAX_TRIPS;
 
+  // When the control that opened a dialog disappears (deleted row, or the empty state turning into
+  // a list), focus would fall to <body>. Move it once every dialog has closed, not while the
+  // modal is still open and the page behind it is inert.
+  const dialogsClosed = dialog === null && deleteId === null && !importing;
+  useEffect(() => {
+    if (dialogsClosed && refocus.current) {
+      refocus.current = false;
+      bodyRef.current?.focus();
+    }
+  }, [dialogsClosed]);
+
   function save(values: TripValues) {
+    if (state.trips.length === 0) refocus.current = true;
     if (editing) {
       actions.updateTrip(editing.id, values);
       setMessage(`Trip updated: ${describeTrip(values)}.`);
@@ -58,9 +71,8 @@ export function TripsContainer({ planner }: { planner: PlannerApi }) {
           : 'Trip deleted.',
       );
     }
+    refocus.current = true;
     setDeleteId(null);
-    // The delete button is gone, so give focus somewhere sensible.
-    bodyRef.current?.focus();
   }
 
   return (
@@ -87,7 +99,7 @@ export function TripsContainer({ planner }: { planner: PlannerApi }) {
         />
         <p
           aria-live="polite"
-          className="flex min-h-5 items-center gap-1.5 text-sm font-medium text-ok empty:hidden"
+          className="flex min-h-5 items-center gap-1.5 text-sm font-medium text-ok"
         >
           {message ? (
             <>
@@ -127,6 +139,7 @@ export function TripsContainer({ planner }: { planner: PlannerApi }) {
         existing={state.trips}
         capacity={MAX_TRIPS - state.trips.length}
         onImport={(rows) => {
+          if (state.trips.length === 0) refocus.current = true;
           actions.addTrips(rows);
           setMessage(`Imported ${plural(rows.length, 'trip')}.`);
           setImporting(false);

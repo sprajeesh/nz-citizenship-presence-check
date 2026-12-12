@@ -26,6 +26,7 @@ export function InputsContainer({ planner }: InputsContainerProps) {
           label="Residence visa start date"
           value={state.residenceStart}
           onChange={actions.setResidenceStart}
+          revertOnInvalid
           hint="Type it as DD/MM/YYYY or pick it from the calendar."
         />
         {state.residenceStart ? null : (

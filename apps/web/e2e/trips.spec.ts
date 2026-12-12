@@ -67,3 +67,14 @@ for (const [name, size] of [
     await expect(page.getByRole('dialog', { name: 'Add a trip' })).toBeInViewport({ ratio: 1 });
   });
 }
+
+test('deleting the last trip does not drop focus to the page body', async ({ page }) => {
+  await openPlanner(page);
+  await page.getByRole('button', { name: 'Import trips' }).click();
+  await page.getByLabel('Paste your trips').fill('12/03/2022, 21/05/2022');
+  await page.getByRole('button', { name: 'Import 1 trip' }).click();
+  await page.getByRole('button', { name: /Delete trip 12 Mar 2022/ }).click();
+  await page.getByRole('button', { name: 'Delete trip', exact: true }).click();
+  await expect(page.getByText('Trip deleted')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => document.activeElement?.tagName)).not.toBe('BODY');
+});

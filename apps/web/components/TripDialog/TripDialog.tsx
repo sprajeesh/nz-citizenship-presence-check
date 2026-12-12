@@ -83,7 +83,12 @@ function TripForm({
       return;
     }
     saving.current = true;
-    onSave(values);
+    try {
+      onSave(values);
+    } catch (error) {
+      saving.current = false;
+      throw error;
+    }
   }
 
   return (
@@ -103,6 +108,7 @@ function TripForm({
           onChange={(left) => setValues((v) => ({ ...v, left }))}
           error={showErrors ? result.left : undefined}
           invalid={showErrors && Boolean(result.conflict)}
+          describedByExtra={conflictId}
         />
         <DateField
           label="Return date"
@@ -110,6 +116,7 @@ function TripForm({
           onChange={(returned) => setValues((v) => ({ ...v, returned }))}
           error={showErrors ? result.returned : undefined}
           invalid={showErrors && Boolean(result.conflict)}
+          describedByExtra={conflictId}
         />
       </div>
       <Toggle
@@ -141,7 +148,7 @@ function TripForm({
         </p>
       ) : null}
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-        <Button variant="ghost" onClick={onClose}>
+        <Button type="button" variant="ghost" onClick={onClose}>
           Cancel
         </Button>
         <Button variant="primary" type="submit">

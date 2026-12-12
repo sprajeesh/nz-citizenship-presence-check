@@ -21,6 +21,10 @@ export type DateFieldProps = {
   hideLabel?: boolean;
   /** Helper text shown under the input. */
   hint?: string;
+  /** Extra element id(s) that explain why the field is invalid, e.g. a form-level message. */
+  describedByExtra?: string;
+  /** On blur, put back the last valid date if the text cannot be read. */
+  revertOnInvalid?: boolean;
 };
 
 export const DATE_FORMAT_HINT = 'Format: DD/MM/YYYY';
@@ -38,9 +42,14 @@ export function DateField({
   invalid,
   hideLabel,
   hint = DATE_FORMAT_HINT,
+  describedByExtra,
+  revertOnInvalid,
 }: DateFieldProps) {
   const id = useId();
   const pickerRef = useRef<HTMLInputElement>(null);
+  const textRef = useRef<HTMLInputElement>(null);
+  const lastValid = useRef(value);
+  if (value) lastValid.current = value;
   const [text, setText] = useState(() => toInputText(value));
   const [seen, setSeen] = useState(value);
   const [touched, setTouched] = useState(false);
@@ -61,11 +70,12 @@ export function DateField({
   function openPicker() {
     const el = pickerRef.current;
     if (!el) return;
+    // The picker input is invisible, so fall back to the visible text field, never to it.
     try {
       if (typeof el.showPicker === 'function') el.showPicker();
-      else el.focus();
+      else textRef.current?.focus();
     } catch {
-      el.focus();
+      textRef.current?.focus();
     }
   }
 
@@ -74,6 +84,7 @@ export function DateField({
       <div className="relative">
         <input
           id={id}
+          ref={textRef}
           type="text"
           inputMode="numeric"
           autoComplete="off"
@@ -84,9 +95,22 @@ export function DateField({
             const iso = fromInputText(e.target.value) ?? '';
             if (iso !== value) onChange(iso);
           }}
-          onBlur={() => setTouched(true)}
+          onBlur={() => {
+            setTouched(true);
+            if (revertOnInvalid && unreadable && lastValid.current) {
+              setText(toInputText(lastValid.current));
+              if (lastValid.current !== value) onChange(lastValid.current);
+            }
+          }}
           aria-invalid={isInvalid ? true : undefined}
-          aria-describedby={describedBy(id, { hint: Boolean(hint), error: Boolean(shownError) })}
+          aria-describedby={
+            [
+              describedBy(id, { hint: Boolean(hint), error: Boolean(shownError) }),
+              isInvalid && describedByExtra,
+            ]
+              .filter(Boolean)
+              .join(' ') || undefined
+          }
           className={cn(CONTROL_CLASS, controlBorder(isInvalid), 'pr-12')}
         />
         <button
