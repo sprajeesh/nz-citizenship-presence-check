@@ -88,6 +88,12 @@ describe('month navigation', () => {
     expect(clampMonth('2019-01', r)).toBe('2022-04');
     expect(clampMonth('2030-01', r)).toBe('2027-04');
   });
+  it('keeps the range ordered when residence starts in the future', () => {
+    expect(calendarRange({ residenceStart: '2040-01-01', trips: [] }, TODAY, TODAY)).toEqual({
+      first: '2026-12',
+      last: '2026-12',
+    });
+  });
   it('starts at the residence date when it is later than five years back', () => {
     expect(
       calendarRange({ residenceStart: '2025-06-15', trips: [] }, '2027-01-01', TODAY).first,

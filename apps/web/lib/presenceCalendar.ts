@@ -43,10 +43,14 @@ export function shiftMonth(key: string, delta: number): string {
 /** Months worth showing: from the start of the five-year window (or residence) to the date. */
 export function calendarRange(input: Input, focusDate: string, today: string): PresenceRange {
   const fiveBack = fromDayNumber(addYears(toDayNumber(focusDate), -5));
-  const first = fiveBack > input.residenceStart ? fiveBack : input.residenceStart;
+  const start = fiveBack > input.residenceStart ? fiveBack : input.residenceStart;
   const lastTrip = input.trips.reduce((m, t) => (t.returned > m ? t.returned : m), today);
   const last = focusDate > lastTrip ? focusDate : lastTrip;
-  return { first: monthKey(first), last: monthKey(last) };
+  // A residence start in the future would put `first` after `last`; keep the range ordered.
+  return {
+    first: monthKey(start) < monthKey(last) ? monthKey(start) : monthKey(last),
+    last: monthKey(last),
+  };
 }
 
 export function clampMonth(key: string, range: PresenceRange): string {
