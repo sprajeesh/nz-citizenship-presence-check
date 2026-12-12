@@ -1,7 +1,7 @@
 import { evaluate, nextEligible } from '@kcp/domain';
 import { describe, expect, it } from 'vitest';
 import { analyze } from './analysis';
-import { buildDashboard, describeDistance, describeStatus } from './dashboard';
+import { buildDashboard, describeDistance, describeStatus, STATUS_DISCLAIMER } from './dashboard';
 import { emptyState, exampleState, type PlannerState } from './state';
 
 const TODAY = '2026-12-08';
@@ -182,5 +182,12 @@ describe('describeDistance', () => {
     expect(describeDistance('2026-12-08', '2026-12-08')).toBe('today');
     expect(describeDistance('2026-12-08', '2026-12-09')).toBe('in 1 day');
     expect(describeDistance('2026-12-08', '2027-04-10')).toBe('in about 4 months');
+  });
+});
+
+describe('STATUS_DISCLAIMER', () => {
+  it('does not present the planned citizenship test as a current requirement', () => {
+    expect(STATUS_DISCLAIMER).not.toMatch(/citizenship test/i);
+    expect(STATUS_DISCLAIMER).toMatch(/not an official assessment/);
   });
 });

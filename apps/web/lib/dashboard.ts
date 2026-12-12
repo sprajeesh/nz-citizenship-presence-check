@@ -230,7 +230,7 @@ export type StatusView = {
 };
 
 export const STATUS_DISCLAIMER =
-  'This is a planning aid, not an official assessment. Physical presence is only one citizenship requirement: other requirements, such as good character and the citizenship test, still apply.';
+  'This is a planning aid, not an official assessment. Physical presence is only one citizenship requirement: other requirements, such as good character, still apply.';
 
 const daysBetween = (from: string, to: string) => toDayNumber(to) - toDayNumber(from);
 
