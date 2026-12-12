@@ -42,12 +42,12 @@ export function PasteDialog({
       ref={ref}
       aria-labelledby={`${textId}-title`}
       onClose={onClose}
-      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-2xl border border-border bg-surface p-5 text-text backdrop:bg-black/50"
+      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-card border border-border bg-surface p-6 text-text backdrop:bg-black/60"
     >
-      <h2 id={`${textId}-title`} className="text-base font-semibold">
+      <h2 id={`${textId}-title`} className="text-lg font-semibold">
         Paste trips
       </h2>
-      <label htmlFor={textId} className="mt-3 block text-sm">
+      <label htmlFor={textId} className="mt-3 block text-sm text-muted">
         One trip per line, for example <code>12 Mar 2022, 21 May 2022</code>, or CSV with left and
         returned dates.
       </label>
@@ -56,7 +56,7 @@ export function PasteDialog({
         value={text}
         onChange={(e) => onTextChange(e.target.value)}
         rows={6}
-        className="mt-2 w-full rounded-lg border border-border bg-surface-2 p-2 font-mono text-sm"
+        className="mt-2 w-full rounded-control border border-border-strong bg-bg p-3 font-mono text-sm transition-colors duration-150 hover:border-muted focus-visible:border-accent"
       />
       {rows.length > 0 ? (
         <ul
@@ -81,7 +81,7 @@ export function PasteDialog({
           ))}
         </ul>
       ) : null}
-      <div className="mt-4 flex justify-end gap-2">
+      <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <Button variant="ghost" onClick={onClose}>
           Cancel
         </Button>

@@ -13,19 +13,19 @@ export type VerdictCardProps = {
 const TONE = {
   ok: {
     box: 'border-ok bg-ok-bg',
-    icon: <CheckCircle2 size={22} />,
+    icon: <CheckCircle2 size={20} />,
     text: 'text-ok',
     label: 'Eligible',
   },
   warn: {
     box: 'border-warn bg-warn-bg',
-    icon: <AlertTriangle size={22} />,
+    icon: <AlertTriangle size={20} />,
     text: 'text-warn',
     label: 'Eligible, thin margin',
   },
   bad: {
     box: 'border-bad bg-bad-bg',
-    icon: <XCircle size={22} />,
+    icon: <XCircle size={20} />,
     text: 'text-bad',
     label: 'Not eligible yet',
   },
@@ -36,17 +36,17 @@ export function VerdictCard({ tone, headline, detail, copied, onCopy }: VerdictC
   return (
     <section
       aria-labelledby="verdict-heading"
-      className={cn('rounded-2xl border-2 p-4 sm:p-5', t.box)}
+      className={cn('rounded-card border p-5 sm:p-6', t.box)}
     >
       <div className={cn('flex items-center gap-2 text-sm font-semibold', t.text)}>
         <span aria-hidden="true">{t.icon}</span>
-        <h2 id="verdict-heading">{t.label}</h2>
+        <h3 id="verdict-heading">{t.label}</h3>
       </div>
-      <p className="mt-2 text-lg font-medium leading-snug" role="status">
+      <p className="mt-2 text-xl font-semibold leading-snug" role="status">
         {headline}
       </p>
-      {detail ? <p className="mt-1 text-sm text-muted">{detail}</p> : null}
-      <div className="mt-3">
+      {detail ? <p className="mt-2 text-sm text-muted">{detail}</p> : null}
+      <div className="mt-4">
         <Button variant="secondary" icon={<Copy size={16} />} onClick={onCopy}>
           {copied ? 'Copied' : 'Copy summary'}
         </Button>
