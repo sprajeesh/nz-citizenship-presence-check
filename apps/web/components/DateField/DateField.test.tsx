@@ -24,11 +24,12 @@ const setup = (props: Partial<DateFieldProps> = {}) => {
 };
 
 describe('DateField', () => {
-  it('shows the text under its label with a format hint', () => {
+  it('shows the text under its label without a redundant format hint', () => {
     setup();
     const input = screen.getByLabelText('Left');
     expect(input).toHaveValue('12/03/2022');
-    expect(input).toHaveAccessibleDescription('Format: DD/MM/YYYY');
+    expect(input).toHaveAttribute('placeholder', 'DD/MM/YYYY');
+    expect(input).not.toHaveAccessibleDescription();
   });
 
   it('hands typing, blur and the calendar button to its handlers', () => {
