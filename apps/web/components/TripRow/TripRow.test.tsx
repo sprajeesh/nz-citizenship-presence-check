@@ -1,46 +1,38 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { TripRow } from './TripRow';
 
 const trip = { id: 'a', left: '2022-03-12', returned: '2022-05-21', planned: false };
 const setup = (props: Partial<React.ComponentProps<typeof TripRow>> = {}) => {
-  const onChange = vi.fn();
+  const onEdit = vi.fn();
   const onDelete = vi.fn();
   render(
     <ul>
-      <TripRow
-        trip={trip}
-        position={2}
-        lengthDays={70}
-        onChange={onChange}
-        onDelete={onDelete}
-        {...props}
-      />
+      <TripRow trip={trip} lengthDays={70} onEdit={onEdit} onDelete={onDelete} {...props} />
     </ul>,
   );
-  return { onChange, onDelete };
+  return { onEdit, onDelete };
 };
 
 describe('TripRow', () => {
   it('shows both dates and the trip length', () => {
     setup();
-    expect(screen.getByLabelText('Trip 2 left')).toHaveValue('2022-03-12');
-    expect(screen.getByLabelText('Trip 2 returned')).toHaveValue('2022-05-21');
+    expect(screen.getByRole('listitem')).toHaveTextContent('12 Mar 2022');
+    expect(screen.getByRole('listitem')).toHaveTextContent('21 May 2022');
     expect(screen.getByText('70 days')).toBeInTheDocument();
   });
 
-  it('reports date edits as patches', () => {
-    const { onChange } = setup();
-    fireEvent.change(screen.getByLabelText('Trip 2 left'), { target: { value: '2022-03-13' } });
-    expect(onChange).toHaveBeenCalledWith({ left: '2022-03-13' });
+  it('marks planned trips with text, not only colour', () => {
+    setup({ trip: { ...trip, planned: true } });
+    expect(screen.getByText('Planned')).toBeInTheDocument();
   });
 
-  it('toggles planned and deletes', async () => {
-    const { onChange, onDelete } = setup();
-    await userEvent.click(screen.getByRole('switch', { name: /Planned/ }));
-    expect(onChange).toHaveBeenCalledWith({ planned: true });
-    await userEvent.click(screen.getByRole('button', { name: 'Delete trip 2' }));
+  it('edits and deletes through buttons named after the trip', async () => {
+    const { onEdit, onDelete } = setup();
+    await userEvent.click(screen.getByRole('button', { name: /Edit trip 12 Mar 2022 to 21 May/ }));
+    expect(onEdit).toHaveBeenCalledOnce();
+    await userEvent.click(screen.getByRole('button', { name: /Delete trip 12 Mar 2022/ }));
     expect(onDelete).toHaveBeenCalledOnce();
   });
 

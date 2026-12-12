@@ -9,18 +9,18 @@ test('adding a planned trip lowers the margin; removing it restores it', async (
   await expect(verdict).toContainText('6 days to spare');
 
   // The window edges come from the 2023 trip, so without the planned trip only the margin grows.
-  await page.getByRole('button', { name: 'Delete trip 4' }).click();
+  await page.getByRole('button', { name: /Delete trip 25 Nov 2026/ }).click();
+  await page.getByRole('button', { name: 'Delete trip', exact: true }).click();
   await expect(verdict).toContainText('10 Apr to 13 Jun 2027');
   await expect(verdict).toContainText('23 days to spare');
 
   // Add it back as a planned trip and watch the margin fall again.
   await page.getByRole('button', { name: 'Add trip' }).click();
-  await page.getByLabel('Trip 4 left').fill('2026-11-25');
-  await page.getByLabel('Trip 4 returned').fill('2027-03-25');
-  await page
-    .getByRole('switch', { name: /Planned/ })
-    .last()
-    .check();
+  const dialog = page.getByRole('dialog', { name: 'Add a trip' });
+  await dialog.getByLabel('Departure date', { exact: true }).fill('25/11/2026');
+  await dialog.getByLabel('Return date', { exact: true }).fill('25/03/2027');
+  await dialog.getByRole('switch', { name: /Planned/ }).check();
+  await dialog.getByRole('button', { name: 'Save trip' }).click();
   await expect(verdict).toContainText('6 days to spare');
   await expect(page.getByRole('slider', { name: /^Trip 4/ })).toBeVisible();
 });

@@ -1,18 +1,12 @@
 'use client';
 
-import { CalendarDays, Database, Plane, Sparkles } from 'lucide-react';
-import { useMemo } from 'react';
-import { Badge } from '@/components/Badge/Badge';
+import { CalendarDays, Database, Sparkles } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
 import { Card } from '@/components/Card/Card';
 import { DateField } from '@/components/DateField/DateField';
 import { SettingsPanel } from '@/components/SettingsPanel/SettingsPanel';
 import { Toggle } from '@/components/Toggle/Toggle';
-import { TripList } from '@/components/TripList/TripList';
-import { PasteTripsContainer } from '@/containers/PasteTripsContainer/PasteTripsContainer';
-import { MAX_TRIPS } from '@/lib/state';
-import { plural } from '@/lib/format';
-import { tripIssues, tripLength } from '@/lib/trips';
+import { TripsContainer } from '@/containers/TripsContainer/TripsContainer';
 import type { PlannerApi } from '@/containers/PlannerContainer/usePlannerState';
 
 export type InputsContainerProps = { planner: PlannerApi };
@@ -21,16 +15,10 @@ export type InputsContainerProps = { planner: PlannerApi };
 export function InputsContainer({ planner }: InputsContainerProps) {
   const { state, actions, remember, setRemember } = planner;
 
-  const lengths = useMemo(
-    () => Object.fromEntries(state.trips.map((t) => [t.id, tripLength(t)])),
-    [state.trips],
-  );
-  const issues = useMemo(() => tripIssues(state.trips), [state.trips]);
-
   return (
     <>
       <Card
-        title="Your residence"
+        title="Residence information"
         description="Days in New Zealand are counted from the date your residence visa started."
         icon={<CalendarDays size={18} />}
       >
@@ -38,28 +26,15 @@ export function InputsContainer({ planner }: InputsContainerProps) {
           label="Residence visa start date"
           value={state.residenceStart}
           onChange={actions.setResidenceStart}
-          hint="Type the date or use the calendar. The format follows your browser's language setting."
+          hint="Type it as DD/MM/YYYY or pick it from the calendar."
         />
+        {state.residenceStart ? null : (
+          <p className="mt-3 text-sm text-muted">
+            Enter this date to see your results. You can load an example below to look around first.
+          </p>
+        )}
       </Card>
-      <Card
-        title="Trips outside New Zealand"
-        description="Every trip abroad since your residence began, plus any you are planning."
-        icon={<Plane size={18} />}
-        actions={
-          state.trips.length > 0 ? <Badge>{plural(state.trips.length, 'trip')}</Badge> : undefined
-        }
-      >
-        <TripList
-          trips={state.trips}
-          lengths={lengths}
-          issues={issues}
-          onChangeTrip={actions.updateTrip}
-          onDeleteTrip={actions.deleteTrip}
-          onAddTrip={actions.addTrip}
-          disableAdd={state.trips.length >= MAX_TRIPS}
-          extraActions={<PasteTripsContainer onImport={actions.addTrips} />}
-        />
-      </Card>
+      <TripsContainer planner={planner} />
       <SettingsPanel settings={state.settings} onChange={actions.updateSettings} />
       <Card
         title="Your data"

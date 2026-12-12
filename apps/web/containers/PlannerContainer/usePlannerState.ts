@@ -88,7 +88,8 @@ export function usePlannerState() {
   const actions = useMemo(
     () => ({
       setResidenceStart: (value: string) => dispatch({ type: 'residence', value }),
-      addTrip: () => dispatch({ type: 'addTrip', trip: newTrip() }),
+      addTrip: (init?: Partial<Omit<TripDraft, 'id'>>) =>
+        dispatch({ type: 'addTrip', trip: { ...newTrip(), ...init } }),
       addTrips: (rows: Array<{ left: string; returned: string }>) =>
         dispatch({
           type: 'addTrips',

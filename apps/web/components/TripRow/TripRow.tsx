@@ -1,65 +1,75 @@
-import { Trash2 } from 'lucide-react';
+import { Pencil, Trash2 } from 'lucide-react';
 import { Badge } from '@/components/Badge/Badge';
 import { Button } from '@/components/Button/Button';
-import { DateField } from '@/components/DateField/DateField';
-import { Toggle } from '@/components/Toggle/Toggle';
-import { plural } from '@/lib/format';
+import { cn } from '@/lib/cn';
+import { formatDate, plural } from '@/lib/format';
 import type { TripDraft } from '@/lib/state';
 
 export type TripRowProps = {
   trip: TripDraft;
-  /** 1-based position, used in accessible names. */
-  position: number;
   lengthDays: number | null;
   error?: string;
-  onChange: (patch: Partial<Omit<TripDraft, 'id'>>) => void;
+  /** Highlight while this trip is being edited or deleted. */
+  active?: boolean;
+  onEdit: () => void;
   onDelete: () => void;
 };
 
-export function TripRow({ trip, position, lengthDays, error, onChange, onDelete }: TripRowProps) {
+/** Compact summary of one trip with edit and delete actions. */
+export function TripRow({ trip, lengthDays, error, active, onEdit, onDelete }: TripRowProps) {
+  const complete = Boolean(trip.left && trip.returned);
+  const name = complete
+    ? `${formatDate(trip.left)} to ${formatDate(trip.returned)}`
+    : 'trip with missing dates';
   return (
     <li
       data-trip-id={trip.id}
-      className="@container rounded-control border border-border bg-surface-2 p-4"
-      aria-label={`Trip ${position}`}
+      className={cn(
+        'flex items-center gap-2 rounded-control border bg-surface-2 py-2 pl-3 pr-2 transition-colors duration-150',
+        active ? 'border-accent ring-2 ring-accent' : error ? 'border-bad' : 'border-border',
+      )}
     >
-      <div className="grid grid-cols-1 gap-3 @xs:grid-cols-2">
-        <DateField
-          label={`Trip ${position} left`}
-          value={trip.left}
-          onChange={(left) => onChange({ left })}
-          invalid={Boolean(error)}
-        />
-        <DateField
-          label={`Trip ${position} returned`}
-          value={trip.returned}
-          onChange={(returned) => onChange({ returned })}
-          invalid={Boolean(error)}
-        />
-      </div>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
-        <div className="flex items-center gap-3">
-          <Toggle
-            label="Planned"
-            checked={trip.planned}
-            onChange={(planned) => onChange({ planned })}
-          />
-          {lengthDays !== null ? <Badge>{plural(lengthDays, 'day')}</Badge> : null}
-        </div>
-        <Button
-          variant="danger"
-          icon={<Trash2 size={16} />}
-          onClick={onDelete}
-          aria-label={`Delete trip ${position}`}
-        >
-          Delete
-        </Button>
-      </div>
-      {error ? (
-        <p role="alert" className="mt-3 text-sm font-medium text-bad">
-          {error}
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-medium">
+          {complete ? (
+            <>
+              <time dateTime={trip.left}>{formatDate(trip.left)}</time>
+              <span aria-hidden="true" className="px-1.5 text-muted">
+                →
+              </span>
+              <span className="sr-only"> to </span>
+              <time dateTime={trip.returned}>{formatDate(trip.returned)}</time>
+            </>
+          ) : (
+            'Dates missing'
+          )}
         </p>
-      ) : null}
+        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+          {lengthDays !== null ? <Badge>{plural(lengthDays, 'day')}</Badge> : null}
+          {trip.planned ? <Badge tone="warn">Planned</Badge> : null}
+        </div>
+        {error ? (
+          <p role="alert" className="mt-1 text-sm font-medium text-bad">
+            {error}
+          </p>
+        ) : null}
+      </div>
+      <Button
+        variant="ghost"
+        className="w-11 px-0"
+        icon={<Pencil size={16} />}
+        onClick={onEdit}
+        aria-label={`Edit trip ${name}`}
+        title="Edit"
+      />
+      <Button
+        variant="danger"
+        className="w-11 px-0"
+        icon={<Trash2 size={16} />}
+        onClick={onDelete}
+        aria-label={`Delete trip ${name}`}
+        title="Delete"
+      />
     </li>
   );
 }
