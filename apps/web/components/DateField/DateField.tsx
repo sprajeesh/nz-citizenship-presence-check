@@ -32,8 +32,6 @@ export type DateFieldProps = {
   required?: boolean;
 };
 
-export const DATE_FORMAT_HINT = 'Format: DD/MM/YYYY';
-
 /**
  * Typed day-first date (DD/MM/YYYY) with a calendar button. Purely presentational: the text,
  * parsing and picker behaviour come from `DateFieldContainer`.
@@ -51,7 +49,7 @@ export function DateField({
   error,
   invalid,
   hideLabel,
-  hint = DATE_FORMAT_HINT,
+  hint,
   describedByExtra,
   required,
 }: DateFieldProps) {

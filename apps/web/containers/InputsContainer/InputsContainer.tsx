@@ -27,7 +27,6 @@ export function InputsContainer({ planner }: InputsContainerProps) {
           value={state.residenceStart}
           onChange={actions.setResidenceStart}
           revertOnInvalid
-          hint="Type it as DD/MM/YYYY or pick it from the calendar."
         />
         {state.residenceStart ? null : (
           <p className="mt-3 text-sm text-muted">
