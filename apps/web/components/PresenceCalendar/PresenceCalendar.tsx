@@ -140,11 +140,12 @@ export function PresenceCalendar({
         </li>
       </ul>
 
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <div className="flex gap-1">
           <Button
             variant="secondary"
             aria-label="Previous year"
+            className="w-control px-0"
             disabled={!canPrev}
             onClick={() => onMove(-12)}
             icon={<ChevronsLeft size={16} />}
@@ -152,18 +153,23 @@ export function PresenceCalendar({
           <Button
             variant="secondary"
             aria-label="Previous month"
+            className="w-control px-0"
             disabled={!canPrev}
             onClick={() => onMove(-1)}
             icon={<ChevronLeft size={16} />}
           />
         </div>
-        <h3 className="text-center text-base font-semibold" aria-live="polite">
+        <h3
+          className="order-first w-full text-center text-base font-semibold min-[420px]:order-none min-[420px]:w-auto"
+          aria-live="polite"
+        >
           {month.title}
         </h3>
         <div className="flex gap-1">
           <Button
             variant="secondary"
             aria-label="Next month"
+            className="w-control px-0"
             disabled={!canNext}
             onClick={() => onMove(1)}
             icon={<ChevronRight size={16} />}
@@ -171,6 +177,7 @@ export function PresenceCalendar({
           <Button
             variant="secondary"
             aria-label="Next year"
+            className="w-control px-0"
             disabled={!canNext}
             onClick={() => onMove(12)}
             icon={<ChevronsRight size={16} />}

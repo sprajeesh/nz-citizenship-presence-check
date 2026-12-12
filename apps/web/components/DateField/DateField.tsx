@@ -85,7 +85,7 @@ export function DateField({
           type="button"
           onClick={onOpenPicker}
           aria-label={`Choose ${label.toLowerCase()} from a calendar`}
-          className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-control text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-text"
+          className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-control text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-text"
         >
           <CalendarDays size={18} aria-hidden="true" />
         </button>
