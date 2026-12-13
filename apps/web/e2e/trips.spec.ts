@@ -45,7 +45,7 @@ test('trips persist across a reload when remembered', async ({ page }) => {
   await dialog.getByLabel('Return date', { exact: true }).fill('21/05/2022');
   await dialog.getByRole('button', { name: 'Save trip' }).click();
   await page.goto('/');
-  await expect(page.getByRole('listitem').first()).toContainText('12 Mar 2022');
+  await expect(page.getByRole('main').getByRole('listitem').first()).toContainText('12 Mar 2022');
 });
 
 for (const [name, size] of [
