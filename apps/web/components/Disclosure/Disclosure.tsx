@@ -55,7 +55,15 @@ export function Disclosure({
 }: DisclosureProps) {
   const s = STYLES[variant];
   return (
-    <details className={cn('group', s.root, className)} {...rest}>
+    <details
+      className={cn(
+        // Rotate only this disclosure's own chevron: a nested one must not follow an open parent.
+        '[&[open]>summary>[data-chevron]]:rotate-180',
+        s.root,
+        className,
+      )}
+      {...rest}
+    >
       <summary
         className={cn(
           'flex min-h-control cursor-pointer list-none items-center gap-3 transition-colors duration-150 [&::-webkit-details-marker]:hidden',
@@ -76,7 +84,8 @@ export function Disclosure({
         </span>
         <span
           aria-hidden="true"
-          className="shrink-0 text-muted transition-transform duration-150 group-open:rotate-180"
+          data-chevron
+          className="shrink-0 text-muted transition-transform duration-150"
         >
           <ChevronDown size={variant === 'link' || variant === 'nested' ? 16 : 18} />
         </span>

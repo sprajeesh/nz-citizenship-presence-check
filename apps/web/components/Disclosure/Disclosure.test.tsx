@@ -25,4 +25,22 @@ describe('Disclosure', () => {
     );
     expect(screen.getByText('More').closest('details')).toHaveAttribute('open');
   });
+
+  it("marks only its own chevron to rotate, not a nested disclosure's", () => {
+    render(
+      <Disclosure summary="Outer" open>
+        <Disclosure summary="Inner" variant="nested">
+          Body
+        </Disclosure>
+      </Disclosure>,
+    );
+    const outer = screen.getByText('Outer').closest('details');
+    const inner = screen.getByText('Inner').closest('details');
+    // The rotation rule is a direct-child selector from each <details>, so a closed inner
+    // disclosure has no matching open ancestor path to its own chevron.
+    expect(outer?.className).toContain('[&[open]>summary>[data-chevron]]:rotate-180');
+    expect(inner).not.toHaveAttribute('open');
+    expect(inner?.querySelectorAll(':scope > summary > [data-chevron]')).toHaveLength(1);
+    expect(outer?.querySelectorAll(':scope > summary > [data-chevron]')).toHaveLength(1);
+  });
 });
