@@ -1,8 +1,7 @@
 # Releasing
 
 Releases are made by [release-please](https://github.com/googleapis/release-please). `apps/web` and
-`packages/domain` are versioned and tagged separately, each with its own changelog, as in the
-location-intelligence project.
+`packages/domain` are versioned and tagged separately, each with its own changelog.
 
 | Component | Path              | Tag format      | Changelog                      |
 | --------- | ----------------- | --------------- | ------------------------------ |
@@ -27,14 +26,43 @@ the minor version (`bump-minor-pre-major`).
 Only commits that follow the gate (`release:` or `chore(main): release `) trigger release-please
 or a deploy, so ordinary merges to `main` never release anything.
 
+## CI and the deploy gate
+
+`.github/workflows/ci.yml` runs on pull requests and pushes to `main`:
+
+| Job             | What it does                                                              |
+| --------------- | ------------------------------------------------------------------------- |
+| `verify`        | lint, format check, typecheck, unit tests, domain tests in two time zones |
+| `e2e`           | Playwright with Chromium (uploads the report on failure)                  |
+| `security-scan` | Snyk code and dependency scans, medium severity and above                 |
+| `deploy`        | OpenNext build and `wrangler deploy`, after the three jobs above pass     |
+
+`deploy` runs only for a push to `main` whose head commit message starts with `release:` or
+`chore(main): release ` (release-please's merge). With squash merges the message is the PR title,
+so title the release PR `release: ...`. Only these commits trigger release-please or a deploy, so
+ordinary merges to `main` never release anything. Contributors must not title an ordinary PR
+`release:`.
+
+Dependabot (`.github/dependabot.yml`) opens weekly dependency PRs. The Robin workflow
+(`.github/workflows/robin.yml`) reviews pull requests.
+
 ## One-time setup
 
-Create a personal access token and save it as the repository secret `RELEASE_PLEASE_TOKEN`. It must
-be a PAT, not `GITHUB_TOKEN`, so that the release PRs trigger CI. Give it Contents (read and write),
-Pull requests (read and write) and Actions (read). Without the Actions scope the API rejects it
-(release-please-action issue 1048).
+| Secret or variable                     | Where                            | Used by                 |
+| -------------------------------------- | -------------------------------- | ----------------------- |
+| `CLOUDFLARE_API_TOKEN` (Workers edit)  | secret, `production` environment | `deploy`                |
+| `CLOUDFLARE_ACCOUNT_ID`                | secret, `production` environment | `deploy`                |
+| `SNYK_TOKEN`                           | repository secret                | `security-scan`         |
+| `RELEASE_PLEASE_TOKEN`                 | repository secret                | Release Please workflow |
+| `LLM_API_KEY`, variable `LLM_BASE_URL` | repository secret and variable   | Robin PR review         |
 
-The Cloudflare secrets for deployment are described in the README.
+`RELEASE_PLEASE_TOKEN` must be a personal access token, not `GITHUB_TOKEN`, so that the release PRs
+trigger CI. Give it Contents (read and write), Pull requests (read and write) and Actions (read).
+Without the Actions scope the API rejects it (release-please-action issue 1048).
+
+The app itself needs no secrets. The one optional build-time setting is `NEXT_PUBLIC_SITE_URL`,
+the absolute site URL used in page metadata (default in `apps/web/lib/siteUrl.ts`). If the app ever
+needs a runtime secret, add it with `wrangler secret put`, and bindings in `apps/web/wrangler.jsonc`.
 
 ## Production release runbook
 
@@ -47,8 +75,7 @@ CI `deploy` job (or a manual deploy, see below).
 - Commits since the last release use conventional prefixes. `feat:` and `fix:` appear in the
   changelog and bump the version; `docs:`, `chore:`, `test:`, `ci:` and `refactor:` do not on their
   own, so a release made only of those produces no release PR.
-- The secrets exist: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` in the `production`
-  environment, and `RELEASE_PLEASE_TOKEN` as a repository secret.
+- The secrets in [One-time setup](#one-time-setup) exist.
 
 ### Steps
 
