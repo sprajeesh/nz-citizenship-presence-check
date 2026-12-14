@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.5.0...web@v0.6.0) (2026-12-14)
+
+
+### Features
+
+* **web:** add About and FAQ pages ([#113](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/113)) ([e378670](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/e378670150f567ce0f1a0db3bc1623520e70cd47))
+* **web:** add Contact us page ([#116](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/116)) ([20bd10d](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/20bd10db25fd6191a9f520107ef3f1c9494255ab))
+
 ## [0.5.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.4.0...web@v0.5.0) (2026-12-12)
 
 
