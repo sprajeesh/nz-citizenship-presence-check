@@ -1,3 +1,4 @@
+import { BRAND_NAME } from '@/lib/brand';
 import { TextLink } from '@/components/TextLink/TextLink';
 import type { Explanation } from '@/lib/explanation';
 
@@ -10,7 +11,7 @@ export type CalculationExplanationProps = {
 export function CalculationExplanation({ explanation, officialUrl }: CalculationExplanationProps) {
   return (
     <details className="group rounded-card border border-border bg-surface p-5 sm:p-6">
-      <summary className="flex min-h-control cursor-pointer items-center text-lg font-semibold">
+      <summary className="flex min-h-control cursor-pointer items-center text-title">
         How is this calculated?
       </summary>
       <div className="mt-3 flex flex-col gap-4 text-sm leading-6">
@@ -46,9 +47,9 @@ export function CalculationExplanation({ explanation, officialUrl }: Calculation
           </p>
         )}
         <p className="text-muted">
-          Kiwi Citizen Planner is an independent planning aid. It is not affiliated with the New
-          Zealand Government and does not give legal advice. Check the rules that apply to you with
-          the official source.
+          {BRAND_NAME} is an independent planning aid. It is not affiliated with the New Zealand
+          Government and does not give legal advice. Check the rules that apply to you with the
+          official source.
         </p>
         <TextLink href={officialUrl} external className="min-h-control">
           Official New Zealand citizenship guidance (govt.nz)

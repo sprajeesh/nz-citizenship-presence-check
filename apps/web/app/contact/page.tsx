@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import { Card } from '@/components/Card/Card';
 import { TextLink } from '@/components/TextLink/TextLink';
 import { InfoPageShell } from '@/components/InfoPageShell/InfoPageShell';
+import { BRAND_NAME } from '@/lib/brand';
 import { GITHUB_ISSUES_URL, GITHUB_NEW_ISSUE_URL } from '@/lib/links';
 
 export const metadata: Metadata = {
-  title: 'Contact us | Kiwi Citizen Planner',
-  description:
-    'Report a problem, suggest an improvement or flag a rule that looks wrong in Kiwi Citizen Planner.',
+  title: `Contact us | ${BRAND_NAME}`,
+  description: `Report a problem, suggest an improvement or flag a rule that looks wrong in ${BRAND_NAME}.`,
 };
 
 export default function ContactPage() {

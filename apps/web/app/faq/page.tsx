@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import { InfoPageShell } from '@/components/InfoPageShell/InfoPageShell';
+import { BRAND_NAME } from '@/lib/brand';
 import { FAQ_GROUPS } from '@/lib/faq';
 
 export const metadata: Metadata = {
-  title: 'FAQ | Kiwi Citizen Planner',
+  title: `FAQ | ${BRAND_NAME}`,
   description:
     'Answers about the NZ citizenship presence rule, how the planner counts days, and your privacy.',
 };

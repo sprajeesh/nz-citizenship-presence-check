@@ -1,5 +1,6 @@
 import type { Explanation } from '@/lib/explanation';
 import type { PrintView } from '@/lib/printView';
+import { BRAND_NAME } from '@/lib/brand';
 
 export type PrintSummaryProps = { view: PrintView; explanation?: Explanation | null };
 
@@ -10,7 +11,7 @@ export function PrintSummary({ view, explanation }: PrintSummaryProps) {
       aria-label="Printable summary"
       className="kcp-print hidden text-sm text-black print:block"
     >
-      <h1 className="text-xl font-semibold">Kiwi Citizen Planner: summary</h1>
+      <h1 className="text-xl font-semibold">{BRAND_NAME}: summary</h1>
       <p className="text-xs">
         Prepared {view.generated}. Planning aid only, not an official assessment.
       </p>

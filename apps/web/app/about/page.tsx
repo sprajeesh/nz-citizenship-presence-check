@@ -2,19 +2,19 @@ import type { Metadata } from 'next';
 import { Card } from '@/components/Card/Card';
 import { TextLink } from '@/components/TextLink/TextLink';
 import { InfoPageShell } from '@/components/InfoPageShell/InfoPageShell';
+import { BRAND_NAME } from '@/lib/brand';
 import { GOVT_NZ_PRESENCE_URL } from '@/lib/links';
 
 export const metadata: Metadata = {
-  title: 'About | Kiwi Citizen Planner',
-  description:
-    'What Kiwi Citizen Planner checks, who it is for, how it works, and what it does not do.',
+  title: `About | ${BRAND_NAME}`,
+  description: `What ${BRAND_NAME} checks, who it is for, how it works, and what it does not do.`,
 };
 
 export default function AboutPage() {
   return (
     <InfoPageShell
       path="/about"
-      title="About Kiwi Citizen Planner"
+      title={`About ${BRAND_NAME}`}
       subtitle="A free planner for the physical presence rule in New Zealand citizenship by grant."
     >
       <div className="grid gap-6 lg:grid-cols-3">
