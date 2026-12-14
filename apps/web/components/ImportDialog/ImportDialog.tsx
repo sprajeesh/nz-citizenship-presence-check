@@ -1,6 +1,7 @@
 import { Check, CircleAlert, Copy, Layers, X } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
 import { Button } from '@/components/Button/Button';
+import { TextArea } from '@/components/TextArea/TextArea';
 import { Dialog, type DialogBindings } from '@/components/Dialog/Dialog';
 import { cn } from '@/lib/cn';
 import { plural } from '@/lib/format';
@@ -54,17 +55,16 @@ export function ImportDialog({
       <pre className="mt-1 overflow-x-auto rounded-control bg-bg p-3 font-mono text-sm">
         {EXAMPLE}
       </pre>
-      <label htmlFor={textId} className="mt-4 block text-sm font-medium">
-        Paste your trips
-      </label>
-      <textarea
-        id={textId}
-        value={text}
-        onChange={(e) => onTextChange(e.target.value)}
-        rows={6}
-        spellCheck={false}
-        className="mt-1.5 w-full rounded-control border border-border-strong bg-bg p-3 font-mono text-base transition-colors duration-150 hover:border-muted focus-visible:border-accent sm:text-sm"
-      />
+      <div className="mt-4">
+        <TextArea
+          label="Paste your trips"
+          value={text}
+          onChange={onTextChange}
+          rows={6}
+          spellCheck={false}
+          mono
+        />
+      </div>
       {preview.length > 0 ? (
         <section aria-labelledby={`${textId}-preview`} className="mt-4">
           <h3 id={`${textId}-preview`} className="text-sm font-semibold">

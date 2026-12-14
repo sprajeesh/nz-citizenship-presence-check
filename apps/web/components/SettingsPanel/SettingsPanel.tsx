@@ -1,13 +1,7 @@
 import { ChevronDown, SlidersHorizontal } from 'lucide-react';
-import { useId } from 'react';
-import {
-  CONTROL_CLASS,
-  FormField,
-  controlBorder,
-  describedBy,
-} from '@/components/FormField/FormField';
+import { RangeField } from '@/components/RangeField/RangeField';
+import { Select } from '@/components/Select/Select';
 import { Toggle } from '@/components/Toggle/Toggle';
-import { cn } from '@/lib/cn';
 import type { Settings } from '@/lib/state';
 
 export type SettingsPanelProps = {
@@ -15,10 +9,16 @@ export type SettingsPanelProps = {
   onChange: (patch: Partial<Settings>) => void;
 };
 
+const dayText = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`;
+
+const MONTH_OPTIONS = [
+  { value: 12, label: '12 months' },
+  { value: 24, label: '24 months' },
+  { value: 36, label: '36 months' },
+];
+
 /** Collapsed by default and visually quieter than the main inputs. */
 export function SettingsPanel({ settings, onChange }: SettingsPanelProps) {
-  const bufferId = useId();
-  const monthsId = useId();
   return (
     <details className="group rounded-card border border-border bg-transparent">
       <summary className="flex min-h-control cursor-pointer list-none items-center gap-3 rounded-card px-5 py-2 text-sm font-semibold transition-colors duration-150 hover:bg-surface/60 sm:px-6 [&::-webkit-details-marker]:hidden">
@@ -45,53 +45,24 @@ export function SettingsPanel({ settings, onChange }: SettingsPanelProps) {
           checked={settings.strictCounting}
           onChange={(strictCounting) => onChange({ strictCounting })}
         />
-        <div className="flex flex-col gap-1.5">
-          <div className="flex items-baseline justify-between gap-3">
-            <label htmlFor={bufferId} className="text-sm font-medium">
-              Application safety margin
-            </label>
-            <span aria-hidden="true" className="text-sm font-semibold">
-              {settings.buffer} {settings.buffer === 1 ? 'day' : 'days'}
-            </span>
-          </div>
-          <input
-            id={bufferId}
-            type="range"
-            min={0}
-            max={14}
-            step={1}
-            value={settings.buffer}
-            onChange={(e) => onChange({ buffer: Number(e.target.value) })}
-            aria-describedby={`${bufferId}-hint`}
-            aria-valuetext={`${settings.buffer} ${settings.buffer === 1 ? 'day' : 'days'}`}
-            className="h-control w-full cursor-pointer accent-[var(--accent)]"
-          />
-          <div className="flex justify-between text-xs text-muted" aria-hidden="true">
-            <span>0 days</span>
-            <span>14 days</span>
-          </div>
-          <p id={`${bufferId}-hint`} className="text-sm text-muted">
-            Only suggest application dates with at least this many spare days (0 to 14), in case
-            your records differ slightly from Immigration NZ&rsquo;s.
-          </p>
-        </div>
-        <FormField
-          id={monthsId}
+        <RangeField
+          label="Application safety margin"
+          value={settings.buffer}
+          min={0}
+          max={14}
+          onChange={(buffer) => onChange({ buffer })}
+          display={dayText(settings.buffer)}
+          valueText={dayText(settings.buffer)}
+          scale={['0 days', '14 days']}
+          hint="Only suggest application dates with at least this many spare days (0 to 14), in case your records differ slightly from Immigration NZ&rsquo;s."
+        />
+        <Select
           label="Calendar range"
           hint="How far ahead from today the planning calendar looks for application dates."
-        >
-          <select
-            id={monthsId}
-            value={settings.months}
-            onChange={(e) => onChange({ months: Number(e.target.value) as Settings['months'] })}
-            aria-describedby={describedBy(monthsId, { hint: true })}
-            className={cn(CONTROL_CLASS, controlBorder(false), 'cursor-pointer')}
-          >
-            <option value={12}>12 months</option>
-            <option value={24}>24 months</option>
-            <option value={36}>36 months</option>
-          </select>
-        </FormField>
+          value={settings.months}
+          options={MONTH_OPTIONS}
+          onChange={(months) => onChange({ months: Number(months) as Settings['months'] })}
+        />
       </div>
     </details>
   );

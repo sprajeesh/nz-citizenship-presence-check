@@ -23,16 +23,35 @@ export type FormFieldProps = {
   hint?: string;
   error?: string;
   hideLabel?: boolean;
+  /** Shown at the right of the label row, e.g. the current value of a slider. */
+  labelAside?: ReactNode;
   children: ReactNode;
 };
 
 /** Label, control, helper text and error message with consistent spacing. */
-export function FormField({ id, label, hint, error, hideLabel, children }: FormFieldProps) {
+export function FormField({
+  id,
+  label,
+  hint,
+  error,
+  hideLabel,
+  labelAside,
+  children,
+}: FormFieldProps) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor={id} className={cn('text-sm font-medium', hideLabel && 'sr-only')}>
-        {label}
-      </label>
+      {labelAside ? (
+        <div className="flex items-baseline justify-between gap-3">
+          <label htmlFor={id} className="text-sm font-medium">
+            {label}
+          </label>
+          {labelAside}
+        </div>
+      ) : (
+        <label htmlFor={id} className={cn('text-sm font-medium', hideLabel && 'sr-only')}>
+          {label}
+        </label>
+      )}
       {children}
       {hint ? (
         <p id={`${id}-hint`} className="text-sm text-muted">
