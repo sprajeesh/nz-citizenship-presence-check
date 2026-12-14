@@ -7,9 +7,10 @@ const expect = baseExpect.configure({ timeout: 20_000 });
 const PAGES = [
   { path: '/about', link: 'About', heading: 'About Kiwi Citizen Planner' },
   { path: '/faq', link: 'FAQ', heading: 'Frequently asked questions' },
+  { path: '/contact', link: 'Contact us', heading: 'Contact us' },
 ] as const;
 
-test('header and footer link to About and FAQ from the planner', async ({ page }) => {
+test('header and footer link to About, FAQ and Contact us from the planner', async ({ page }) => {
   await page.goto('/');
   for (const landmark of ['banner', 'contentinfo'] as const) {
     for (const { link, path } of PAGES) {
