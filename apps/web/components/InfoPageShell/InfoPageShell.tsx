@@ -11,7 +11,7 @@ export type InfoPageShellProps = {
   children: ReactNode;
 };
 
-/** Shared frame for About and FAQ: header, branded backdrop, page title, content, footer. */
+/** Shared frame for the About, FAQ and Contact pages: header, branded backdrop, page title, content, footer. */
 export function InfoPageShell({ path, title, subtitle, children }: InfoPageShellProps) {
   return (
     <div className="kcp-info-bg">
