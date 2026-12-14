@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Disclosure } from '@/components/Disclosure/Disclosure';
 import { InfoPageShell } from '@/components/InfoPageShell/InfoPageShell';
 import { BRAND_NAME } from '@/lib/brand';
 import { FAQ_GROUPS } from '@/lib/faq';
@@ -45,21 +46,9 @@ export default function FaqPage() {
               </h2>
               <div className="space-y-3">
                 {group.items.map((item) => (
-                  <details
-                    key={item.id}
-                    className="group rounded-card border border-border bg-surface open:border-border-strong"
-                  >
-                    <summary className="flex min-h-control cursor-pointer list-none items-center justify-between gap-4 rounded-card px-5 py-3 font-medium [&::-webkit-details-marker]:hidden">
-                      {item.question}
-                      <span
-                        aria-hidden="true"
-                        className="shrink-0 text-accent transition-transform group-open:rotate-180"
-                      >
-                        ▾
-                      </span>
-                    </summary>
-                    <p className="max-w-3xl px-5 pb-4 text-muted">{item.answer}</p>
-                  </details>
+                  <Disclosure key={item.id} summary={item.question}>
+                    <p className="max-w-3xl text-muted">{item.answer}</p>
+                  </Disclosure>
                 ))}
               </div>
             </section>

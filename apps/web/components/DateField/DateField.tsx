@@ -1,5 +1,6 @@
 import { CalendarDays } from 'lucide-react';
 import { useId, type ChangeEventHandler, type Ref } from 'react';
+import { Button } from '@/components/Button/Button';
 import { cn } from '@/lib/cn';
 import {
   CONTROL_CLASS,
@@ -81,14 +82,13 @@ export function DateField({
           }
           className={cn(CONTROL_CLASS, controlBorder(isInvalid), 'pr-12')}
         />
-        <button
-          type="button"
+        <Button
+          variant="subtle"
           onClick={onOpenPicker}
           aria-label={`Choose ${label.toLowerCase()} from a calendar`}
-          className="absolute right-0 top-1/2 flex h-control w-control -translate-y-1/2 items-center justify-center rounded-control text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-text"
-        >
-          <CalendarDays size={18} aria-hidden="true" />
-        </button>
+          icon={<CalendarDays size={18} />}
+          className="absolute right-0 top-1/2 -translate-y-1/2"
+        />
         {/* Native picker only; the typed text above is the accessible control. */}
         <input
           ref={pickerRef}
