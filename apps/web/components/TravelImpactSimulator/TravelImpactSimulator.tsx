@@ -1,4 +1,5 @@
 import { Button } from '@/components/Button/Button';
+import { Callout } from '@/components/Callout/Callout';
 import { formatDate } from '@/lib/format';
 import type { ScenarioImpact } from '@/lib/scenario';
 
@@ -61,9 +62,7 @@ export function TravelImpactSimulator({
       </div>
 
       <div aria-live="polite">
-        {!empty && problem ? (
-          <p className="rounded-control bg-warn-bg p-3 text-sm text-warn">{problem}</p>
-        ) : null}
+        {!empty && problem ? <Callout>{problem}</Callout> : null}
         {impact ? (
           <div className="flex flex-col gap-3 rounded-control border border-dashed border-border-strong p-4">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">

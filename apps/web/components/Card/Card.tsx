@@ -1,4 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { IconTile } from '@/components/IconTile/IconTile';
 import { cn } from '@/lib/cn';
 
 export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
@@ -30,14 +31,7 @@ export function Card({
       {title ? (
         <div className="mb-4 flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
-            {icon ? (
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-surface-2 text-accent"
-              >
-                {icon}
-              </span>
-            ) : null}
+            {icon ? <IconTile>{icon}</IconTile> : null}
             <div className="min-w-0">
               <h2 className="text-lg font-semibold leading-7">{title}</h2>
               {description ? <p className="text-sm text-muted">{description}</p> : null}

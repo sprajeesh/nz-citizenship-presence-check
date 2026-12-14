@@ -1,7 +1,7 @@
-import { TriangleAlert } from 'lucide-react';
 import type { FormEventHandler, ReactNode, Ref } from 'react';
 import { Badge } from '@/components/Badge/Badge';
 import { Button } from '@/components/Button/Button';
+import { Callout } from '@/components/Callout/Callout';
 import { Toggle } from '@/components/Toggle/Toggle';
 import { plural } from '@/lib/format';
 
@@ -66,21 +66,11 @@ export function TripForm({
         </p>
       ) : null}
       {conflict ? (
-        <p
-          id={conflictId}
-          role="alert"
-          className="flex items-start gap-2 rounded-control bg-bad-bg p-3 text-sm font-medium text-bad"
-        >
-          <TriangleAlert size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
+        <Callout tone="bad" alert id={conflictId}>
           {conflict}
-        </p>
+        </Callout>
       ) : null}
-      {warning ? (
-        <p className="flex items-start gap-2 rounded-control bg-warn-bg p-3 text-sm text-warn">
-          <TriangleAlert size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
-          {warning}
-        </p>
-      ) : null}
+      {warning ? <Callout>{warning}</Callout> : null}
       <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
         <Button type="button" variant="ghost" onClick={onCancel}>
           Cancel

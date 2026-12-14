@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
+import { IconTile } from '@/components/IconTile/IconTile';
 import { Dialog, type DialogBindings } from '@/components/Dialog/Dialog';
 
 export type ConfirmDialogProps = {
@@ -26,12 +27,9 @@ export function ConfirmDialog({
   return (
     <Dialog bindings={dialog} labelledBy={titleId} describedBy={descId} size="sm">
       <div className="flex items-start gap-3">
-        <span
-          aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-bad-bg text-bad"
-        >
+        <IconTile tone="bad">
           <TriangleAlert size={18} />
-        </span>
+        </IconTile>
         <div>
           <h2 id={titleId} className="text-lg font-semibold leading-7">
             {title}
