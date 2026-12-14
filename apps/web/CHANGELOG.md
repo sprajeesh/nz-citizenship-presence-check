@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.6.0...web@v0.7.0) (2026-12-14)
+
+
+### Features
+
+* **web:** show app version in header and footer ([#119](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/119)) ([2d0abc6](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/2d0abc6197908d512ca0f890c284c60ae45cb719))
+
 ## [0.6.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.5.0...web@v0.6.0) (2026-12-14)
 
 
