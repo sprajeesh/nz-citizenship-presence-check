@@ -81,6 +81,50 @@ body {
   line-height: 1.5;
 }
 
+/*
+ * Backdrop for the About and FAQ pages: a faint teal glow plus a calendar-like grid of day cells
+ * (the app's subject), fading out down the page. Decorative only; text stays on a plain colour.
+ */
+.kcp-info-bg {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(
+      60rem 28rem at 85% -8rem,
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40rem 24rem at -5% 12rem,
+      color-mix(in srgb, var(--accent) 9%, transparent),
+      transparent 70%
+    );
+  background-repeat: no-repeat;
+}
+.kcp-info-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: -1;
+  height: 32rem;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--accent) 8%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--accent) 8%, transparent) 1px, transparent 1px);
+  background-size: 2.25rem 2.25rem;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 100%);
+}
+@media print {
+  .kcp-info-bg {
+    background: none;
+  }
+  .kcp-info-bg::before {
+    display: none;
+  }
+}
+
 @media print {
   @page {
     margin: 15mm;
