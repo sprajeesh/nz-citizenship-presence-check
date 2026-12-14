@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { BrandMark, BrandName } from '@/components/BrandMark/BrandMark';
+import { TextLink } from '@/components/TextLink/TextLink';
+import { GOVT_NZ_PRESENCE_URL } from '@/lib/links';
 import { SiteNav } from '@/components/SiteNav/SiteNav';
 
 export type FooterProps = {
@@ -24,11 +26,14 @@ export function Footer({ current }: FooterProps) {
         <SiteNav label="Footer" current={current} className="-mr-3" />
       </div>
       <p>
-        Planning aid only. This is not legal advice or an official assessment. The next eligibility
-        date is only a calculation: double-check it in the official NZ presence calculator before
-        you start your application. The rules may change (a citizenship test is planned for late
-        2027). Confirm with Immigration New Zealand or the Department of Internal Affairs before you
-        apply. Your dates stay in your browser and are never sent to a server.
+        Planning aid only. This is not legal advice or an official assessment. Any eligibility date
+        shown is only a calculation: double-check it in the{' '}
+        <TextLink href={GOVT_NZ_PRESENCE_URL} external>
+          official NZ presence calculator
+        </TextLink>{' '}
+        before you start your application. The rules may change (a citizenship test is planned for
+        late 2027). Confirm with Immigration New Zealand or the Department of Internal Affairs
+        before you apply. Your dates stay in your browser and are never sent to a server.
       </p>
     </footer>
   );

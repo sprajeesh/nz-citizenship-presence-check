@@ -14,8 +14,8 @@ reader audit that logic against the sources.
 - Department of Internal Affairs / Immigration New Zealand guidance (confirm current wording before
   relying on this tool; rules may change).
 
-> Planning aid only, not legal advice or an official assessment. The next eligibility date is only a
-> calculation: double-check it in the official NZ presence calculator before you start your
+> Planning aid only, not legal advice or an official assessment. Any eligibility date shown is only a
+> calculation: double-check it in the [official NZ presence calculator](https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/) before you start your
 > application.
 
 ## The test

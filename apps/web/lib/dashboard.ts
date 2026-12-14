@@ -1,3 +1,4 @@
+import { CALCULATOR_DISCLAIMER } from './links';
 import {
   absentInterval,
   DEFAULT_STRICT_COUNTING,
@@ -229,8 +230,7 @@ export type StatusView = {
   detail: string;
 };
 
-export const STATUS_DISCLAIMER =
-  'This is a planning aid, not an official assessment. Physical presence is only one citizenship requirement: other requirements, such as good character, still apply. The next eligibility date is only a calculation: double-check it in the official NZ presence calculator before you start your application.';
+export const STATUS_DISCLAIMER = `This is a planning aid, not an official assessment. Physical presence is only one citizenship requirement: other requirements, such as good character, still apply. ${CALCULATOR_DISCLAIMER}`;
 
 const daysBetween = (from: string, to: string) => toDayNumber(to) - toDayNumber(from);
 
