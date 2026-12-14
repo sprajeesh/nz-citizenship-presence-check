@@ -3,6 +3,7 @@
 import type { Input } from '@kcp/domain';
 import { useMemo, useState } from 'react';
 import { Card } from '@/components/Card/Card';
+import { DateFieldContainer } from '@/containers/DateFieldContainer/DateFieldContainer';
 import { TravelImpactSimulator } from '@/components/TravelImpactSimulator/TravelImpactSimulator';
 import { runScenario, validateScenario, type ScenarioDraft } from '@/lib/scenario';
 
@@ -22,9 +23,21 @@ export function TravelImpactContainer({ input, today }: TravelImpactContainerPro
       description="See how a possible future trip could change your results."
     >
       <TravelImpactSimulator
-        left={draft.left}
-        returned={draft.returned}
-        onChange={(patch) => setDraft((d) => ({ ...d, ...patch }))}
+        departureField={
+          <DateFieldContainer
+            label="Hypothetical departure date"
+            value={draft.left}
+            onChange={(left) => setDraft((d) => ({ ...d, left }))}
+          />
+        }
+        returnField={
+          <DateFieldContainer
+            label="Hypothetical return date"
+            value={draft.returned}
+            onChange={(returned) => setDraft((d) => ({ ...d, returned }))}
+          />
+        }
+        empty={!draft.left && !draft.returned}
         onReset={() => setDraft({ left: '', returned: '' })}
         problem={problem}
         impact={impact}

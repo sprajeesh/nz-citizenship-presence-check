@@ -14,9 +14,9 @@ describe('TravelImpactSimulator', () => {
     const onReset = vi.fn();
     render(
       <TravelImpactSimulator
-        left="2027-01-01"
-        returned="2027-02-01"
-        onChange={() => {}}
+        departureField={<input aria-label="Departure" />}
+        returnField={<input aria-label="Return" />}
+        empty={false}
         onReset={onReset}
         problem={null}
         impact={null}
@@ -29,9 +29,9 @@ describe('TravelImpactSimulator', () => {
   it('disables clear while empty and reports no problem yet', () => {
     render(
       <TravelImpactSimulator
-        left=""
-        returned=""
-        onChange={() => {}}
+        departureField={<input aria-label="Departure" />}
+        returnField={<input aria-label="Return" />}
+        empty={true}
         onReset={() => {}}
         problem="Enter both"
         impact={null}
@@ -43,9 +43,9 @@ describe('TravelImpactSimulator', () => {
   it('reports a problem with the dates', () => {
     render(
       <TravelImpactSimulator
-        left="2027-01-01"
-        returned=""
-        onChange={() => {}}
+        departureField={<input aria-label="Departure" />}
+        returnField={<input aria-label="Return" />}
+        empty={false}
         onReset={() => {}}
         problem="Enter both a departure and a return date."
         impact={null}
@@ -56,9 +56,9 @@ describe('TravelImpactSimulator', () => {
   it('labels results as hypothetical and shows changes per period', () => {
     render(
       <TravelImpactSimulator
-        left="2027-01-01"
-        returned="2027-02-01"
-        onChange={() => {}}
+        departureField={<input aria-label="Departure" />}
+        returnField={<input aria-label="Return" />}
+        empty={false}
         onReset={() => {}}
         problem={null}
         impact={impact}
@@ -68,20 +68,5 @@ describe('TravelImpactSimulator', () => {
     expect(screen.getByText('Your earliest potential date does not change.')).toBeInTheDocument();
     expect(screen.getByRole('table')).toHaveTextContent('Year 1');
     expect(screen.getAllByText('−30').length).toBeGreaterThan(0);
-  });
-  it('reports edits', async () => {
-    const onChange = vi.fn();
-    render(
-      <TravelImpactSimulator
-        left=""
-        returned=""
-        onChange={onChange}
-        onReset={() => {}}
-        problem={null}
-        impact={null}
-      />,
-    );
-    await userEvent.type(screen.getByLabelText('Hypothetical departure date'), '2027-01-01');
-    expect(onChange).toHaveBeenCalledWith({ left: '2027-01-01' });
   });
 });

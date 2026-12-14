@@ -1,12 +1,15 @@
+import type { ReactNode } from 'react';
 import { Button } from '@/components/Button/Button';
 import { Callout } from '@/components/Callout/Callout';
 import { formatDate } from '@/lib/format';
 import type { ScenarioImpact } from '@/lib/scenario';
 
 export type TravelImpactSimulatorProps = {
-  left: string;
-  returned: string;
-  onChange: (patch: { left?: string; returned?: string }) => void;
+  /** The two date fields, built by the container. */
+  departureField: ReactNode;
+  returnField: ReactNode;
+  /** True while neither date is filled in; disables Clear. */
+  empty: boolean;
   onReset: () => void;
   /** Why the dates cannot be run, or null. Hidden while both fields are empty. */
   problem: string | null;
@@ -18,19 +21,15 @@ const delta = (before: number, after: number) => {
   return d === 0 ? 'no change' : `${d > 0 ? '+' : '−'}${Math.abs(d)}`;
 };
 
-const input =
-  'min-h-control w-full rounded-control border border-border-strong bg-surface-2 px-3 text-sm text-text';
-
 /** Hypothetical trip entry and its effect. Nothing here touches the recorded travel history. */
 export function TravelImpactSimulator({
-  left,
-  returned,
-  onChange,
+  departureField,
+  returnField,
+  empty,
   onReset,
   problem,
   impact,
 }: TravelImpactSimulatorProps) {
-  const empty = !left && !returned;
   return (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted">
@@ -38,24 +37,8 @@ export function TravelImpactSimulator({
         your travel history and is cleared when you reset or reload.
       </p>
       <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-        <label className="flex flex-col gap-1 text-sm font-medium">
-          Hypothetical departure date
-          <input
-            type="date"
-            className={input}
-            value={left}
-            onChange={(e) => onChange({ left: e.target.value })}
-          />
-        </label>
-        <label className="flex flex-col gap-1 text-sm font-medium">
-          Hypothetical return date
-          <input
-            type="date"
-            className={input}
-            value={returned}
-            onChange={(e) => onChange({ returned: e.target.value })}
-          />
-        </label>
+        {departureField}
+        {returnField}
         <Button variant="secondary" onClick={onReset} disabled={empty}>
           Clear what-if trip
         </Button>
