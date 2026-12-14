@@ -1,5 +1,6 @@
-import { ExternalLink, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
+import { TextLink } from '@/components/TextLink/TextLink';
 import { GOVT_NZ_PRESENCE_URL } from '@/lib/links';
 
 export { GOVT_NZ_PRESENCE_URL };
@@ -22,15 +23,9 @@ export function EmptyState({ onLoadExample }: EmptyStateProps) {
         <Button variant="primary" icon={<Sparkles size={16} />} onClick={onLoadExample}>
           Load example
         </Button>
-        <a
-          href={GOVT_NZ_PRESENCE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-control items-center gap-1.5 text-sm font-medium text-accent underline underline-offset-4 transition-colors duration-150 hover:text-accent-hover"
-        >
+        <TextLink href={GOVT_NZ_PRESENCE_URL} external className="min-h-control text-sm">
           Official presence requirements and self-check
-          <ExternalLink size={14} aria-hidden="true" />
-        </a>
+        </TextLink>
       </div>
     </div>
   );

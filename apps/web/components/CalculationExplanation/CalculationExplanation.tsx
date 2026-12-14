@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { TextLink } from '@/components/TextLink/TextLink';
 import type { Explanation } from '@/lib/explanation';
 
 export type CalculationExplanationProps = {
@@ -50,15 +50,9 @@ export function CalculationExplanation({ explanation, officialUrl }: Calculation
           Zealand Government and does not give legal advice. Check the rules that apply to you with
           the official source.
         </p>
-        <a
-          href={officialUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-control items-center gap-1.5 font-medium text-accent underline underline-offset-4 hover:text-accent-hover"
-        >
+        <TextLink href={officialUrl} external className="min-h-control">
           Official New Zealand citizenship guidance (govt.nz)
-          <ExternalLink size={14} aria-hidden="true" />
-        </a>
+        </TextLink>
       </div>
     </details>
   );

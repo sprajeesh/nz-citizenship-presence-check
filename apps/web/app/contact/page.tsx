@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Card } from '@/components/Card/Card';
+import { TextLink } from '@/components/TextLink/TextLink';
 import { InfoPageShell } from '@/components/InfoPageShell/InfoPageShell';
 import { GITHUB_ISSUES_URL, GITHUB_NEW_ISSUE_URL } from '@/lib/links';
 
@@ -9,8 +9,6 @@ export const metadata: Metadata = {
   description:
     'Report a problem, suggest an improvement or flag a rule that looks wrong in Kiwi Citizen Planner.',
 };
-
-const linkClass = 'font-medium text-accent underline hover:text-accent-hover';
 
 export default function ContactPage() {
   return (
@@ -41,15 +39,9 @@ export default function ContactPage() {
         <Card title="Suggest an improvement">
           <p>
             Ideas for new checks, clearer wording or a better layout are welcome. You can also{' '}
-            <a
-              href={GITHUB_ISSUES_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkClass}
-            >
+            <TextLink href={GITHUB_ISSUES_URL} external>
               browse existing issues
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>{' '}
+            </TextLink>{' '}
             to add your support.
           </p>
         </Card>
@@ -65,9 +57,9 @@ export default function ContactPage() {
             We cannot give legal advice or assess an application. For questions about your own
             situation, contact Immigration New Zealand or the Department of Internal Affairs. For
             how the planner counts days, see the{' '}
-            <Link href="/faq" data-carry-plan className={linkClass}>
+            <TextLink href="/faq" data-carry-plan>
               FAQ
-            </Link>
+            </TextLink>
             .
           </p>
         </Card>

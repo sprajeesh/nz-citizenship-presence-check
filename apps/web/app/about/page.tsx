@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Card } from '@/components/Card/Card';
+import { TextLink } from '@/components/TextLink/TextLink';
 import { InfoPageShell } from '@/components/InfoPageShell/InfoPageShell';
 import { GOVT_NZ_PRESENCE_URL } from '@/lib/links';
 
@@ -52,23 +52,15 @@ export default function AboutPage() {
             presence only. Other requirements, such as good character, are not covered, and the
             rules may change. Confirm with Immigration New Zealand or the Department of Internal
             Affairs before you apply. Official guidance is on{' '}
-            <a
-              href={GOVT_NZ_PRESENCE_URL}
-              rel="noopener noreferrer"
-              className="font-medium text-accent underline hover:text-accent-hover"
-            >
+            <TextLink href={GOVT_NZ_PRESENCE_URL} external>
               govt.nz
-            </a>
+            </TextLink>
             .
           </p>
         </Card>
       </div>
       <p className="mt-8">
-        Questions about how the rule is counted? Read the{' '}
-        <Link href="/faq" className="font-medium text-accent underline hover:text-accent-hover">
-          FAQ
-        </Link>
-        .
+        Questions about how the rule is counted? Read the <TextLink href="/faq">FAQ</TextLink>.
       </p>
     </InfoPageShell>
   );
