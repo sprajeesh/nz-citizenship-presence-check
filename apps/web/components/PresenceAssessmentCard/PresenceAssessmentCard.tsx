@@ -64,7 +64,7 @@ export function PresenceAssessmentCard({
       )}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="assessment-heading" className="text-lg font-semibold">
+        <h2 id="assessment-heading" className="text-title">
           Presence assessment
         </h2>
         <EligibilityStatus status={status.status} tone={status.tone} label={status.label} />

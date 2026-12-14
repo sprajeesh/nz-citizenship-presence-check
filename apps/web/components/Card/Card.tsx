@@ -33,7 +33,7 @@ export function Card({
           <div className="flex min-w-0 items-start gap-3">
             {icon ? <IconTile>{icon}</IconTile> : null}
             <div className="min-w-0">
-              <h2 className="text-lg font-semibold leading-7">{title}</h2>
+              <h2 className="text-title">{title}</h2>
               {description ? <p className="text-sm text-muted">{description}</p> : null}
             </div>
           </div>

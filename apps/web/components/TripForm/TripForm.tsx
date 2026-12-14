@@ -43,7 +43,7 @@ export function TripForm({
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
       <div>
-        <h2 id={titleId} className="text-lg font-semibold leading-7">
+        <h2 id={titleId} className="text-title">
           {mode === 'add' ? 'Add a trip' : 'Edit trip'}
         </h2>
         <p className="text-sm text-muted">

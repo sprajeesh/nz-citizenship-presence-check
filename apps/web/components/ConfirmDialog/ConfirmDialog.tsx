@@ -31,7 +31,7 @@ export function ConfirmDialog({
           <TriangleAlert size={18} />
         </IconTile>
         <div>
-          <h2 id={titleId} className="text-lg font-semibold leading-7">
+          <h2 id={titleId} className="text-title">
             {title}
           </h2>
           <p id={descId} className="mt-1 text-sm text-muted">

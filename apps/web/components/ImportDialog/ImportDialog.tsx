@@ -42,7 +42,7 @@ export function ImportDialog({
 
   return (
     <Dialog bindings={dialog} labelledBy={titleId} size="lg">
-      <h2 id={titleId} className="text-lg font-semibold leading-7">
+      <h2 id={titleId} className="text-title">
         Import trips
       </h2>
       <p className="text-sm text-muted">

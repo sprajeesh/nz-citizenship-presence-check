@@ -87,7 +87,7 @@ export function EarliestApplicationDateCard({
       )}
 
       <section aria-labelledby="comparison-heading" className="mt-5 border-t border-border pt-4">
-        <h3 id="comparison-heading" className="text-base font-semibold">
+        <h3 id="comparison-heading" className="text-subtitle">
           Earliest date or buffered date
         </h3>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">

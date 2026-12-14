@@ -75,6 +75,18 @@
   --container-page: 72rem;
 }
 
+/* Heading scale: use these instead of repeating size, weight and leading per component. */
+@utility text-title {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+@utility text-subtitle {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
