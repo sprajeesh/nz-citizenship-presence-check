@@ -4,7 +4,9 @@ Check whether you meet the physical presence requirement for New Zealand citizen
 see the best dates to apply. Everything is calculated in your browser and your dates are never sent
 to a server ([how](docs/architecture.md#privacy-and-data-flow)).
 
-> Planning aid only. Not legal advice or an official assessment. Confirm with Immigration New
+> Planning aid only. Not legal advice or an official assessment. The next eligibility date is only
+> a calculation: double-check it in the official NZ presence calculator before you start your
+> application. Confirm with Immigration New
 > Zealand or the Department of Internal Affairs before you apply.
 
 ## The rule in short

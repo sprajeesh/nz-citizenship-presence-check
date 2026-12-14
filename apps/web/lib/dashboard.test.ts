@@ -189,5 +189,6 @@ describe('STATUS_DISCLAIMER', () => {
   it('does not present the planned citizenship test as a current requirement', () => {
     expect(STATUS_DISCLAIMER).not.toMatch(/citizenship test/i);
     expect(STATUS_DISCLAIMER).toMatch(/not an official assessment/);
+    expect(STATUS_DISCLAIMER).toMatch(/double-check it in the official NZ presence calculator/);
   });
 });
