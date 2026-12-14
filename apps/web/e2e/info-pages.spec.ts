@@ -1,5 +1,8 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect as baseExpect, test } from '@playwright/test';
+
+// `next dev` compiles each route on first visit, which can exceed the default 5s under load.
+const expect = baseExpect.configure({ timeout: 20_000 });
 
 const PAGES = [
   { path: '/about', link: 'About', heading: 'About Kiwi Citizen Planner' },
@@ -16,10 +19,13 @@ test('header and footer link to About and FAQ from the planner', async ({ page }
       );
     }
   }
-  await page.getByRole('banner').getByRole('link', { name: 'FAQ' }).click();
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Frequently asked questions' }),
-  ).toBeVisible();
+  // A click that lands before the planner has hydrated does not navigate, so retry it.
+  await expect(async () => {
+    await page.getByRole('banner').getByRole('link', { name: 'FAQ' }).click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Frequently asked questions' }),
+    ).toBeVisible({ timeout: 3_000 });
+  }).toPass({ timeout: 30_000 });
   await page.getByRole('contentinfo').getByRole('link', { name: 'About' }).click();
   await expect(
     page.getByRole('heading', { level: 1, name: 'About Kiwi Citizen Planner' }),
@@ -57,4 +63,22 @@ test('an FAQ answer opens from its question', async ({ page }) => {
   await expect(answer).toBeHidden();
   await page.getByText('What rule does the planner check?').click();
   await expect(answer).toBeVisible();
+});
+
+test('the plan survives a round trip through About and FAQ without remember', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await expect(page.getByRole('main').getByRole('listitem').first()).toContainText('12 Mar 2022');
+  await expect.poll(() => page.evaluate(() => location.hash)).not.toBe('');
+  const hash = await page.evaluate(() => location.hash);
+
+  await page.getByRole('banner').getByRole('link', { name: 'About' }).click();
+  await expect(page).toHaveURL(new RegExp(`/about${hash.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`));
+  await page.getByRole('contentinfo').getByRole('link', { name: 'FAQ' }).click();
+  await expect(page).toHaveURL(/\/faq#/);
+  await page.getByRole('link', { name: 'Privacy and your data' }).click();
+  expect(await page.evaluate(() => location.hash)).toBe(hash); // topic scroll leaves the plan alone
+  await page.getByRole('link', { name: '← Back to the planner' }).click();
+
+  await expect(page.getByRole('main').getByRole('listitem').first()).toContainText('12 Mar 2022');
 });
