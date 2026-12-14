@@ -78,6 +78,14 @@ test('the plan survives a round trip through About and FAQ without remember', as
   await expect(page).toHaveURL(/\/faq#/);
   await page.getByRole('link', { name: 'Privacy and your data' }).click();
   expect(await page.evaluate(() => location.hash)).toBe(hash); // topic scroll leaves the plan alone
+  // The skip link and "open in new tab" must not lose the plan either.
+  await page.getByRole('link', { name: 'Skip to content' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('main')).toBeFocused();
+  expect(await page.evaluate(() => location.hash)).toBe(hash);
+  const about = page.getByRole('banner').getByRole('link', { name: 'About' });
+  await about.dispatchEvent('pointerdown', { button: 1 });
+  expect(await about.getAttribute('href')).toBe(`/about${hash}`);
   await page.getByRole('link', { name: '← Back to the planner' }).click();
 
   await expect(page.getByRole('main').getByRole('listitem').first()).toContainText('12 Mar 2022');
