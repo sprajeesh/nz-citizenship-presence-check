@@ -17,6 +17,7 @@ export function InfoPageShell({ path, title, subtitle, children }: InfoPageShell
     <div className="kcp-info-bg">
       <a
         href="#main"
+        data-scroll-to="main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-control focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-contrast"
       >
         Skip to content
