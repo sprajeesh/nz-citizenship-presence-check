@@ -51,7 +51,7 @@ function Cell({
   onSelect: (id: string | null) => void;
 }) {
   const classes = cn(
-    'relative flex aspect-square min-h-11 w-full flex-col items-center justify-center rounded-md border border-transparent text-sm tabular-nums',
+    'relative flex aspect-square min-h-11 w-full flex-col items-center justify-center rounded-cell border border-transparent text-sm tabular-nums',
     KIND[d.kind],
     d.today && 'ring-2 ring-text ring-offset-1 ring-offset-surface',
     d.planned && 'outline outline-2 -outline-offset-2 outline-accent',
