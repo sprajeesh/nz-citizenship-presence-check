@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { SkipLink } from '@/components/SkipLink/SkipLink';
 import { ApplicationHeader } from '@/components/ApplicationHeader/ApplicationHeader';
 
 export type PlannerLayoutProps = {
@@ -12,16 +13,7 @@ export type PlannerLayoutProps = {
 export function PlannerLayout({ inputs, results, onSkipToContent }: PlannerLayoutProps) {
   return (
     <>
-      <a
-        href="#main"
-        onClick={(e) => {
-          e.preventDefault();
-          onSkipToContent();
-        }}
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-10 focus:rounded-control focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-contrast print:hidden"
-      >
-        Skip to content
-      </a>
+      <SkipLink onActivate={onSkipToContent} className="print:hidden" />
       <ApplicationHeader />
       <main
         id="main"

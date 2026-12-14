@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Card } from '@/components/Card/Card';
+import { LinkButton } from '@/components/LinkButton/LinkButton';
 import { TextLink } from '@/components/TextLink/TextLink';
 import { InfoPageShell } from '@/components/InfoPageShell/InfoPageShell';
 import { BRAND_NAME } from '@/lib/brand';
@@ -25,15 +26,9 @@ export default function ContactPage() {
             most.
           </p>
           <p className="mt-4">
-            <a
-              href={GITHUB_NEW_ISSUE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-control items-center rounded-control bg-accent px-4 text-sm font-medium text-accent-contrast hover:bg-accent-hover"
-            >
+            <LinkButton href={GITHUB_NEW_ISSUE_URL} external variant="primary">
               Open an issue on GitHub
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            </LinkButton>
           </p>
         </Card>
         <Card title="Suggest an improvement">
