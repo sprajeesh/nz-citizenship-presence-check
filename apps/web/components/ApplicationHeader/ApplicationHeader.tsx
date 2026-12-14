@@ -23,7 +23,7 @@ export function ApplicationHeader({ variant = 'planner', current }: ApplicationH
               </h1>
             ) : (
               <p className="text-xl font-semibold tracking-tight sm:text-2xl">
-                <Link href="/" className="hover:text-accent">
+                <Link href="/" data-carry-plan className="hover:text-accent">
                   Kiwi Citizen Planner
                 </Link>
               </p>

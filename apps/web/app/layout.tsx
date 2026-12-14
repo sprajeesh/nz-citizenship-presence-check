@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
 import { BRAND_THEME_COLOR } from '@/lib/brand';
+import { PlanLinksContainer } from '@/containers/PlanLinksContainer/PlanLinksContainer';
 import { getSiteUrl } from '@/lib/siteUrl';
 import './globals.css';
 
@@ -43,7 +44,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-NZ" className={inter.variable}>
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased">
+        <PlanLinksContainer />
+        {children}
+      </body>
     </html>
   );
 }

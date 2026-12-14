@@ -22,6 +22,7 @@ export default function FaqPage() {
               <li key={group.id}>
                 <a
                   href={`#${group.id}`}
+                  data-scroll-to={group.id}
                   className="inline-flex min-h-control items-center rounded-control border border-border bg-surface px-3 text-sm font-medium hover:border-accent lg:w-full"
                 >
                   {group.title}

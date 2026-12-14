@@ -23,6 +23,7 @@ export function SiteNav({ label, current, className }: SiteNavProps) {
           <li key={href}>
             <Link
               href={href}
+              data-carry-plan
               aria-current={current === href ? 'page' : undefined}
               className={cn(
                 'inline-flex min-h-control items-center rounded-control px-3 text-sm font-medium text-muted hover:text-text',

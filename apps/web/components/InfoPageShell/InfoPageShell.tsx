@@ -27,7 +27,11 @@ export function InfoPageShell({ path, title, subtitle, children }: InfoPageShell
         tabIndex={-1}
         className="mx-auto max-w-[72rem] px-4 py-8 focus:outline-none sm:px-6 sm:py-12"
       >
-        <Link href="/" className="text-sm font-medium text-accent hover:text-accent-hover">
+        <Link
+          href="/"
+          data-carry-plan
+          className="text-sm font-medium text-accent hover:text-accent-hover"
+        >
           ← Back to the planner
         </Link>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>

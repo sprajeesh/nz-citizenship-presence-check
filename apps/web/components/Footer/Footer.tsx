@@ -12,6 +12,7 @@ export function Footer({ current }: FooterProps) {
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/"
+          data-carry-plan
           className="inline-flex min-h-control items-center font-medium text-text hover:text-accent"
         >
           Kiwi Citizen Planner
