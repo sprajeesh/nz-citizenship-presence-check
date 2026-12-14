@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.7.0...web@v0.8.0) (2026-12-14)
+
+
+### Features
+
+* **web:** tell users to double-check dates in the official presence calculator ([#125](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/125)) ([2722bca](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/2722bca6e845ba50ea17055ba819235ccb8d9425))
+
 ## [0.7.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.6.0...web@v0.7.0) (2026-12-14)
 
 
