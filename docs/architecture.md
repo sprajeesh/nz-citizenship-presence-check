@@ -1,25 +1,12 @@
 # Architecture
 
-Kiwi Citizen Planner is one Next.js app plus one pure TypeScript package. There is no backend of
-our own: the browser computes every result locally.
+Kiwi Citizen Planner is one Next.js app plus one pure TypeScript package. There is no backend of our
+own: the browser computes every result locally, and a Cloudflare Worker only delivers the page.
 
-```
-┌──────────────────────────── Browser ────────────────────────────┐
-│  apps/web (React UI)                                            │
-│    containers  → state, URL hash, localStorage, clipboard       │
-│    components  → presentational only                            │
-│    lib         → view models, formatting, URL state             │
-│          │ imports only the public entry point                  │
-│          ▼                                                      │
-│  packages/domain  (@kcp/domain)                                 │
-│    rules · calendar · model + zod schemas · evaluate · scan     │
-└─────────────────────────────────────────────────────────────────┘
-        ▲ served by
-┌───────┴──────────────┐
-│ Next.js server       │  static page + GET /api/health only.
-│ (apps/web)           │  Never receives trip or residence dates.
-└──────────────────────┘
-```
+![Architecture: the browser runs apps/web and @kcp/domain and keeps dates in the URL hash, optional localStorage and the clipboard; a Cloudflare Worker serves the page; GitHub Actions deploys it.](architecture.svg)
+
+The diagram is [architecture.drawio](architecture.drawio). Edit it in [draw.io](https://app.diagrams.net)
+and re-export `architecture.svg` (File, Export as, SVG) in the same change.
 
 ## Packages
 
@@ -34,12 +21,29 @@ our own: the browser computes every result locally.
    not reach into the package's internal files.
 2. `@kcp/domain` imports nothing from `apps/*`, React, Next or any Node API, and does not read the
    clock, `process` or globals. "Today" is always passed in. ESLint enforces this for
-   `packages/domain/src` (see `eslint.config.mjs`).
+   `packages/domain/src` (see `eslint.config.mjs`). Dates are integer UTC day numbers
+   ([rules.md](rules.md#dates)).
 3. In `apps/web`, only containers hold business logic and side effects; components are
-   presentational and have their own test file.
-4. No user dates are ever sent to, logged or stored by a server.
+   presentational and have their own test file. Rule logic is never duplicated in `apps/web`: view
+   models in `lib/` only select, subtract and word what the domain returns.
+4. No user dates are ever sent to, logged or stored by a server (see [Privacy](#privacy-and-data-flow)).
 
-Full boundary tooling (for example `dependency-cruiser`) is not yet in place; see the roadmap.
+Rules 1, 3 and 4 rely on review: boundary tooling for the web app is deferred
+([ADR 0005](adr/0005-boundary-tool.md)).
+
+## Web app layout
+
+```
+apps/web
+  app/          routes: / (planner), /about, /faq, /contact, /api/health; layout, manifest, globals.css
+  containers/   PlannerContainer owns the planner state and renders the Inputs and Results
+                containers; others wrap trips, dialogs, import, the calendar, what-if and share links
+  components/   presentational UI and the shared primitives (table below)
+  lib/          view models (analysis, dashboard, timeline, explanation, print), URL and storage
+                codec (state, storage, paste), formatting, brand, security headers
+  e2e/          Playwright specs, including axe, responsive and CSP checks
+  middleware.ts per-request CSP nonce and security headers
+```
 
 ## Domain package layout
 
@@ -53,8 +57,26 @@ packages/domain/src
   index.ts    the only public entry point
 ```
 
-The package is consumed as TypeScript source (`transpilePackages` in Next.js, direct in Vitest),
-so there is no build step. See ADR 0006.
+The package is consumed as TypeScript source (`transpilePackages` in Next.js, direct in Vitest), so
+there is no build step ([ADR 0006](adr/0006-domain-build-setup.md)). What the operations compute is
+in [rules.md](rules.md).
+
+## Privacy and data flow
+
+- Trip and residence dates exist only in the browser: in memory, in the URL hash (so a plan can be
+  shared or bookmarked), and in `localStorage` only if the user ticks "Remember on this device".
+- The Worker serves the page and static assets and answers `GET /api/health`
+  (`{ ok, version }`). It never receives dates, and the app logs nothing about user input.
+- Analytics, accounts and server-side storage are out of scope ([roadmap](roadmap.md)).
+
+## Delivery and security
+
+- Hosting is Cloudflare Workers through OpenNext ([ADR 0004](adr/0004-cloudflare-adapter.md)).
+  Configuration is `apps/web/wrangler.jsonc` and `apps/web/open-next.config.ts`.
+- `middleware.ts` sets a per-request nonce CSP and the other security headers;
+  `public/_headers` repeats the fixed ones for static assets
+  ([ADR 0008](adr/0008-security-headers.md)).
+- CI, release and deploy are described in [releasing.md](releasing.md).
 
 ## UI primitives
 

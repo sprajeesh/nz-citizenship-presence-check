@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 770" width="1000" height="770" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Kiwi Citizen Planner architecture</title>
+<desc id="d">The browser runs the Next.js app and the pure domain package and keeps trip dates in the URL hash, optional localStorage and the clipboard. A Cloudflare Worker serves the page, static assets and a health check. GitHub Actions tests, releases and deploys to the Worker.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#333"/></marker></defs>
+<rect width="1000" height="770" fill="#fff"/>
+<text x="20" y="38" font-size="18" font-weight="700" fill="#111">Kiwi Citizen Planner: architecture</text>
+<rect x="20" y="60" width="680" height="650" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="30" y="80" font-size="13" font-weight="700" fill="#111">Browser: every result is computed here</text>
+<rect x="40" y="100" width="450" height="360" rx="6" fill="#ffffff" stroke="#6c8ebf" stroke-width="1.5"/>
+<text x="50" y="120" font-size="13" font-weight="700" fill="#111">apps/web (Next.js + React)</text>
+<rect x="40" y="500" width="640" height="190" rx="6" fill="#d5e8d4" stroke="#82b366" stroke-width="1.5"/>
+<text x="50" y="520" font-size="13" font-weight="700" fill="#111">packages/domain (@kcp/domain): pure TypeScript, depends on zod only</text>
+<rect x="780" y="60" width="200" height="340" rx="6" fill="#ffe6cc" stroke="#d79b00" stroke-width="1.5"/>
+<text x="790" y="80" font-size="13" font-weight="700" fill="#111">Cloudflare Worker</text>
+<text x="790" y="96" font-size="13" font-weight="700" fill="#111">(OpenNext)</text>
+<rect x="780" y="440" width="200" height="270" rx="6" fill="#f5f5f5" stroke="#666666" stroke-width="1.5"/>
+<text x="790" y="460" font-size="13" font-weight="700" fill="#111">GitHub Actions</text>
+<rect x="60" y="140" width="410" height="56" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="265.0" y="165.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">app/</text>
+<text x="265.0" y="179.0" font-size="11" text-anchor="middle" fill="#111">routes: / (planner), /about, /faq, /contact</text>
+<rect x="60" y="225" width="170" height="90" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="145.0" y="260.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">components/</text>
+<text x="145.0" y="274.0" font-size="11" text-anchor="middle" fill="#111">presentational UI and</text>
+<text x="145.0" y="288.0" font-size="11" text-anchor="middle" fill="#111">shared primitives</text>
+<rect x="60" y="335" width="170" height="100" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="145.0" y="375.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">lib/</text>
+<text x="145.0" y="389.0" font-size="11" text-anchor="middle" fill="#111">view models, formatting,</text>
+<text x="145.0" y="403.0" font-size="11" text-anchor="middle" fill="#111">URL-hash state codec</text>
+<rect x="260" y="225" width="210" height="210" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="365.0" y="313.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">containers/</text>
+<text x="365.0" y="327.0" font-size="11" text-anchor="middle" fill="#111">the only place for state and</text>
+<text x="365.0" y="341.0" font-size="11" text-anchor="middle" fill="#111">side effects: planner state, URL</text>
+<text x="365.0" y="355.0" font-size="11" text-anchor="middle" fill="#111">hash, storage, clipboard</text>
+<rect x="520" y="225" width="160" height="60" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+<text x="600.0" y="245.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">URL hash</text>
+<text x="600.0" y="259.0" font-size="11" text-anchor="middle" fill="#111">shareable, lz-string</text>
+<text x="600.0" y="273.0" font-size="11" text-anchor="middle" fill="#111">encoded</text>
+<rect x="520" y="305" width="160" height="60" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+<text x="600.0" y="332.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">localStorage</text>
+<text x="600.0" y="346.0" font-size="11" text-anchor="middle" fill="#111">only if the user opts in</text>
+<rect x="520" y="385" width="160" height="60" rx="8" fill="#fff2cc" stroke="#d6b656" stroke-width="1.5"/>
+<text x="600.0" y="412.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">Clipboard</text>
+<text x="600.0" y="426.0" font-size="11" text-anchor="middle" fill="#111">copy link, paste trips</text>
+<rect x="60" y="540" width="150" height="60" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="135.0" y="560.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">calendar/</text>
+<text x="135.0" y="574.0" font-size="11" text-anchor="middle" fill="#111">integer UTC day</text>
+<text x="135.0" y="588.0" font-size="11" text-anchor="middle" fill="#111">numbers</text>
+<rect x="225" y="540" width="150" height="60" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="300.0" y="560.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">rules/</text>
+<text x="300.0" y="574.0" font-size="11" text-anchor="middle" fill="#111">240 / 1,350 / 5</text>
+<text x="300.0" y="588.0" font-size="11" text-anchor="middle" fill="#111">periods</text>
+<rect x="390" y="540" width="150" height="60" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="465.0" y="560.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">model/</text>
+<text x="465.0" y="574.0" font-size="11" text-anchor="middle" fill="#111">types, trips, zod</text>
+<text x="465.0" y="588.0" font-size="11" text-anchor="middle" fill="#111">schemas</text>
+<rect x="555" y="540" width="110" height="60" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="610.0" y="567.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">testing/</text>
+<text x="610.0" y="581.0" font-size="11" text-anchor="middle" fill="#111">example fixtures</text>
+<rect x="60" y="615" width="480" height="55" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="300.0" y="639.5" font-size="11" text-anchor="middle" font-weight="700" fill="#111">evaluate · scan · windows · best-date</text>
+<text x="300.0" y="653.5" font-size="11" text-anchor="middle" fill="#111">pure functions, "today" is an argument</text>
+<rect x="555" y="615" width="110" height="55" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="610.0" y="639.5" font-size="11" text-anchor="middle" font-weight="700" fill="#111">index.ts</text>
+<text x="610.0" y="653.5" font-size="11" text-anchor="middle" fill="#111">public entry</text>
+<rect x="800" y="100" width="160" height="70" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="880.0" y="125.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">middleware.ts</text>
+<text x="880.0" y="139.0" font-size="11" text-anchor="middle" fill="#111">per-request nonce CSP</text>
+<text x="880.0" y="153.0" font-size="11" text-anchor="middle" fill="#111">and security headers</text>
+<rect x="800" y="185" width="160" height="60" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="880.0" y="205.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">Pages</text>
+<text x="880.0" y="219.0" font-size="11" text-anchor="middle" fill="#111">HTML + JS, rendered per</text>
+<text x="880.0" y="233.0" font-size="11" text-anchor="middle" fill="#111">request</text>
+<rect x="800" y="260" width="160" height="55" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="880.0" y="284.5" font-size="11" text-anchor="middle" font-weight="700" fill="#111">Static assets</text>
+<text x="880.0" y="298.5" font-size="11" text-anchor="middle" fill="#111">public/ and _headers</text>
+<rect x="800" y="330" width="160" height="55" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="880.0" y="354.5" font-size="11" text-anchor="middle" font-weight="700" fill="#111">GET /api/health</text>
+<text x="880.0" y="368.5" font-size="11" text-anchor="middle" fill="#111">{ ok, version }</text>
+<rect x="800" y="480" width="160" height="80" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="880.0" y="510.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">CI on every PR and push</text>
+<text x="880.0" y="524.0" font-size="11" text-anchor="middle" fill="#111">lint, format, typecheck,</text>
+<text x="880.0" y="538.0" font-size="11" text-anchor="middle" fill="#111">tests, e2e, Snyk</text>
+<rect x="800" y="575" width="160" height="55" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="880.0" y="599.5" font-size="11" text-anchor="middle" font-weight="700" fill="#111">release-please</text>
+<text x="880.0" y="613.5" font-size="11" text-anchor="middle" fill="#111">versions and changelogs</text>
+<rect x="800" y="645" width="160" height="50" rx="8" fill="#ffffff" stroke="#555555" stroke-width="1.5"/>
+<text x="880.0" y="667.0" font-size="11" text-anchor="middle" font-weight="700" fill="#111">Deploy job</text>
+<text x="880.0" y="681.0" font-size="11" text-anchor="middle" fill="#111">only for release commits</text>
+<line x1="365" y1="196" x2="365" y2="225" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="260" y1="270" x2="230" y2="270" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="260" y1="385" x2="230" y2="385" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<line x1="470" y1="255" x2="520" y2="255" stroke="#333" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<line x1="470" y1="335" x2="520" y2="335" stroke="#333" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<line x1="470" y1="415" x2="520" y2="415" stroke="#333" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<line x1="265" y1="460" x2="265" y2="500" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="275" y="485" font-size="11" text-anchor="start" fill="#111">imports @kcp/domain only</text>
+<line x1="700" y1="200" x2="780" y2="200" stroke="#333" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="740" y="190" font-size="11" text-anchor="middle" fill="#111">HTTPS GET</text>
+<line x1="880" y1="440" x2="880" y2="400" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="890" y="424" font-size="11" text-anchor="start" fill="#111">wrangler deploy</text>
+<text x="20" y="738" font-size="12" font-style="italic" fill="#111">Trip and residence dates never cross the line between the browser and the Worker. The Worker serves the page and assets and answers GET</text>
+<text x="20" y="754" font-size="12" font-style="italic" fill="#111">/api/health; it receives no dates, and nothing logs them.</text>
+</svg>
