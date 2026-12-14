@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { formatVersion } from '@/lib/version';
+import { BrandMark, BrandName } from '@/components/BrandMark/BrandMark';
 import { SiteNav } from '@/components/SiteNav/SiteNav';
 
 export type FooterProps = {
@@ -9,15 +9,17 @@ export type FooterProps = {
 
 export function Footer({ current }: FooterProps) {
   return (
-    <footer className="mx-auto mt-6 max-w-[72rem] border-t border-border px-4 pb-10 pt-6 text-sm text-muted sm:px-6 print:hidden">
+    <footer className="mx-auto mt-6 max-w-page border-t border-border px-4 pb-10 pt-6 text-sm text-muted sm:px-6 print:hidden">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/"
           data-carry-plan
-          className="inline-flex min-h-control items-center font-medium text-text hover:text-accent"
+          className="inline-flex min-h-control items-center gap-2 font-medium text-text hover:text-accent"
         >
-          Kiwi Citizen Planner
-          <sub className="ml-1 text-xs font-normal text-muted">{formatVersion()}</sub>
+          <BrandMark size={24} />
+          <span>
+            <BrandName />
+          </span>
         </Link>
         <SiteNav label="Footer" current={current} className="-mr-3" />
       </div>

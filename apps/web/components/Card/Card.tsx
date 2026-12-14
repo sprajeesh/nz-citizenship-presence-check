@@ -1,8 +1,29 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { IconTile } from '@/components/IconTile/IconTile';
 import { cn } from '@/lib/cn';
+
+export type CardTone = 'default' | 'ok' | 'warn' | 'bad' | 'strong';
+
+const BORDERS: Record<CardTone, string> = {
+  default: 'border-border',
+  ok: 'border-ok',
+  warn: 'border-warn',
+  bad: 'border-bad',
+  strong: 'border-border-strong',
+};
+
+const TINTS: Partial<Record<CardTone, string>> = {
+  ok: 'bg-ok-bg',
+  warn: 'bg-warn-bg',
+  bad: 'bg-bad-bg',
+};
 
 export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
   title?: string;
+  /** Border colour: use for a result that should stand out. */
+  tone?: CardTone;
+  /** Also fill the card with the tone's background (ok, warn and bad only). */
+  tinted?: boolean;
   /** Short helper text under the title. */
   description?: string;
   /** Decorative icon shown beside the title. */
@@ -15,6 +36,8 @@ export type CardProps = Omit<HTMLAttributes<HTMLElement>, 'title'> & {
 /** A titled surface: the single container used for each area of the page. */
 export function Card({
   title,
+  tone = 'default',
+  tinted,
   description,
   icon,
   actions,
@@ -24,22 +47,20 @@ export function Card({
 }: CardProps) {
   return (
     <section
-      className={cn('rounded-card border border-border bg-surface p-5 sm:p-6', className)}
+      className={cn(
+        'rounded-card border p-5 sm:p-6',
+        BORDERS[tone],
+        (tinted && TINTS[tone]) || 'bg-surface',
+        className,
+      )}
       {...rest}
     >
       {title ? (
         <div className="mb-4 flex items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
-            {icon ? (
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-surface-2 text-accent"
-              >
-                {icon}
-              </span>
-            ) : null}
+            {icon ? <IconTile>{icon}</IconTile> : null}
             <div className="min-w-0">
-              <h2 className="text-lg font-semibold leading-7">{title}</h2>
+              <h2 className="text-title">{title}</h2>
               {description ? <p className="text-sm text-muted">{description}</p> : null}
             </div>
           </div>

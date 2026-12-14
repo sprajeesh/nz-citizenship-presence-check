@@ -55,3 +55,26 @@ packages/domain/src
 
 The package is consumed as TypeScript source (`transpilePackages` in Next.js, direct in Vitest),
 so there is no build step. See ADR 0006.
+
+## UI primitives
+
+Screens are built from the shared components in `apps/web/components/`; do not hand-roll a
+control, link, message box or disclosure that one of them already covers. ESLint
+(`no-restricted-syntax` in `eslint.config.mjs`) rejects raw `<button>`, `<a>`, `<input>`,
+`<select>`, `<textarea>` and `<dialog>` in `components/`, `containers/` and `app/` outside the
+primitives themselves.
+
+| Need                             | Use                                                                                    |
+| -------------------------------- | -------------------------------------------------------------------------------------- |
+| Action                           | `Button`; a link that looks like one: `LinkButton`                                     |
+| Link                             | `TextLink` (`external` for off-site); skip link: `SkipLink`                            |
+| Text, date, area, select, slider | `TextField`, `DateField`, `TextArea`, `Select`, `RangeField` (all on `FormField`)      |
+| Switch, segmented choice         | `Toggle`, `SegmentedControl`                                                           |
+| Surface, message, label          | `Card` (with `tone`), `Callout`, `Badge`, `IconTile`                                   |
+| Expand and collapse              | `Disclosure`                                                                           |
+| Modal                            | `Dialog` + `DialogHeader` + `DialogActions` (`ConfirmDialog` for deletes)              |
+| Brand, width, headings           | `BrandMark`/`BrandName` and `lib/brand.ts`, `max-w-page`, `text-title`/`text-subtitle` |
+
+Colours, radii and control height are tokens in `app/globals.css`; do not use raw colours or
+`rounded-md`-style values in components. Add a new primitive (with a test) rather than a one-off
+copy of an existing look.

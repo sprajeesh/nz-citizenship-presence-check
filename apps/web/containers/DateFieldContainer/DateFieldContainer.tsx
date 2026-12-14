@@ -18,6 +18,8 @@ export type DateFieldContainerProps = {
   /** On blur, put back the last valid date if the text cannot be read. */
   revertOnInvalid?: boolean;
   required?: boolean;
+  /** Reports whether the box holds any text, even text that is not (yet) a valid date. */
+  onHasTextChange?: (hasText: boolean) => void;
 };
 
 const FORMAT_ERROR = 'Enter a real date as DD/MM/YYYY, for example 12/03/2022.';
@@ -29,6 +31,7 @@ export function DateFieldContainer({
   error,
   invalid,
   revertOnInvalid,
+  onHasTextChange,
   ...rest
 }: DateFieldContainerProps) {
   const pickerRef = useRef<HTMLInputElement>(null);
@@ -69,6 +72,7 @@ export function DateFieldContainer({
       text={text}
       onTextChange={(next) => {
         setText(next);
+        onHasTextChange?.(next.trim() !== '');
         const iso = fromInputText(next) ?? '';
         if (iso !== value) onChange(iso);
       }}

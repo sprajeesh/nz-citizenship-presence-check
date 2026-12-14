@@ -17,7 +17,7 @@ export function TimelineStrip({ timeline }: TimelineStripProps) {
       <div
         role="img"
         aria-label={timeline.summary}
-        className="relative flex h-6 overflow-hidden rounded-md border border-border"
+        className="relative flex h-6 overflow-hidden rounded-cell border border-border"
       >
         {timeline.segments.map((s) => (
           <div

@@ -43,4 +43,33 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // UI stays consistent by building on the shared primitives, not raw controls. The primitives
+    // themselves (and bespoke grid cells) are exempt below. See docs/architecture.md.
+    files: [
+      'apps/web/components/**/*.tsx',
+      'apps/web/containers/**/*.tsx',
+      'apps/web/app/**/*.tsx',
+    ],
+    ignores: [
+      '**/*.test.tsx',
+      'apps/web/components/{Button,LinkButton,TextLink,SkipLink,AnchorNav,SegmentedControl,Toggle,Dialog,FormField,TextField,TextArea,Select,RangeField,DateField,PresenceCalendar,HeatmapCell}/**',
+    ],
+    rules: {
+      'no-restricted-syntax': [
+        'error',
+        ...[
+          ['button', 'Button'],
+          ['a', 'TextLink, LinkButton or SkipLink'],
+          ['input', 'TextField, DateField, Toggle or RangeField'],
+          ['select', 'Select'],
+          ['textarea', 'TextArea'],
+          ['dialog', 'Dialog'],
+        ].map(([tag, use]) => ({
+          selector: `JSXOpeningElement[name.name='${tag}']`,
+          message: `Use the shared ${use} component instead of a raw <${tag}>.`,
+        })),
+      ],
+    },
+  },
 );

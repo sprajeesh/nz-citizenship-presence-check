@@ -1,7 +1,9 @@
-import { TriangleAlert } from 'lucide-react';
 import type { FormEventHandler, ReactNode, Ref } from 'react';
 import { Badge } from '@/components/Badge/Badge';
 import { Button } from '@/components/Button/Button';
+import { Callout } from '@/components/Callout/Callout';
+import { DialogActions } from '@/components/DialogActions/DialogActions';
+import { DialogHeader } from '@/components/DialogHeader/DialogHeader';
 import { Toggle } from '@/components/Toggle/Toggle';
 import { plural } from '@/lib/format';
 
@@ -42,14 +44,11 @@ export function TripForm({
 }: TripFormProps) {
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-      <div>
-        <h2 id={titleId} className="text-lg font-semibold leading-7">
-          {mode === 'add' ? 'Add a trip' : 'Edit trip'}
-        </h2>
-        <p className="text-sm text-muted">
-          The day you left New Zealand and the day you came back. Planned trips count too.
-        </p>
-      </div>
+      <DialogHeader
+        titleId={titleId}
+        title={mode === 'add' ? 'Add a trip' : 'Edit trip'}
+        description="The day you left New Zealand and the day you came back. Planned trips count too."
+      />
       <div className="grid gap-4 sm:grid-cols-2">
         {departureField}
         {returnField}
@@ -66,29 +65,19 @@ export function TripForm({
         </p>
       ) : null}
       {conflict ? (
-        <p
-          id={conflictId}
-          role="alert"
-          className="flex items-start gap-2 rounded-control bg-bad-bg p-3 text-sm font-medium text-bad"
-        >
-          <TriangleAlert size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
+        <Callout tone="bad" alert id={conflictId}>
           {conflict}
-        </p>
+        </Callout>
       ) : null}
-      {warning ? (
-        <p className="flex items-start gap-2 rounded-control bg-warn-bg p-3 text-sm text-warn">
-          <TriangleAlert size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
-          {warning}
-        </p>
-      ) : null}
-      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+      {warning ? <Callout>{warning}</Callout> : null}
+      <DialogActions>
         <Button type="button" variant="ghost" onClick={onCancel}>
           Cancel
         </Button>
         <Button variant="primary" type="submit">
           {mode === 'add' ? 'Save trip' : 'Save changes'}
         </Button>
-      </div>
+      </DialogActions>
     </form>
   );
 }

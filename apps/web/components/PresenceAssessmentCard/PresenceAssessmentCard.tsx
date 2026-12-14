@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { CalendarCheck } from 'lucide-react';
+import { Card, type CardTone } from '@/components/Card/Card';
 import { EligibilityStatus } from '@/components/EligibilityStatus/EligibilityStatus';
-import { cn } from '@/lib/cn';
 import type { StatusView, Tone } from '@/lib/dashboard';
 import { plural } from '@/lib/format';
 
@@ -28,11 +28,11 @@ export type PresenceAssessmentCardProps = {
   actions: ReactNode;
 };
 
-const BORDER: Record<Tone, string> = {
-  ok: 'border-ok',
-  warn: 'border-warn',
-  bad: 'border-border-strong',
-  neutral: 'border-border',
+const TONE: Record<Tone, CardTone> = {
+  ok: 'ok',
+  warn: 'warn',
+  bad: 'strong',
+  neutral: 'default',
 };
 
 function Stat({ label, value, note }: { label: string; value: ReactNode; note?: string }) {
@@ -56,15 +56,13 @@ export function PresenceAssessmentCard({
   actions,
 }: PresenceAssessmentCardProps) {
   return (
-    <section
+    <Card
       aria-labelledby="assessment-heading"
-      className={cn(
-        'flex flex-col gap-5 rounded-card border bg-surface p-5 sm:p-6',
-        BORDER[status.tone],
-      )}
+      tone={TONE[status.tone]}
+      className="flex flex-col gap-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="assessment-heading" className="text-lg font-semibold">
+        <h2 id="assessment-heading" className="text-title">
           Presence assessment
         </h2>
         <EligibilityStatus status={status.status} tone={status.tone} label={status.label} />
@@ -109,6 +107,6 @@ export function PresenceAssessmentCard({
 
       <p className="text-xs text-muted">{disclaimer}</p>
       {actions}
-    </section>
+    </Card>
   );
 }

@@ -1,6 +1,9 @@
 import { useId } from 'react';
 import { TriangleAlert } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
+import { DialogActions } from '@/components/DialogActions/DialogActions';
+import { DialogHeader } from '@/components/DialogHeader/DialogHeader';
+import { IconTile } from '@/components/IconTile/IconTile';
 import { Dialog, type DialogBindings } from '@/components/Dialog/Dialog';
 
 export type ConfirmDialogProps = {
@@ -25,29 +28,26 @@ export function ConfirmDialog({
   const descId = useId();
   return (
     <Dialog bindings={dialog} labelledBy={titleId} describedBy={descId} size="sm">
-      <div className="flex items-start gap-3">
-        <span
-          aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-bad-bg text-bad"
-        >
-          <TriangleAlert size={18} />
-        </span>
-        <div>
-          <h2 id={titleId} className="text-lg font-semibold leading-7">
-            {title}
-          </h2>
-          <p id={descId} className="mt-1 text-sm text-muted">
-            {description}
-          </p>
-        </div>
-      </div>
-      <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-        <Button autoFocus onClick={onCancel}>
-          Cancel
-        </Button>
-        <Button variant="danger-solid" onClick={onConfirm}>
-          {confirmLabel}
-        </Button>
+      <DialogHeader
+        titleId={titleId}
+        title={title}
+        description={description}
+        descriptionId={descId}
+        icon={
+          <IconTile tone="bad">
+            <TriangleAlert size={18} />
+          </IconTile>
+        }
+      />
+      <div className="mt-6">
+        <DialogActions>
+          <Button autoFocus onClick={onCancel}>
+            Cancel
+          </Button>
+          <Button variant="danger-solid" onClick={onConfirm}>
+            {confirmLabel}
+          </Button>
+        </DialogActions>
       </div>
     </Dialog>
   );

@@ -1,6 +1,7 @@
 import { Button } from '@/components/Button/Button';
+import { Disclosure } from '@/components/Disclosure/Disclosure';
+import { SegmentedControl } from '@/components/SegmentedControl/SegmentedControl';
 import { PresenceProgressIndicator } from '@/components/PresenceProgressIndicator/PresenceProgressIndicator';
-import { cn } from '@/lib/cn';
 import type { Breakdown, PeriodBreakdown } from '@/lib/dashboard';
 import { formatDate, plural } from '@/lib/format';
 import { TimelineStrip } from '@/components/TimelineStrip/TimelineStrip';
@@ -98,26 +99,12 @@ export function AnnualPresenceBreakdown({
           calendar year.
         </p>
         {available.length > 1 ? (
-          <div
-            role="group"
-            aria-label="Count to"
-            className="flex gap-1 rounded-control bg-surface-2 p-1"
-          >
-            {available.map((b) => (
-              <button
-                key={b}
-                type="button"
-                aria-pressed={basis === b}
-                onClick={() => onBasisChange(b)}
-                className={cn(
-                  'min-h-control rounded-control px-3 text-sm font-semibold transition-colors',
-                  basis === b ? 'bg-accent text-accent-contrast' : 'text-text hover:bg-border',
-                )}
-              >
-                {BASIS_LABEL[b]}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            label="Count to"
+            value={basis}
+            options={available.map((b) => ({ value: b, label: BASIS_LABEL[b] }))}
+            onChange={onBasisChange}
+          />
         ) : null}
       </div>
 
@@ -138,12 +125,9 @@ export function AnnualPresenceBreakdown({
               status={status(p)}
               max={max}
             />
-            <details className="group mt-1">
-              <summary className="inline-flex min-h-control cursor-pointer items-center text-sm font-medium text-accent underline-offset-4 hover:underline">
-                Details for year {p.index}
-              </summary>
+            <Disclosure variant="link" className="mt-1" summary={`Details for year ${p.index}`}>
               <PeriodDetails p={p} />
-            </details>
+            </Disclosure>
           </li>
         ))}
       </ol>

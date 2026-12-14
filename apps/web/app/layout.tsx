@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { BRAND_THEME_COLOR } from '@/lib/brand';
+import { BRAND_DESCRIPTION, BRAND_NAME, BRAND_THEME_COLOR } from '@/lib/brand';
 import { PlanLinksContainer } from '@/containers/PlanLinksContainer/PlanLinksContainer';
 import { getSiteUrl } from '@/lib/siteUrl';
 import './globals.css';
@@ -13,9 +13,9 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: 'Kiwi Citizen Planner',
-  description: 'Check NZ citizenship presence requirements and find the best dates to apply.',
-  applicationName: 'Kiwi Citizen Planner',
+  title: BRAND_NAME,
+  description: BRAND_DESCRIPTION,
+  applicationName: BRAND_NAME,
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
-    title: 'Kiwi Citizen Planner',
-    description: 'Check NZ citizenship presence requirements and find the best dates to apply.',
+    title: BRAND_NAME,
+    description: BRAND_DESCRIPTION,
     type: 'website',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },

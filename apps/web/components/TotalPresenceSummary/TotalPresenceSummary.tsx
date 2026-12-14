@@ -1,3 +1,4 @@
+import { Callout } from '@/components/Callout/Callout';
 import { PresenceProgressIndicator } from '@/components/PresenceProgressIndicator/PresenceProgressIndicator';
 import type { TotalBreakdown } from '@/lib/dashboard';
 import { plural } from '@/lib/format';
@@ -24,10 +25,10 @@ export function TotalPresenceSummary({ total, allPeriodsPass }: TotalPresenceSum
         {total.percent}% of the requirement. {total.summary}
       </p>
       {total.pass && !allPeriodsPass ? (
-        <p className="rounded-control bg-warn-bg p-3 text-sm text-warn">
+        <Callout>
           The five-year total is reached, but at least one annual requirement is not. Both must be
           met.
-        </p>
+        </Callout>
       ) : null}
     </div>
   );

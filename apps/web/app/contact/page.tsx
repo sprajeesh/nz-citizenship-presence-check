@@ -1,16 +1,15 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { Card } from '@/components/Card/Card';
+import { LinkButton } from '@/components/LinkButton/LinkButton';
+import { TextLink } from '@/components/TextLink/TextLink';
 import { InfoPageShell } from '@/components/InfoPageShell/InfoPageShell';
+import { BRAND_NAME } from '@/lib/brand';
 import { GITHUB_ISSUES_URL, GITHUB_NEW_ISSUE_URL } from '@/lib/links';
 
 export const metadata: Metadata = {
-  title: 'Contact us | Kiwi Citizen Planner',
-  description:
-    'Report a problem, suggest an improvement or flag a rule that looks wrong in Kiwi Citizen Planner.',
+  title: `Contact us | ${BRAND_NAME}`,
+  description: `Report a problem, suggest an improvement or flag a rule that looks wrong in ${BRAND_NAME}.`,
 };
-
-const linkClass = 'font-medium text-accent underline hover:text-accent-hover';
 
 export default function ContactPage() {
   return (
@@ -27,29 +26,17 @@ export default function ContactPage() {
             most.
           </p>
           <p className="mt-4">
-            <a
-              href={GITHUB_NEW_ISSUE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-control items-center rounded-control bg-accent px-4 text-sm font-medium text-accent-contrast hover:bg-accent-hover"
-            >
+            <LinkButton href={GITHUB_NEW_ISSUE_URL} external variant="primary">
               Open an issue on GitHub
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
+            </LinkButton>
           </p>
         </Card>
         <Card title="Suggest an improvement">
           <p>
             Ideas for new checks, clearer wording or a better layout are welcome. You can also{' '}
-            <a
-              href={GITHUB_ISSUES_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={linkClass}
-            >
+            <TextLink href={GITHUB_ISSUES_URL} external>
               browse existing issues
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>{' '}
+            </TextLink>{' '}
             to add your support.
           </p>
         </Card>
@@ -65,9 +52,9 @@ export default function ContactPage() {
             We cannot give legal advice or assess an application. For questions about your own
             situation, contact Immigration New Zealand or the Department of Internal Affairs. For
             how the planner counts days, see the{' '}
-            <Link href="/faq" data-carry-plan className={linkClass}>
+            <TextLink href="/faq" data-carry-plan>
               FAQ
-            </Link>
+            </TextLink>
             .
           </p>
         </Card>
