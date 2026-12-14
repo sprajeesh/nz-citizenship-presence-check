@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { formatVersion } from '@/lib/version';
 import { ApplicationHeader } from './ApplicationHeader';
 
 describe('ApplicationHeader', () => {
@@ -14,5 +15,13 @@ describe('ApplicationHeader', () => {
     const { container } = render(<ApplicationHeader />);
     expect(container.querySelector('img')).toHaveAttribute('alt', '');
     expect(screen.getByRole('banner').className).toContain('print:hidden');
+  });
+
+  it('shows the version beside the title in both variants', () => {
+    const { unmount } = render(<ApplicationHeader />);
+    expect(screen.getByText(formatVersion())).toBeInTheDocument();
+    unmount();
+    render(<ApplicationHeader variant="page" />);
+    expect(screen.getByText(formatVersion())).toBeInTheDocument();
   });
 });
