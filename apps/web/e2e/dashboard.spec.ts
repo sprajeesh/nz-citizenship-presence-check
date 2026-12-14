@@ -12,8 +12,8 @@ async function loadAndOpenEverything(page: Page) {
   await page.getByRole('button', { name: 'Load example' }).first().click();
   await page.getByText('Details for year 4').click();
   await page.getByText('How is this calculated?').click();
-  await page.getByLabel('Hypothetical departure date').fill('01/01/2027');
-  await page.getByLabel('Hypothetical return date').fill('01/08/2027');
+  await page.getByRole('textbox', { name: 'Hypothetical departure date' }).fill('01/01/2027');
+  await page.getByRole('textbox', { name: 'Hypothetical return date' }).fill('01/08/2027');
 }
 
 test('the dashboard leads with the earliest date and explains each year', async ({ page }) => {
@@ -33,7 +33,7 @@ test('the what-if trip is separate from the travel history', async ({ page }) =>
   await expect(page.getByText(/Hypothetical result, not your recorded history/)).toBeVisible();
   await expect(page.getByRole('status').first()).toContainText('10 Apr to 13 Jun 2027');
   await page.reload();
-  await expect(page.getByLabel('Hypothetical departure date')).toHaveValue('');
+  await expect(page.getByRole('textbox', { name: 'Hypothetical departure date' })).toHaveValue('');
 });
 
 test('the presence calendar navigates and shows a trip', async ({ page }) => {

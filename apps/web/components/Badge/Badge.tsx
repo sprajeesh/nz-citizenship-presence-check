@@ -11,7 +11,8 @@ export const BADGE_TONES: Record<BadgeTone, string> = {
 };
 
 const SIZES = {
-  sm: 'px-2.5 py-0.5 text-xs font-medium',
+  sm: 'shrink-0 whitespace-nowrap px-2.5 py-0.5 text-xs font-medium',
+  /** Status pills carry a longer label, so they may wrap on narrow screens. */
   md: 'gap-1.5 px-3 py-1 text-sm font-semibold',
 } as const;
 
@@ -34,7 +35,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center whitespace-nowrap rounded-full',
+        'inline-flex items-center rounded-full',
         SIZES[size],
         BADGE_TONES[tone],
         className,
