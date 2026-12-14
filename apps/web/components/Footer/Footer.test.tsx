@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { formatVersion } from '@/lib/version';
 import { Footer } from './Footer';
 
 describe('Footer', () => {
@@ -9,5 +10,10 @@ describe('Footer', () => {
     expect(note).toHaveTextContent('not legal advice or an official assessment');
     expect(note).toHaveTextContent('citizenship test is planned for late 2027');
     expect(note).toHaveTextContent('Immigration New Zealand');
+  });
+
+  it('shows the app version', () => {
+    render(<Footer />);
+    expect(screen.getByText(formatVersion())).toBeInTheDocument();
   });
 });

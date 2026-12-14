@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { formatVersion } from '@/lib/version';
 import { SiteNav } from '@/components/SiteNav/SiteNav';
 
 export type FooterProps = {
@@ -16,6 +17,7 @@ export function Footer({ current }: FooterProps) {
           className="inline-flex min-h-control items-center font-medium text-text hover:text-accent"
         >
           Kiwi Citizen Planner
+          <sub className="ml-1 text-xs font-normal text-muted">{formatVersion()}</sub>
         </Link>
         <SiteNav label="Footer" current={current} className="-mr-3" />
       </div>

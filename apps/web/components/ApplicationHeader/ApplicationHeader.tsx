@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { formatVersion } from '@/lib/version';
 import { SiteNav } from '@/components/SiteNav/SiteNav';
 
 export type ApplicationHeaderProps = {
@@ -20,12 +21,18 @@ export function ApplicationHeader({ variant = 'planner', current }: ApplicationH
             {isPlanner ? (
               <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
                 Kiwi Citizen Planner
+                <sub aria-hidden="true" className="ml-1 text-xs font-normal text-muted">
+                  {formatVersion()}
+                </sub>
               </h1>
             ) : (
               <p className="text-xl font-semibold tracking-tight sm:text-2xl">
                 <Link href="/" data-carry-plan className="hover:text-accent">
                   Kiwi Citizen Planner
                 </Link>
+                <sub aria-hidden="true" className="ml-1 text-xs font-normal text-muted">
+                  {formatVersion()}
+                </sub>
               </p>
             )}
             <p className="text-sm text-muted">
