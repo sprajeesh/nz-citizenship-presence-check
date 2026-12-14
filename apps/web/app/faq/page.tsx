@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { AnchorNav } from '@/components/AnchorNav/AnchorNav';
 import { Disclosure } from '@/components/Disclosure/Disclosure';
 import { InfoPageShell } from '@/components/InfoPageShell/InfoPageShell';
 import { BRAND_NAME } from '@/lib/brand';
@@ -18,21 +19,10 @@ export default function FaqPage() {
       subtitle="How the presence rule is counted, how to use the planner, and what happens to your dates."
     >
       <div className="grid items-start gap-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12">
-        <nav aria-label="FAQ topics" className="lg:sticky lg:top-8">
-          <ul className="flex flex-wrap gap-2 lg:flex-col lg:gap-1">
-            {FAQ_GROUPS.map((group) => (
-              <li key={group.id}>
-                <a
-                  href={`#${group.id}`}
-                  data-scroll-to={group.id}
-                  className="inline-flex min-h-control items-center rounded-control border border-border bg-surface px-3 text-sm font-medium hover:border-accent lg:w-full"
-                >
-                  {group.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <AnchorNav
+          label="FAQ topics"
+          items={FAQ_GROUPS.map((g) => ({ id: g.id, label: g.title }))}
+        />
         <div className="space-y-10">
           {FAQ_GROUPS.map((group) => (
             <section
