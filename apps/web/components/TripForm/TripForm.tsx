@@ -2,6 +2,8 @@ import type { FormEventHandler, ReactNode, Ref } from 'react';
 import { Badge } from '@/components/Badge/Badge';
 import { Button } from '@/components/Button/Button';
 import { Callout } from '@/components/Callout/Callout';
+import { DialogActions } from '@/components/DialogActions/DialogActions';
+import { DialogHeader } from '@/components/DialogHeader/DialogHeader';
 import { Toggle } from '@/components/Toggle/Toggle';
 import { plural } from '@/lib/format';
 
@@ -42,14 +44,11 @@ export function TripForm({
 }: TripFormProps) {
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-      <div>
-        <h2 id={titleId} className="text-title">
-          {mode === 'add' ? 'Add a trip' : 'Edit trip'}
-        </h2>
-        <p className="text-sm text-muted">
-          The day you left New Zealand and the day you came back. Planned trips count too.
-        </p>
-      </div>
+      <DialogHeader
+        titleId={titleId}
+        title={mode === 'add' ? 'Add a trip' : 'Edit trip'}
+        description="The day you left New Zealand and the day you came back. Planned trips count too."
+      />
       <div className="grid gap-4 sm:grid-cols-2">
         {departureField}
         {returnField}
@@ -71,14 +70,14 @@ export function TripForm({
         </Callout>
       ) : null}
       {warning ? <Callout>{warning}</Callout> : null}
-      <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+      <DialogActions>
         <Button type="button" variant="ghost" onClick={onCancel}>
           Cancel
         </Button>
         <Button variant="primary" type="submit">
           {mode === 'add' ? 'Save trip' : 'Save changes'}
         </Button>
-      </div>
+      </DialogActions>
     </form>
   );
 }

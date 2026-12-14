@@ -1,6 +1,8 @@
 import { Check, CircleAlert, Copy, Layers, X } from 'lucide-react';
 import { useId, type ReactNode } from 'react';
 import { Button } from '@/components/Button/Button';
+import { DialogActions } from '@/components/DialogActions/DialogActions';
+import { DialogHeader } from '@/components/DialogHeader/DialogHeader';
 import { TextArea } from '@/components/TextArea/TextArea';
 import { Dialog, type DialogBindings } from '@/components/Dialog/Dialog';
 import { cn } from '@/lib/cn';
@@ -43,14 +45,11 @@ export function ImportDialog({
 
   return (
     <Dialog bindings={dialog} labelledBy={titleId} size="lg">
-      <h2 id={titleId} className="text-title">
-        Import trips
-      </h2>
-      <p className="text-sm text-muted">
-        One trip per line: departure date, then return date, separated by a comma, tab, semicolon,
-        &ldquo;to&rdquo; or a dash. Dates can be DD/MM/YYYY, 12 Mar 2022 or 2022-03-12. Copied
-        spreadsheet rows and CSV text work too; a header row is ignored.
-      </p>
+      <DialogHeader
+        titleId={titleId}
+        title="Import trips"
+        description="One trip per line: departure date, then return date, separated by a comma, tab, semicolon, “to” or a dash. Dates can be DD/MM/YYYY, 12 Mar 2022 or 2022-03-12. Copied spreadsheet rows and CSV text work too; a header row is ignored."
+      />
       <p className="mt-3 text-sm font-medium">Example</p>
       <pre className="mt-1 overflow-x-auto rounded-control bg-bg p-3 font-mono text-sm">
         {EXAMPLE}
@@ -98,13 +97,15 @@ export function ImportDialog({
           </ul>
         </section>
       ) : null}
-      <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-        <Button variant="ghost" onClick={onClose}>
-          Cancel
-        </Button>
-        <Button variant="primary" disabled={ready === 0} onClick={onImport}>
-          {ready === 1 ? 'Import 1 trip' : `Import ${ready} trips`}
-        </Button>
+      <div className="mt-6">
+        <DialogActions>
+          <Button variant="ghost" onClick={onClose}>
+            Cancel
+          </Button>
+          <Button variant="primary" disabled={ready === 0} onClick={onImport}>
+            {ready === 1 ? 'Import 1 trip' : `Import ${ready} trips`}
+          </Button>
+        </DialogActions>
       </div>
     </Dialog>
   );
