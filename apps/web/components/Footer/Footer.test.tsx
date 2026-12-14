@@ -8,6 +8,7 @@ describe('Footer', () => {
     render(<Footer />);
     const note = screen.getByRole('contentinfo');
     expect(note).toHaveTextContent('not legal advice or an official assessment');
+    expect(note).toHaveTextContent('double-check it in the official NZ presence calculator');
     expect(note).toHaveTextContent('citizenship test is planned for late 2027');
     expect(note).toHaveTextContent('Immigration New Zealand');
   });
