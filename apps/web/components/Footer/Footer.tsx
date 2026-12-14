@@ -9,7 +9,7 @@ export type FooterProps = {
 
 export function Footer({ current }: FooterProps) {
   return (
-    <footer className="mx-auto mt-6 max-w-[72rem] border-t border-border px-4 pb-10 pt-6 text-sm text-muted sm:px-6 print:hidden">
+    <footer className="mx-auto mt-6 max-w-page border-t border-border px-4 pb-10 pt-6 text-sm text-muted sm:px-6 print:hidden">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/"

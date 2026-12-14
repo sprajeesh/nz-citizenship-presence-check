@@ -72,6 +72,7 @@
   --radius-card: 1rem;
   --radius-control: 0.75rem;
   --spacing-control: 2.75rem;
+  --container-page: 72rem;
 }
 
 body {
