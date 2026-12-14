@@ -11,9 +11,8 @@ live in one place each, so follow the links:
 | Releases, deployment and rollback       | [docs/releasing.md](docs/releasing.md)       |
 | Why things are the way they are         | [docs/adr](docs/adr)                         |
 
-Read the architecture page before changing code. Two points are worth repeating because they are the
-most common review comments: the rules live only in `packages/domain`, and no user dates may leave
-the browser.
+Read the architecture page before changing code; its dependency rules are the most common review
+comments.
 
 ## Making a change
 
@@ -29,7 +28,8 @@ the browser.
 
 ## Before you open a PR
 
-Run what CI runs (commands are in the README scripts table): lint, format check, typecheck, unit
+Run what CI runs (commands are in the [README scripts table](README.md#scripts); the jobs are listed in
+[docs/releasing.md](docs/releasing.md#ci-and-the-deploy-gate)): lint, format check, typecheck, unit
 tests, the domain tests in both time zones, and the Playwright e2e suite. Accessibility is a
 requirement: colour is never the only signal, everything works from the keyboard, and axe reports
 no violations in the light and dark themes.
@@ -50,7 +50,9 @@ runtime: start `npm run preview -w apps/web`, then in another terminal run
 
 ## Documentation and decisions
 
-Update the README or the docs above when behaviour or structure changes. Record a significant
+Update the README or the docs above when behaviour or structure changes, and keep each fact in one
+place with a link from elsewhere. If you change the architecture, edit `docs/architecture.drawio` in
+[draw.io](https://app.diagrams.net) and re-export `docs/architecture.svg`. Record a significant
 decision as a new ADR in `docs/adr/`, numbered in sequence, with context, decision and consequences.
 
 ## Reporting problems
