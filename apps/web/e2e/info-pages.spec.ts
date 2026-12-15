@@ -36,6 +36,20 @@ test('header and footer link to About, FAQ, Privacy and Contact us from the plan
   ).toBeVisible();
 });
 
+test.describe('on a mobile viewport', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('the header links are hidden and the footer links stay available', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('banner').getByRole('link', { name: 'FAQ' })).toBeHidden();
+    for (const { link, path } of PAGES) {
+      const footerLink = page.getByRole('contentinfo').getByRole('link', { name: link });
+      await expect(footerLink).toBeVisible();
+      await expect(footerLink).toHaveAttribute('href', path);
+    }
+  });
+});
+
 for (const scheme of ['light', 'dark'] as const) {
   for (const { path, heading } of PAGES) {
     test(`${path} has no accessibility violations (${scheme})`, async ({ page }) => {

@@ -17,6 +17,11 @@ describe('ApplicationHeader', () => {
     expect(screen.getByRole('banner').className).toContain('print:hidden');
   });
 
+  it('hides the site links below the sm breakpoint', () => {
+    render(<ApplicationHeader />);
+    expect(screen.getByRole('navigation', { name: 'Site' })).toHaveClass('hidden', 'sm:block');
+  });
+
   it('shows the version beside the title in both variants', () => {
     const { unmount } = render(<ApplicationHeader />);
     expect(screen.getByText(formatVersion())).toBeInTheDocument();
