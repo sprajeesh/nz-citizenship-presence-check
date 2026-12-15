@@ -20,17 +20,17 @@ export function ApplicationHeader({ variant = 'planner', current }: ApplicationH
           <BrandMark />
           <div className="min-w-0">
             {isPlanner ? (
-              <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
+              <h1 className="font-display text-xl font-bold tracking-tight sm:text-2xl">
                 <BrandName hideVersion />
               </h1>
             ) : (
-              <p className="text-xl font-semibold tracking-tight sm:text-2xl">
+              <p className="font-display text-xl font-bold tracking-tight sm:text-2xl">
                 <Link href="/" data-carry-plan className="hover:text-accent">
                   <BrandName hideVersion />
                 </Link>
               </p>
             )}
-            <p className="text-sm text-muted">{BRAND_TAGLINE}</p>
+            <p className="font-display text-sm text-muted">{BRAND_TAGLINE}</p>
           </div>
         </div>
         <SiteNav label="Site" current={current} />
