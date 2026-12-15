@@ -1,10 +1,11 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { InputsContainer } from './InputsContainer';
 import { usePlannerState } from '@/containers/PlannerContainer/usePlannerState';
 
 afterEach(() => {
+  vi.restoreAllMocks();
   localStorage.clear();
   window.history.replaceState(null, '', '/');
 });
@@ -129,5 +130,24 @@ describe('InputsContainer', () => {
     expect(localStorage.length).toBe(0);
     await userEvent.click(screen.getByRole('switch', { name: /Remember on this device/ }));
     expect(localStorage.getItem('kcp:state')).not.toBeNull();
+  });
+
+  it('explains unreadable saved data and lets the user dismiss the message', async () => {
+    localStorage.setItem('kcp:remember', '1');
+    localStorage.setItem('kcp:state', '{broken');
+    render(<Harness />);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/could not be read/);
+    await userEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('says so when the browser has no room to remember', async () => {
+    render(<Harness />);
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    await userEvent.click(screen.getByRole('switch', { name: /Remember on this device/ }));
+    expect(screen.getByRole('alert')).toHaveTextContent(/no space left/);
+    expect(screen.getByRole('switch', { name: /Remember on this device/ })).not.toBeChecked();
   });
 });

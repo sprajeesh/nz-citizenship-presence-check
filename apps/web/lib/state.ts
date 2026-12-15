@@ -64,34 +64,38 @@ export function encodeState(state: PlannerState): string {
   return compressToEncodedURIComponent(JSON.stringify(state));
 }
 
+/** Validate untrusted data (URL hash, saved copy) into a `PlannerState`; null if malformed. */
+export function parseState(raw: unknown): PlannerState | null {
+  if (typeof raw !== 'object' || raw === null) return null;
+  const r = raw as Record<string, unknown>;
+  const s = (r.settings ?? {}) as Record<string, unknown>;
+  if (!isIsoOrEmpty(r.residenceStart) || !Array.isArray(r.trips) || r.trips.length > MAX_TRIPS) {
+    return null;
+  }
+  const trips: TripDraft[] = [];
+  for (const t of r.trips as Array<Record<string, unknown>>) {
+    if (typeof t?.id !== 'string' || !isIsoOrEmpty(t.left) || !isIsoOrEmpty(t.returned)) {
+      return null;
+    }
+    trips.push({ id: t.id, left: t.left, returned: t.returned, planned: t.planned === true });
+  }
+  const months = MONTH_OPTIONS.find((m) => m === s.months) ?? DEFAULT_SETTINGS.months;
+  const buffer =
+    typeof s.buffer === 'number' && s.buffer >= 0 && s.buffer <= 14
+      ? Math.round(s.buffer)
+      : DEFAULT_SETTINGS.buffer;
+  return {
+    residenceStart: r.residenceStart,
+    trips,
+    settings: { strictCounting: s.strictCounting === true, buffer, months },
+  };
+}
+
 /** Decode and validate a shared state string. Returns null for anything malformed. */
 export function decodeState(encoded: string): PlannerState | null {
   try {
     const json = decompressFromEncodedURIComponent(encoded);
-    if (!json) return null;
-    const raw: unknown = JSON.parse(json);
-    if (typeof raw !== 'object' || raw === null) return null;
-    const r = raw as Record<string, unknown>;
-    const s = (r.settings ?? {}) as Record<string, unknown>;
-    if (!isIsoOrEmpty(r.residenceStart) || !Array.isArray(r.trips) || r.trips.length > MAX_TRIPS) {
-      return null;
-    }
-    const trips: TripDraft[] = [];
-    for (const t of r.trips as Array<Record<string, unknown>>) {
-      if (typeof t?.id !== 'string' || !isIsoOrEmpty(t.left) || !isIsoOrEmpty(t.returned))
-        return null;
-      trips.push({ id: t.id, left: t.left, returned: t.returned, planned: t.planned === true });
-    }
-    const months = MONTH_OPTIONS.find((m) => m === s.months) ?? DEFAULT_SETTINGS.months;
-    const buffer =
-      typeof s.buffer === 'number' && s.buffer >= 0 && s.buffer <= 14
-        ? Math.round(s.buffer)
-        : DEFAULT_SETTINGS.buffer;
-    return {
-      residenceStart: r.residenceStart,
-      trips,
-      settings: { strictCounting: s.strictCounting === true, buffer, months },
-    };
+    return json ? parseState(JSON.parse(json)) : null;
   } catch {
     return null;
   }

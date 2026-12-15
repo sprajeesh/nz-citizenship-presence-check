@@ -1,10 +1,11 @@
 import { act, renderHook } from '@testing-library/react';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { exampleState } from '@/lib/state';
-import { writeHash } from '@/lib/storage';
+import { saveRemembered, writeHash } from '@/lib/storage';
 import { plannerReducer, usePlannerState } from './usePlannerState';
 
 afterEach(() => {
+  vi.restoreAllMocks();
   localStorage.clear();
   window.history.replaceState(null, '', '/');
 });
@@ -103,5 +104,86 @@ describe('usePlannerState', () => {
     expect(result.current.remember).toBe(false);
     expect(window.location.hash).toBe('');
     expect(localStorage.length).toBe(0);
+  });
+});
+
+describe('usePlannerState storage handling', () => {
+  it('restores a remembered plan after a reload', () => {
+    saveRemembered(exampleState());
+    const { result } = renderHook(() => usePlannerState());
+    expect(result.current.state).toEqual(exampleState());
+    expect(result.current.remember).toBe(true);
+    expect(result.current.problem).toBeNull();
+  });
+
+  it('does not overwrite unreadable saved data with a blank plan', () => {
+    localStorage.setItem('kcp:remember', '1');
+    localStorage.setItem('kcp:state', '{broken');
+    const { result } = renderHook(() => usePlannerState());
+    expect(result.current.problem).toBe('unreadable');
+    expect(result.current.state.trips).toEqual([]);
+    expect(localStorage.getItem('kcp:state')).toBeNull();
+    expect(localStorage.getItem('kcp:state:unreadable')).toBe('{broken');
+    // Entering data afterwards saves normally.
+    act(() => result.current.actions.setResidenceStart('2022-01-01'));
+    expect(localStorage.getItem('kcp:state')).toContain('2022-01-01');
+  });
+
+  it('tells the user when the link cannot be read', () => {
+    window.history.replaceState(null, '', '/#garbage');
+    const { result } = renderHook(() => usePlannerState());
+    expect(result.current.problem).toBe('bad-link');
+    expect(result.current.state.trips).toEqual([]);
+  });
+
+  it('reports quota errors on turning remember on, and stays off', () => {
+    const { result } = renderHook(() => usePlannerState());
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    act(() => result.current.setRemember(true));
+    expect(result.current.remember).toBe(false);
+    expect(result.current.problem).toBe('quota');
+    act(() => result.current.actions.dismissProblem());
+    expect(result.current.problem).toBeNull();
+  });
+
+  it('reports a quota error that happens while autosaving', () => {
+    saveRemembered(exampleState());
+    const { result } = renderHook(() => usePlannerState());
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('full', 'QuotaExceededError');
+    });
+    act(() => result.current.actions.setResidenceStart('2021-05-05'));
+    expect(result.current.problem).toBe('quota');
+    expect(result.current.state.residenceStart).toBe('2021-05-05');
+  });
+
+  it('reset clears the plan, the saved copy and the link, and it stays cleared on reload', () => {
+    saveRemembered(exampleState());
+    const first = renderHook(() => usePlannerState());
+    act(() => first.result.current.actions.reset());
+    expect(first.result.current.state.trips).toEqual([]);
+    expect(first.result.current.remember).toBe(false);
+    expect(localStorage.length).toBe(0);
+    expect(window.location.hash).toBe('');
+    first.unmount();
+    const second = renderHook(() => usePlannerState());
+    expect(second.result.current.state.trips).toEqual([]);
+    expect(second.result.current.problem).toBeNull();
+  });
+
+  it('reset reports when saved data cannot be confirmed removed', () => {
+    saveRemembered(exampleState());
+    const { result } = renderHook(() => usePlannerState());
+    vi.spyOn(Storage.prototype, 'removeItem').mockImplementation(() => undefined);
+    act(() => result.current.actions.reset());
+    expect(result.current.problem).toBe('clear-failed');
+  });
+
+  it('replaceState swaps the whole plan', () => {
+    const { result } = renderHook(() => usePlannerState());
+    act(() => result.current.actions.replaceState(exampleState()));
+    expect(result.current.state).toEqual(exampleState());
   });
 });
