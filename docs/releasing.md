@@ -66,7 +66,9 @@ needs a runtime secret, add it with `wrangler secret put`, and bindings in `apps
 
 ## Production release runbook
 
-Production is the Cloudflare Worker `kiwi-citizen-planner`. Nothing reaches it except through the
+Production is the Cloudflare Worker `kiwi-citizen-planner`, served at `https://kcp.enteaashayam.org.nz`
+(a Workers custom domain declared in `apps/web/wrangler.jsonc`; the `enteaashayam.org.nz` zone must be
+active in the same Cloudflare account, and the API token needs access to that zone). Nothing reaches it except through the
 CI `deploy` job (or a manual deploy, see below).
 
 ### Before you start
@@ -107,7 +109,7 @@ CI `deploy` job (or a manual deploy, see below).
    is its own release.
 
 5. **Verify production.**
-   - Open the Worker URL and load the example: the window should read 10 Apr to 13 Jun 2027.
+   - Open `https://kcp.enteaashayam.org.nz` and load the example: the window should read 10 Apr to 13 Jun 2027.
    - `GET /api/health` returns `{"ok":true,"version":"<new web version>"}`.
    - Check the response headers (CSP, HSTS) and Workers Logs in the Cloudflare dashboard.
 

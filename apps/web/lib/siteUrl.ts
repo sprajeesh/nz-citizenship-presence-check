@@ -1,4 +1,4 @@
-const DEFAULT_SITE_URL = 'https://kiwi-citizen-planner.sprajeesh.workers.dev';
+const DEFAULT_SITE_URL = 'https://kcp.enteaashayam.org.nz';
 
 /** Absolute site origin with no trailing slash. */
 export function getSiteUrl(): string {
