@@ -2,6 +2,16 @@
 export const GOVT_NZ_PRESENCE_URL =
   'https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/';
 
+/** Citizenship by grant on govt.nz: who can apply and how. Checked 15 Dec 2026. */
+export const GOVT_NZ_GRANT_URL =
+  'https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/apply-for-nz-citizenship-by-grant/';
+
+/** Immigration New Zealand's home page, for residence and visa information. Checked 15 Dec 2026. */
+export const IMMIGRATION_NZ_URL = 'https://www.immigration.govt.nz/';
+
+/** The Office of the Privacy Commissioner. Checked 15 Dec 2026. */
+export const PRIVACY_COMMISSIONER_URL = 'https://www.privacy.org.nz/';
+
 /**
  * Reminder shown wherever a date is presented. Footer.tsx renders the same words with a link, and
  * README.md and docs/rules.md repeat them by hand.

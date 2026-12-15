@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { InfoPageShell } from './InfoPageShell';
 
 describe('InfoPageShell', () => {
-  it('renders one h1 and the About, FAQ and Contact us links in both header and footer', () => {
+  it('renders one h1 and the About, FAQ, Privacy and Contact us links in both header and footer', () => {
     render(
       <InfoPageShell path="/about" title="About" subtitle="Sub">
         <p>Body</p>
@@ -16,6 +16,10 @@ describe('InfoPageShell', () => {
         '/about',
       );
       expect(within(landmark).getByRole('link', { name: 'FAQ' })).toHaveAttribute('href', '/faq');
+      expect(within(landmark).getByRole('link', { name: 'Privacy' })).toHaveAttribute(
+        'href',
+        '/privacy',
+      );
       expect(within(landmark).getByRole('link', { name: 'Contact us' })).toHaveAttribute(
         'href',
         '/contact',

@@ -19,6 +19,7 @@ Rationale for each is in the linked page.
 - **Eligibility rules live only in `packages/domain`.** A change to a rule, constant or fixture needs a matching update to `docs/rules.md`.
 - **Domain must stay pure** (no React/Next/Node, `process`, `window`, `fetch`, `Date.now`, `Math.random`; "today" is an argument; TZ-independent). `docs/architecture.md`.
 - **No user dates may leave the browser.** Don't log, send or store them server-side. `docs/architecture.md#privacy-and-data-flow`.
+- **Saving, backup and privacy.** `localStorage` is touched only in `apps/web/lib/storage.ts`; never overwrite saved data that failed to load. A new backup format means a new `BACKUP_VERSION` and a reader for the old one. Changing what is stored or where means updating `app/privacy/page.tsx` too. `docs/architecture.md#saving-backup-and-recovery`.
 - **Import the domain only from `@kcp/domain` or `@kcp/domain/testing`**; it has no build step.
 - **Only containers hold state and side effects.** Use the shared UI primitives; ESLint rejects raw `<button>`, `<a>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`. Need-to-component table: `docs/architecture.md#ui-primitives`.
 - **CSP uses a per-request nonce** set in `apps/web/middleware.ts` (ADR 0008); inline scripts need it, and `apps/web/e2e/security.spec.ts` checks the headers.

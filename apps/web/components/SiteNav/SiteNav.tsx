@@ -4,6 +4,7 @@ import { cn } from '@/lib/cn';
 export const SITE_LINKS = [
   { href: '/about', label: 'About' },
   { href: '/faq', label: 'FAQ' },
+  { href: '/privacy', label: 'Privacy' },
   { href: '/contact', label: 'Contact us' },
 ] as const;
 
@@ -15,7 +16,7 @@ export type SiteNavProps = {
   className?: string;
 };
 
-/** The About, FAQ and Contact us links, shared by the header and the footer. */
+/** The About, FAQ, Privacy and Contact us links, shared by the header and the footer. */
 export function SiteNav({ label, current, className }: SiteNavProps) {
   return (
     <nav aria-label={label} className={className}>

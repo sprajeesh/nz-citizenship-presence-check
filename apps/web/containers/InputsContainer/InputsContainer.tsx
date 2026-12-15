@@ -46,7 +46,7 @@ export function InputsContainer({ planner }: InputsContainerProps) {
       <SettingsPanel settings={state.settings} onChange={actions.updateSettings} />
       <Card
         title="Your data"
-        description="Dates stay in this browser and are never sent anywhere."
+        description="Your dates are never sent to a server. They stay in this page, its link and, only if you choose, this browser."
         icon={<Database size={18} />}
       >
         <div className="flex flex-col gap-4">

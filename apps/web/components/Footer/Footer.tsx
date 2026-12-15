@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { BrandMark, BrandName } from '@/components/BrandMark/BrandMark';
 import { TextLink } from '@/components/TextLink/TextLink';
-import { GOVT_NZ_PRESENCE_URL } from '@/lib/links';
+import { GOVT_NZ_GRANT_URL, GOVT_NZ_PRESENCE_URL, IMMIGRATION_NZ_URL } from '@/lib/links';
 import { SiteNav } from '@/components/SiteNav/SiteNav';
 
 export type FooterProps = {
@@ -26,15 +26,26 @@ export function Footer({ current }: FooterProps) {
         <SiteNav label="Footer" current={current} className="-mr-3" />
       </div>
       <p>
-        Planning aid only. This is not legal advice or an official assessment. Any eligibility date
-        shown is only a calculation: double-check it in the official NZ presence calculator before
-        you start your application. The rules may change (a citizenship test is planned for late
-        2027). Confirm with Immigration New Zealand or the Department of Internal Affairs before you
-        apply. Your dates stay in your browser and are never sent to a server.
+        Planning aid only. This is not an official government service, legal advice or an official
+        assessment, and it checks physical presence only: other requirements apply. Any eligibility
+        date shown is an estimate from what you entered and the counting settings you chose, and a
+        safety buffer is your own planning aid, not a government requirement. Double-check it in the
+        official NZ presence calculator before you start your application. The rules may change (a
+        citizenship test is planned for late 2027). Confirm with Immigration New Zealand or the
+        Department of Internal Affairs before you apply. Your dates are never sent to a server: the
+        Privacy page explains what is stored and where.
       </p>
-      <TextLink href={GOVT_NZ_PRESENCE_URL} external className="mt-2 min-h-control">
-        Official guidance on govt.nz
-      </TextLink>
+      <p className="mt-2 flex flex-wrap gap-x-6">
+        <TextLink href={GOVT_NZ_PRESENCE_URL} external className="min-h-control">
+          Official guidance on govt.nz
+        </TextLink>
+        <TextLink href={GOVT_NZ_GRANT_URL} external className="min-h-control">
+          Applying for citizenship by grant
+        </TextLink>
+        <TextLink href={IMMIGRATION_NZ_URL} external className="min-h-control">
+          Immigration New Zealand
+        </TextLink>
+      </p>
     </footer>
   );
 }

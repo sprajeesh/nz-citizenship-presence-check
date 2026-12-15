@@ -230,7 +230,7 @@ export type StatusView = {
   detail: string;
 };
 
-export const STATUS_DISCLAIMER = `This is a planning aid, not an official assessment. Physical presence is only one citizenship requirement: other requirements, such as good character, still apply. ${CALCULATOR_DISCLAIMER}`;
+export const STATUS_DISCLAIMER = `This is a planning aid, not an official assessment. Physical presence is only one citizenship requirement: other requirements, such as good character, still apply. The earliest date is an estimate based on what you entered and your counting settings. ${CALCULATOR_DISCLAIMER}`;
 
 const daysBetween = (from: string, to: string) => toDayNumber(to) - toDayNumber(from);
 

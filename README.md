@@ -23,7 +23,8 @@ safest date inside it. Details and sources: [docs/rules.md](docs/rules.md).
   and timeline of which dates qualify, and a plain-language explanation of the count.
 - Try a hypothetical trip ("What if I travel again?") without changing your record.
 - Share the plan as a link, print a summary, or choose to remember it on this device.
-- Help pages: FAQ, About and Contact.
+- Download a backup of your plan and restore it later; reset clears everything after confirmation.
+- Help pages: FAQ, About, Privacy and Contact.
 
 ## Quick start
 

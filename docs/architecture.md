@@ -35,7 +35,7 @@ Rules 1, 3 and 4 rely on review: boundary tooling for the web app is deferred
 
 ```
 apps/web
-  app/          routes: / (planner), /about, /faq, /contact, /api/health; layout, manifest, globals.css
+  app/          routes: / (planner), /about, /faq, /privacy, /contact, /api/health; error.tsx and global-error.tsx; layout, manifest, globals.css
   containers/   PlannerContainer owns the planner state and renders the Inputs and Results
                 containers; others wrap trips, dialogs, import, the calendar, what-if and share links
   components/   presentational UI and the shared primitives (table below)
@@ -64,10 +64,35 @@ in [rules.md](rules.md).
 ## Privacy and data flow
 
 - Trip and residence dates exist only in the browser: in memory, in the URL hash (so a plan can be
-  shared or bookmarked), and in `localStorage` only if the user ticks "Remember on this device".
+  shared or bookmarked), in `localStorage` only if the user turns on "Remember on this device", and
+  in files the user creates (a downloaded backup, a printed or copied summary). None is encrypted.
 - The Worker serves the page and static assets and answers `GET /api/health`
-  (`{ ok, version }`). It never receives dates, and the app logs nothing about user input.
+  (`{ ok, version }`). It never receives dates (browsers do not send the hash), and the app logs
+  nothing about user input. The host still sees ordinary request metadata such as IP address.
+- The user-facing notice is `/privacy` (`app/privacy/page.tsx`). It must match this section: change
+  both together, and do not claim more than is true (for example, the hash is visible in the
+  address bar and in shared links).
 - Analytics, accounts and server-side storage are out of scope ([roadmap](roadmap.md)).
+
+### Saving, backup and recovery
+
+- `lib/storage.ts` owns `localStorage`. The saved plan is a versioned envelope
+  (`{ "v": 1, "state": … }`) under `kcp:state`; the older bare compressed string still loads. Every
+  read is validated by `parseState`. A saved copy that cannot be read (damaged, or from a newer
+  version) is moved to `kcp:state:unreadable` instead of being overwritten, and autosave is held
+  while the plan is blank. Saves report `ok`, `quota` or `unavailable`; clearing confirms the keys
+  are gone. `usePlannerState` exposes the result as `problem`, shown in Your data.
+- `lib/backup.ts` is the full-plan backup (format in
+  [production-readiness.md](production-readiness.md#backup-format)). Parsing is strict and all or
+  nothing, uses the same date, duplicate and overlap rules as manual entry, ignores file ids, and
+  never echoes file content in errors. `BackupContainer` previews it and asks before replacing a
+  plan. It is separate from the paste-trips import (`lib/paste.ts`, `lib/importPreview.ts`).
+  Change the format only by bumping `BACKUP_VERSION` and keeping the old reader.
+- Destructive actions (Reset, and Load example over an existing plan) are confirmed once, in
+  `ConfirmationsContainer`, driven by `confirm` in `usePlannerState`. Reset is in the results
+  summary, or in Your data while there is no summary.
+- A failure while rendering results is caught by `ErrorBoundaryContainer` (inputs stay usable);
+  `app/error.tsx` and `app/global-error.tsx` cover the rest. None shows or logs the error.
 
 ## Delivery and security
 
