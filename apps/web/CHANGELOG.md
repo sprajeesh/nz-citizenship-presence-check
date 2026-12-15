@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.9.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.8.0...web@v0.9.0) (2026-12-15)
+
+
+### Features
+
+* **web:** add a privacy notice and tighten the disclaimer ([#132](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/132)) ([ff4394f](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/ff4394fa47a62d2608b882870b85dd26920833fd))
+* **web:** back up and restore the whole plan as validated JSON ([#130](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/130)) ([d3b6cd0](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/d3b6cd0d97b72e60e17426d942cac3f645a75902))
+* **web:** confirm destructive actions and recover from errors ([#131](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/131)) ([e1183c5](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/e1183c599294c21084221b5789a747d3b683dc40))
+* **web:** make saved plans resilient to storage failures ([#129](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/129)) ([63ae8f4](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/63ae8f4077f5efe290c917ea0692baf8fb2806dd))
+* **web:** use Bricolage Grotesque for the app name and tagline ([#134](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/134)) ([b6ef657](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/b6ef657d3c230bd8bc57ddefa4184332ac05306d))
+
 ## [0.8.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.7.0...web@v0.8.0) (2026-12-14)
 
 
