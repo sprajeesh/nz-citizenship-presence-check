@@ -16,6 +16,18 @@ export type LoadResult =
   | { status: 'unreadable'; reason: 'damaged' | 'newer' }
   | { status: 'unavailable' };
 
+/** Something the user should know about saving or loading. `null` means all is well. */
+export type StorageProblem =
+  /** Saved data could not be read. A copy was set aside and nothing has been overwritten. */
+  | 'unreadable'
+  | 'newer'
+  /** The link's plan could not be read. */
+  | 'bad-link'
+  | 'quota'
+  | 'unavailable'
+  /** Saved data could not be confirmed removed. */
+  | 'clear-failed';
+
 export type SaveResult = 'ok' | 'quota' | 'unavailable';
 
 class Unavailable extends Error {}

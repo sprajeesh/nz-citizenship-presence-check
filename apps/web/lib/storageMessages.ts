@@ -1,4 +1,4 @@
-import type { StorageProblem } from '@/containers/PlannerContainer/usePlannerState';
+import type { StorageProblem } from '@/lib/storage';
 
 /** What the user sees for each saving or loading problem, and what they can do next. */
 export const STORAGE_MESSAGES: Record<StorageProblem, { tone: 'warn' | 'bad'; text: string }> = {
