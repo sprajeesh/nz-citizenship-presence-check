@@ -14,14 +14,14 @@ export type BrandNameProps = {
 /** Product name followed by the app version. */
 export function BrandName({ hideVersion }: BrandNameProps) {
   return (
-    <>
+    <span className="font-display">
       {BRAND_NAME}
       <sub
         aria-hidden={hideVersion ? 'true' : undefined}
-        className="ml-1 text-xs font-normal text-muted"
+        className="ml-1 font-sans text-xs font-normal tabular-nums text-muted"
       >
         {formatVersion()}
       </sub>
-    </>
+    </span>
   );
 }
