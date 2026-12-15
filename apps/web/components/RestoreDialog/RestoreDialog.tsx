@@ -8,13 +8,23 @@ import { FileField } from '@/components/FileField/FileField';
 import type { ParseResult } from '@/lib/backup';
 import { formatDate, plural } from '@/lib/format';
 
+/** "a residence date, 2 trips and your settings": what a restore would replace. */
+function describeCurrent(r: { trips: number; hasResidence: boolean; hasSettings: boolean }) {
+  const parts = [
+    r.hasResidence ? 'a residence date' : null,
+    r.trips > 0 ? plural(r.trips, 'trip') : null,
+    r.hasSettings ? 'changed settings' : null,
+  ].filter(Boolean);
+  return parts.join(', ');
+}
+
 export type RestoreDialogProps = {
   dialog: DialogBindings;
   fileName: string | null;
   /** Null until a file has been chosen. */
   result: ParseResult | null;
   /** Number of trips in the plan that a restore would replace; null when there is no plan. */
-  replacing: { trips: number; hasResidence: boolean } | null;
+  replacing: { trips: number; hasResidence: boolean; hasSettings: boolean } | null;
   confirming: boolean;
   onFile: (file: File) => void;
   onContinue: () => void;
@@ -57,10 +67,7 @@ export function RestoreDialog({
       />
       {confirming && ok && s ? (
         <ul className="mt-4 list-disc space-y-1 pl-5 text-sm">
-          <li>
-            Now: {replacing?.hasResidence ? 'a residence date and ' : ''}
-            {plural(replacing?.trips ?? 0, 'trip')} will be removed.
-          </li>
+          <li>Now: {replacing ? describeCurrent(replacing) : 'nothing'} will be removed.</li>
           <li>
             Backup: {plural(trips.length, 'trip')}
             {s.residenceStart ? `, residence from ${formatDate(s.residenceStart)}` : ''}.
@@ -116,11 +123,11 @@ export function RestoreDialog({
                   Settings: {s.settings.strictCounting ? 'strict' : 'standard'} counting,{' '}
                   {plural(s.settings.buffer, 'day')} buffer, {s.settings.months} month window
                 </li>
-                {ok.exportedAt ? <li>Made on {formatDate(ok.exportedAt.slice(0, 10))}</li> : null}
+                {ok.exportedAt ? <li>Made on {formatDate(ok.exportedAt)}</li> : null}
               </ul>
               {replacing ? (
                 <p className="mt-2 font-medium">
-                  Restoring will replace your current plan ({plural(replacing.trips, 'trip')}).
+                  Restoring will replace your current plan ({describeCurrent(replacing)}).
                 </p>
               ) : (
                 <p className="mt-2 text-muted">You have no plan yet, so nothing is replaced.</p>

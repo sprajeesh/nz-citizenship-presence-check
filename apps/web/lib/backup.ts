@@ -44,7 +44,16 @@ export function buildBackup(state: PlannerState, now: Date): ExportResult {
       .map((t) => ({ left: t.left, returned: t.returned, planned: t.planned })),
     settings: { ...state.settings },
   };
-  return { ok: true, json: `${JSON.stringify(backup, null, 2)}\n` };
+  const json = `${JSON.stringify(backup, null, 2)}\n`;
+  // A backup must restore. Check it with the restore rules, e.g. a residence date before 1900.
+  const check = parseBackup(json);
+  if (!check.ok) {
+    return {
+      ok: false,
+      message: `Your plan cannot be backed up yet: ${check.errors.join(' ')} Fix it, then download the backup.`,
+    };
+  }
+  return { ok: true, json };
 }
 
 /** `kiwi-citizen-planner-backup-2026-12-15.json`. Holds only the date: no personal details. */
@@ -54,6 +63,7 @@ export type ParsedBackup = {
   state: PlannerState;
   /** Planned trips among the restored ones. */
   planned: number;
+  /** The day the backup was made (`YYYY-MM-DD`), or null if the file's timestamp is unusable. */
   exportedAt: string | null;
 };
 
@@ -196,13 +206,15 @@ export function parseBackup(text: string): ParseResult {
     if (errors.length > shown.length) shown.push(`…and ${errors.length - shown.length} more.`);
     return { ok: false, errors: shown };
   }
-  const exported = new Date(raw.exportedAt as string);
+  // Only a plain `YYYY-MM-DDT…` timestamp is shown; anything stranger (expanded years) is dropped.
+  const day = /^(\d{4}-\d{2}-\d{2})T/.exec(raw.exportedAt as string)?.[1];
+  const exportedAt = day && !dateProblem(day) ? day : null;
   return {
     ok: true,
     backup: {
       state: { residenceStart, trips, settings: valid },
       planned: trips.filter((t) => t.planned).length,
-      exportedAt: Number.isNaN(exported.getTime()) ? null : exported.toISOString(),
+      exportedAt,
     },
   };
 }

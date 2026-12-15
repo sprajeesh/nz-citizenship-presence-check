@@ -15,6 +15,7 @@ import {
   type ParseResult,
 } from '@/lib/backup';
 import { downloadText } from '@/lib/download';
+import { DEFAULT_SETTINGS } from '@/lib/state';
 import { todayIso } from '@/lib/today';
 
 type Message = { tone: 'ok' | 'bad'; text: string };
@@ -29,7 +30,10 @@ export function BackupContainer({ planner }: { planner: PlannerApi }) {
   const [confirming, setConfirming] = useState(false);
   const readId = useRef(0);
 
-  const hasPlan = state.residenceStart !== '' || state.trips.length > 0;
+  const customSettings = (
+    Object.keys(DEFAULT_SETTINGS) as Array<keyof typeof DEFAULT_SETTINGS>
+  ).some((k) => state.settings[k] !== DEFAULT_SETTINGS[k]);
+  const hasPlan = state.residenceStart !== '' || state.trips.length > 0 || customSettings;
 
   function close() {
     readId.current++;
@@ -60,6 +64,8 @@ export function BackupContainer({ planner }: { planner: PlannerApi }) {
   async function choose(file: File) {
     const id = ++readId.current;
     setConfirming(false);
+    // Drop the previous file's result now, so it cannot be restored while this one is being read.
+    setResult(null);
     setFileName(file.name);
     if (file.size > MAX_BACKUP_BYTES) {
       setResult(parseBackup(' '.repeat(MAX_BACKUP_BYTES + 1)));
@@ -121,7 +127,13 @@ export function BackupContainer({ planner }: { planner: PlannerApi }) {
         fileName={fileName}
         result={result}
         replacing={
-          hasPlan ? { trips: state.trips.length, hasResidence: !!state.residenceStart } : null
+          hasPlan
+            ? {
+                trips: state.trips.length,
+                hasResidence: !!state.residenceStart,
+                hasSettings: customSettings,
+              }
+            : null
         }
         confirming={confirming}
         onFile={choose}

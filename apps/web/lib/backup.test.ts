@@ -67,6 +67,11 @@ describe('buildBackup', () => {
     });
   });
 
+  it('refuses to export a plan that restore would reject', () => {
+    const r = buildBackup({ ...emptyState(), residenceStart: '1800-01-01' }, NOW);
+    expect(r).toEqual({ ok: false, message: expect.stringContaining('outside') });
+  });
+
   it('names the file by date only', () => {
     expect(backupFilename('2026-12-15')).toBe('kiwi-citizen-planner-backup-2026-12-15.json');
   });
@@ -156,6 +161,16 @@ describe('parseBackup', () => {
     const msg = errorsOf({ ...doc, trips });
     expect(msg).toMatch(/and \d+ more/);
     expect(msg).not.toMatch(/script/);
+  });
+
+  it('shows the day a backup was made, and drops timestamps it cannot show', () => {
+    const made = (exportedAt: string) => {
+      const r = parseBackup(text({ ...good(), exportedAt }));
+      return r.ok ? r.backup.exportedAt : 'rejected';
+    };
+    expect(made('2026-12-15T01:02:03.000Z')).toBe('2026-12-15');
+    expect(made('+010000-01-01T00:00:00.000Z')).toBeNull();
+    expect(made('whenever')).toBeNull();
   });
 
   it('does not accept ids from the file; restored trips get fresh ones', () => {

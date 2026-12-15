@@ -14,6 +14,8 @@ function Harness() {
       <BackupContainer planner={planner} />
       <button onClick={planner.actions.loadExample}>seed</button>
       <button onClick={() => planner.actions.addTrip({ left: '2022-01-01' })}>half trip</button>
+      <button onClick={() => planner.actions.updateSettings({ buffer: 7 })}>buffer</button>
+      <output data-testid="buffer">{planner.state.settings.buffer}</output>
       <output data-testid="residence">{planner.state.residenceStart}</output>
       <output data-testid="count">{planner.state.trips.length}</output>
     </>
@@ -140,5 +142,32 @@ describe('BackupContainer: restore', () => {
     await userEvent.upload(within(dialog).getByLabelText('Backup file'), backupFile());
     await waitFor(() => expect(within(dialog).queryByRole('alert')).not.toBeInTheDocument());
     expect(within(dialog).getByRole('button', { name: 'Restore backup' })).toBeEnabled();
+  });
+
+  it('treats changed settings as an existing plan and asks first', async () => {
+    render(<Harness />);
+    await userEvent.click(screen.getByRole('button', { name: 'buffer' }));
+    const dialog = await chooseFile(backupFile());
+    await within(dialog).findByText('This backup contains');
+    expect(
+      within(dialog).getByText(/will replace your current plan \(changed settings\)/),
+    ).toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Continue' }));
+    expect(screen.getByTestId('buffer')).toHaveTextContent('7');
+    expect(within(dialog).getByText(/changed settings will be removed/)).toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Replace my plan' }));
+    expect(screen.getByTestId('buffer')).toHaveTextContent('0');
+  });
+
+  it('cannot restore the previous file while a newly chosen one is still being read', async () => {
+    render(<Harness />);
+    const dialog = await chooseFile(backupFile());
+    await within(dialog).findByText('This backup contains');
+    const slow = new File(['{}'], 'slow.json', { type: 'application/json' });
+    slow.text = () => new Promise<string>(() => {});
+    await userEvent.upload(within(dialog).getByLabelText('Backup file'), slow);
+    expect(within(dialog).getByText('Selected: slow.json')).toBeInTheDocument();
+    expect(within(dialog).queryByText('This backup contains')).not.toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'Restore backup' })).toBeDisabled();
   });
 });
