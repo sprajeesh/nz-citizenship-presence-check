@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useReducer, useState } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import {
   emptyState,
   exampleState,
@@ -12,12 +12,25 @@ import {
 } from '@/lib/state';
 import {
   clearRemembered,
+  hasHash,
   isRemembering,
   loadRemembered,
   readHash,
   saveRemembered,
   writeHash,
 } from '@/lib/storage';
+
+/** Something the user should know about saving or loading. `null` means all is well. */
+export type StorageProblem =
+  /** Saved data could not be read. A copy was set aside and nothing has been overwritten. */
+  | 'unreadable'
+  | 'newer'
+  /** The link's plan could not be read. */
+  | 'bad-link'
+  | 'quota'
+  | 'unavailable'
+  /** Saved data could not be confirmed removed. */
+  | 'clear-failed';
 
 type Action =
   | { type: 'replace'; state: PlannerState }
@@ -62,25 +75,54 @@ export function usePlannerState() {
   const [state, dispatch] = useReducer(plannerReducer, undefined, emptyState);
   const [hydrated, setHydrated] = useState(false);
   const [remember, setRememberFlag] = useState(false);
+  const [problem, setProblem] = useState<StorageProblem | null>(null);
+  // Set when saved data could not be read: autosave must not replace it with a blank plan.
+  const holdSave = useRef(false);
 
   useEffect(() => {
-    const initial = readHash() ?? loadRemembered();
+    const fromHash = readHash();
+    const saved = loadRemembered();
+    const initial = fromHash ?? (saved.status === 'ok' ? saved.state : null);
     if (initial) dispatch({ type: 'replace', state: initial });
     setRememberFlag(isRemembering());
+    if (saved.status === 'unreadable') {
+      holdSave.current = true;
+      setProblem(saved.reason === 'newer' ? 'newer' : 'unreadable');
+    } else if (saved.status === 'unavailable') {
+      setProblem('unavailable');
+    } else if (!fromHash && hasHash()) {
+      setProblem('bad-link');
+    }
     setHydrated(true);
   }, []);
 
   useEffect(() => {
     if (!hydrated) return;
     writeHash(isBlank(state) ? null : state);
-    if (remember) saveRemembered(state);
+    if (!remember) return;
+    if (holdSave.current && isBlank(state)) return;
+    holdSave.current = false;
+    const result = saveRemembered(state);
+    setProblem((p) =>
+      result === 'ok' ? (p === 'quota' || p === 'unavailable' ? null : p) : result,
+    );
   }, [state, hydrated, remember]);
 
   const setRemember = useCallback(
     (on: boolean) => {
-      setRememberFlag(on);
-      if (on) saveRemembered(state);
-      else clearRemembered();
+      if (on) {
+        const result = saveRemembered(state);
+        if (result !== 'ok') {
+          // Do not claim the plan is saved when it is not.
+          setProblem(result);
+          return;
+        }
+        setRememberFlag(true);
+        setProblem((p) => (p === 'quota' || p === 'unavailable' ? null : p));
+      } else {
+        setRememberFlag(false);
+        setProblem(clearRemembered() ? null : 'clear-failed');
+      }
     },
     [state],
   );
@@ -100,17 +142,21 @@ export function usePlannerState() {
       deleteTrip: (id: string) => dispatch({ type: 'deleteTrip', id }),
       updateSettings: (patch: Partial<Settings>) => dispatch({ type: 'settings', patch }),
       loadExample: () => dispatch({ type: 'replace', state: exampleState() }),
+      /** Replace the whole plan, e.g. from a validated backup. */
+      replaceState: (next: PlannerState) => dispatch({ type: 'replace', state: next }),
+      dismissProblem: () => setProblem(null),
       reset: () => {
+        holdSave.current = false;
         dispatch({ type: 'replace', state: emptyState() });
         setRememberFlag(false);
-        clearRemembered();
+        setProblem(clearRemembered() ? null : 'clear-failed');
         writeHash(null);
       },
     }),
     [],
   );
 
-  return { state, hydrated, remember, setRemember, actions };
+  return { state, hydrated, remember, setRemember, problem, actions };
 }
 
 export type PlannerApi = ReturnType<typeof usePlannerState>;

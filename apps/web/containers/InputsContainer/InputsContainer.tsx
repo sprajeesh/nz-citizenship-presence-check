@@ -2,7 +2,9 @@
 
 import { CalendarDays, Database, Sparkles } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
+import { Callout } from '@/components/Callout/Callout';
 import { Card } from '@/components/Card/Card';
+import { STORAGE_MESSAGES } from '@/lib/storageMessages';
 import { DateFieldContainer } from '@/containers/DateFieldContainer/DateFieldContainer';
 import { SettingsPanel } from '@/components/SettingsPanel/SettingsPanel';
 import { Toggle } from '@/components/Toggle/Toggle';
@@ -13,7 +15,8 @@ export type InputsContainerProps = { planner: PlannerApi };
 
 /** Wires planner state into the input components and derives their validation. */
 export function InputsContainer({ planner }: InputsContainerProps) {
-  const { state, actions, remember, setRemember } = planner;
+  const { state, actions, remember, setRemember, problem } = planner;
+  const notice = problem ? STORAGE_MESSAGES[problem] : null;
 
   return (
     <>
@@ -42,6 +45,16 @@ export function InputsContainer({ planner }: InputsContainerProps) {
         icon={<Database size={18} />}
       >
         <div className="flex flex-col gap-4">
+          {notice ? (
+            <div className="flex flex-col items-start gap-2">
+              <Callout tone={notice.tone} alert>
+                {notice.text}
+              </Callout>
+              <Button variant="ghost" onClick={actions.dismissProblem}>
+                Dismiss
+              </Button>
+            </div>
+          ) : null}
           <Toggle
             label="Remember on this device"
             hint="Saves your dates in this browser only. Off by default."
