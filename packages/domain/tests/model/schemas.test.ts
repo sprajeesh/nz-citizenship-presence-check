@@ -5,7 +5,7 @@ import type { Input, Trip } from '../../src/model/types';
 
 const input = { residenceStart: '2019-04-05', trips: [] };
 
-const paths = (r: z.SafeParseReturnType<unknown, unknown>) =>
+const paths = (r: z.ZodSafeParseResult<unknown>) =>
   r.success ? null : r.error.issues.map((i) => i.path.join('.'));
 
 describe('isoDate', () => {
