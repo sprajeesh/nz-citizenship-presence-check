@@ -33,7 +33,7 @@ export function ApplicationHeader({ variant = 'planner', current }: ApplicationH
             <p className="font-display text-sm text-muted">{BRAND_TAGLINE}</p>
           </div>
         </div>
-        <SiteNav label="Site" current={current} />
+        <SiteNav label="Site" current={current} className="hidden sm:block" />
       </div>
     </header>
   );
