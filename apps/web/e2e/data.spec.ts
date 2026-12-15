@@ -1,3 +1,5 @@
+import { Buffer } from 'node:buffer';
+import { readFile } from 'node:fs/promises';
 import { expect as baseExpect, test } from '@playwright/test';
 import { openPlanner } from './helpers';
 
@@ -60,8 +62,7 @@ test('a backup downloads, restores after confirmation, and a bad file changes no
     /^kiwi-citizen-planner-backup-\d{4}-\d{2}-\d{2}\.json$/,
   );
   const path = await download.path();
-  const fs = await import('node:fs/promises');
-  const doc = JSON.parse(await fs.readFile(path, 'utf8'));
+  const doc = JSON.parse(await readFile(path, 'utf8'));
   expect(doc).toMatchObject({ kind: 'backup', version: 1, residenceStart: '2019-04-05' });
 
   // A malformed file is rejected and the plan is untouched.
