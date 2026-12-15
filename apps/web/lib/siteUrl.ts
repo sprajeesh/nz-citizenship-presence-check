@@ -1,4 +1,5 @@
-const DEFAULT_SITE_URL = 'https://kiwi-citizen-planner.sprajeesh.workers.dev';
+// Keep in step with the custom_domain route in wrangler.jsonc.
+const DEFAULT_SITE_URL = 'https://kcp.enteaashayam.org.nz';
 
 /** Absolute site origin with no trailing slash. */
 export function getSiteUrl(): string {

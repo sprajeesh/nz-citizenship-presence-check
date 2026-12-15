@@ -5,6 +5,8 @@
   // Must be 2024-09-23 or later for OpenNext; keep at or before the installed workerd release.
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // Custom domain. The zone must be active in the same Cloudflare account; wrangler creates the DNS record and certificate on deploy.
+  "routes": [{ "pattern": "kcp.enteaashayam.org.nz", "custom_domain": true }],
   "assets": {
     "binding": "ASSETS",
     "directory": ".open-next/assets",
