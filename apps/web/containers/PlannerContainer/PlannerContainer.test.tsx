@@ -87,3 +87,50 @@ describe('PlannerContainer reset confirmation', () => {
     expect(screen.getByRole('status')).toHaveTextContent('10 Apr to 13 Jun 2027');
   });
 });
+
+describe('PlannerContainer data deletion', () => {
+  it('clears saved data and it does not come back after a reload', async () => {
+    const first = render(<PlannerContainer today="2026-12-08" />);
+    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
+    await userEvent.click(screen.getByRole('switch', { name: /Remember on this device/ }));
+    expect(localStorage.getItem('kcp:state')).not.toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Reset and clear data' }));
+    const dialog = screen.getByRole('dialog', { name: 'Reset and clear all data?' });
+    expect(dialog).toHaveTextContent(/saved in this browser/);
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Clear all data' }));
+    expect(localStorage.length).toBe(0);
+    first.unmount();
+    render(<PlannerContainer today="2026-12-08" />);
+    expect(screen.getByLabelText('Residence visa start date')).toHaveValue('');
+    expect(screen.getByRole('switch', { name: /Remember on this device/ })).not.toBeChecked();
+  });
+
+  it('offers reset in Your data while there is no summary but there are trips', async () => {
+    render(<PlannerContainer today="2026-12-08" />);
+    expect(screen.queryByRole('button', { name: 'Reset and clear data' })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Add your first trip' }));
+    const add = screen.getByRole('dialog', { name: 'Add a trip' });
+    fireEvent.change(within(add).getByLabelText(/Left New Zealand|Departure/), {
+      target: { value: '2024-01-01' },
+    });
+    fireEvent.change(within(add).getByLabelText(/Returned|Return/), {
+      target: { value: '2024-01-10' },
+    });
+    await userEvent.click(within(add).getByRole('button', { name: 'Save trip' }));
+    expect(screen.getByLabelText('Residence visa start date')).toHaveValue('');
+    await userEvent.click(screen.getByRole('button', { name: 'Reset and clear data' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Clear all data' }));
+    expect(screen.queryByRole('button', { name: 'Reset and clear data' })).toBeNull();
+  });
+
+  it('asks before the example replaces a plan, and cancel keeps it', async () => {
+    render(<PlannerContainer today="2026-12-08" />);
+    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
+    // A plan now exists, so loading the example must ask first.
+    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
+    const dialog = screen.getByRole('dialog', { name: 'Replace your plan with the example?' });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
+    expect(dialog).not.toBeVisible();
+    expect(screen.getByLabelText('Residence visa start date')).not.toHaveValue('');
+  });
+});

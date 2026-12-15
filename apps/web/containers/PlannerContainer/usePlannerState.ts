@@ -21,6 +21,9 @@ import {
   type StorageProblem,
 } from '@/lib/storage';
 
+/** A destructive action waiting for the user to confirm it. */
+export type PendingConfirm = 'reset' | 'example';
+
 type Action =
   | { type: 'replace'; state: PlannerState }
   | { type: 'residence'; value: string }
@@ -67,6 +70,11 @@ export function usePlannerState() {
   const [problem, setProblem] = useState<StorageProblem | null>(null);
   // Set when saved data could not be read: autosave must not replace it with a blank plan.
   const holdSave = useRef(false);
+  const [confirm, setConfirm] = useState<PendingConfirm | null>(null);
+  const stateRef = useRef(state);
+  useEffect(() => {
+    stateRef.current = state;
+  }, [state]);
 
   useEffect(() => {
     const fromHash = readHash();
@@ -134,6 +142,7 @@ export function usePlannerState() {
       /** Replace the whole plan, e.g. from a validated backup. */
       replaceState: (next: PlannerState) => dispatch({ type: 'replace', state: next }),
       dismissProblem: () => setProblem(null),
+      /** Remove everything: the plan, the saved copy and the link. Does not ask; see `requestReset`. */
       reset: () => {
         holdSave.current = false;
         dispatch({ type: 'replace', state: emptyState() });
@@ -141,11 +150,25 @@ export function usePlannerState() {
         setProblem(clearRemembered() ? null : 'clear-failed');
         writeHash(null);
       },
+      /** Ask first. Nothing is removed until `confirmPending`. */
+      requestReset: () => setConfirm('reset'),
+      /** Load the example, asking first if it would replace a plan the user has entered. */
+      requestExample: () =>
+        isBlank(stateRef.current)
+          ? dispatch({ type: 'replace', state: exampleState() })
+          : setConfirm('example'),
+      cancelConfirm: () => setConfirm(null),
     }),
     [],
   );
 
-  return { state, hydrated, remember, setRemember, problem, actions };
+  const confirmPending = useCallback(() => {
+    if (confirm === 'reset') actions.reset();
+    if (confirm === 'example') actions.loadExample();
+    setConfirm(null);
+  }, [confirm, actions]);
+
+  return { state, hydrated, remember, setRemember, problem, confirm, confirmPending, actions };
 }
 
 export type PlannerApi = ReturnType<typeof usePlannerState>;

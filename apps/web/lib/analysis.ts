@@ -55,6 +55,9 @@ function isValidIso(s: string): boolean {
   }
 }
 
+/** True when a results summary can be shown: the residence date is a real date. */
+export const hasSummary = (state: PlannerState) => isValidIso(state.residenceStart);
+
 /** Add whole months, clamping to the end of a shorter month. */
 export function addMonthsIso(iso: string, months: number): string {
   const d = new Date(toDayNumber(iso) * 86_400_000);

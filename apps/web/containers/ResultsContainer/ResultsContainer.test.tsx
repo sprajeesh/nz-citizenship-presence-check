@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ConfirmationsContainer } from '@/containers/ConfirmationsContainer/ConfirmationsContainer';
 import { ResultsContainer } from './ResultsContainer';
 import { usePlannerState } from '@/containers/PlannerContainer/usePlannerState';
 
@@ -17,6 +18,7 @@ function Harness() {
   return (
     <>
       <button onClick={planner.actions.loadExample}>load</button>
+      <ConfirmationsContainer planner={planner} />
       <ResultsContainer planner={planner} today={TODAY} />
     </>
   );

@@ -3,7 +3,6 @@
 import { fromDayNumber, toDayNumber } from '@kcp/domain';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Card } from '@/components/Card/Card';
-import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog';
 import { EmptyState } from '@/components/EmptyState/EmptyState';
 import { Heatmap } from '@/components/Heatmap/Heatmap';
 import { Legend } from '@/components/Legend/Legend';
@@ -36,7 +35,6 @@ import { buildMonths } from '@/lib/calendar';
 import { buildDayDetail } from '@/lib/dayDetail';
 import { buildPrintView } from '@/lib/printView';
 import { buildTimeline } from '@/lib/timeline';
-import { useModalDialog } from '@/containers/DialogContainer/useModalDialog';
 import { WhatIfContainer } from '@/containers/WhatIfContainer/WhatIfContainer';
 import type { PlannerApi } from '@/containers/PlannerContainer/usePlannerState';
 
@@ -63,8 +61,6 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
 
   const [selected, setSelected] = useState<string | null>(null);
   const [focusDate, setFocusDate] = useState<string | null>(null);
-  const [confirmingReset, setConfirmingReset] = useState(false);
-  const resetDialog = useModalDialog(confirmingReset, () => setConfirmingReset(false));
   const [copied, setCopied] = useState(false);
   const copiedTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(copiedTimer.current), []);
@@ -76,7 +72,7 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
         description="Your presence position and earliest application date appear here."
         className="print:hidden"
       >
-        <EmptyState onLoadExample={actions.loadExample} />
+        <EmptyState onLoadExample={actions.requestExample} />
         <p className="mt-4 rounded-control bg-surface-2 p-3 text-sm" aria-live="polite">
           <strong>Still needed:</strong> your residence visa start date. Trips are optional, but add
           every trip outside New Zealand for an accurate result.
@@ -155,17 +151,6 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
         explanation={explanation}
       />
       <div className="flex flex-col gap-6 print:hidden">
-        <ConfirmDialog
-          dialog={resetDialog}
-          title="Reset and clear all data?"
-          description="This removes your residence date, every trip and any saved copy on this device. It cannot be undone."
-          confirmLabel="Clear all data"
-          onCancel={() => setConfirmingReset(false)}
-          onConfirm={() => {
-            setConfirmingReset(false);
-            actions.reset();
-          }}
-        />
         <PresenceAssessmentCard
           status={dash.status}
           earliestDate={dash.dates.earliest ? formatDate(dash.dates.earliest.date, 'long') : null}
@@ -186,7 +171,7 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
             <SummaryActions
               onPrint={() => window.print()}
               onCopy={copy}
-              onReset={() => setConfirmingReset(true)}
+              onReset={actions.requestReset}
               copied={copied}
             />
           }
