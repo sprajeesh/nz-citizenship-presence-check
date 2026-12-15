@@ -65,7 +65,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 'print',
         question: 'Can I keep or print my results?',
         answer:
-          'Yes. You can print a summary, copy a link to your plan, or import trips from a pasted list.',
+          'Yes. You can print a summary, copy a link to your plan, import trips from a pasted list, or download a backup file and restore it later.',
       },
     ],
   },
@@ -77,7 +77,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 'where-data',
         question: 'Where are my dates stored?',
         answer:
-          'In your browser only. Your trips live in the page address after the # sign, and in local storage only if you choose to save them. There is no account and no database.',
+          'In your browser only. Your plan lives in the page address after the # sign, and in local storage only if you turn on “Remember on this device”. Files you download (a backup) or print are yours to keep safe. There is no account and no database. The privacy page has the full list.',
       },
       {
         id: 'sent',

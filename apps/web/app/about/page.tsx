@@ -43,15 +43,22 @@ export default function AboutPage() {
         <Card title="Your privacy">
           <p>
             There is no account and no backend. Results are computed in your browser, and your dates
-            are never sent to a server.
+            are never sent to a server.{' '}
+            <TextLink href="/privacy" data-carry-plan>
+              Read the privacy notice
+            </TextLink>
+            .
           </p>
         </Card>
         <Card title="What it does not do" className="lg:col-span-3">
           <p className="max-w-3xl">
-            It is a planning aid, not legal advice or an official assessment, and it checks physical
-            presence only. Other requirements, such as good character, are not covered, and the
-            rules may change. Confirm with Immigration New Zealand or the Department of Internal
-            Affairs before you apply. Official guidance is on{' '}
+            It is an independent planning aid, not an official government service, legal advice or
+            an official assessment, and it checks physical presence only. Other requirements, such
+            as good character, are not covered, and the rules may change. The earliest application
+            date is an estimate from the information you enter and your counting settings, and a
+            safety buffer is a planning aid, not a government requirement. Confirm with Immigration
+            New Zealand or the Department of Internal Affairs before you apply. Official guidance is
+            on{' '}
             <TextLink href={GOVT_NZ_PRESENCE_URL} external>
               govt.nz
             </TextLink>
