@@ -5,6 +5,7 @@ import { Button } from '@/components/Button/Button';
 import { Callout } from '@/components/Callout/Callout';
 import { Card } from '@/components/Card/Card';
 import { STORAGE_MESSAGES } from '@/lib/storageMessages';
+import { BackupContainer } from '@/containers/BackupContainer/BackupContainer';
 import { DateFieldContainer } from '@/containers/DateFieldContainer/DateFieldContainer';
 import { SettingsPanel } from '@/components/SettingsPanel/SettingsPanel';
 import { Toggle } from '@/components/Toggle/Toggle';
@@ -61,6 +62,7 @@ export function InputsContainer({ planner }: InputsContainerProps) {
             checked={remember}
             onChange={setRemember}
           />
+          <BackupContainer planner={planner} />
           <Button icon={<Sparkles size={16} />} onClick={actions.loadExample}>
             Load example
           </Button>
