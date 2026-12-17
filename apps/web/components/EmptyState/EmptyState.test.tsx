@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { EmptyState, GOVT_NZ_PRESENCE_URL } from './EmptyState';
+import { EmptyState, GOVT_NZ_ELIGIBILITY_CHECK_URL } from './EmptyState';
 
 describe('EmptyState', () => {
   it('explains the rule', () => {
@@ -12,8 +12,8 @@ describe('EmptyState', () => {
 
   it('links to the official page safely', () => {
     render(<EmptyState onLoadExample={vi.fn()} />);
-    const link = screen.getByRole('link', { name: /Official presence requirements/ });
-    expect(link).toHaveAttribute('href', GOVT_NZ_PRESENCE_URL);
+    const link = screen.getByRole('link', { name: /Official DIA eligibility check/ });
+    expect(link).toHaveAttribute('href', GOVT_NZ_ELIGIBILITY_CHECK_URL);
     expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
   });
 
