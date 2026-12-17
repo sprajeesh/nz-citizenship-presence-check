@@ -4,12 +4,14 @@ import { Card } from '@/components/Card/Card';
 import { InfoPageShell } from '@/components/InfoPageShell/InfoPageShell';
 import { TextLink } from '@/components/TextLink/TextLink';
 import { BRAND_NAME } from '@/lib/brand';
+import { pageMetadata } from '@/lib/seo';
 import { PRIVACY_COMMISSIONER_URL } from '@/lib/links';
 
-export const metadata: Metadata = {
-  title: `Privacy | ${BRAND_NAME}`,
+export const metadata: Metadata = pageMetadata({
+  title: 'Privacy',
   description: `What ${BRAND_NAME} collects, where it is kept, who can see it, and how to remove it.`,
-};
+  path: '/privacy',
+});
 
 /** Kept in step with docs/architecture.md#privacy-and-data-flow. Update both together. */
 const PRIVACY_REVIEWED = '15 December 2026';

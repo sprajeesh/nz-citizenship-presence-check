@@ -4,12 +4,14 @@ import { LinkButton } from '@/components/LinkButton/LinkButton';
 import { TextLink } from '@/components/TextLink/TextLink';
 import { InfoPageShell } from '@/components/InfoPageShell/InfoPageShell';
 import { BRAND_NAME } from '@/lib/brand';
+import { pageMetadata } from '@/lib/seo';
 import { GITHUB_ISSUES_URL, GITHUB_NEW_ISSUE_URL } from '@/lib/links';
 
-export const metadata: Metadata = {
-  title: `Contact us | ${BRAND_NAME}`,
+export const metadata: Metadata = pageMetadata({
+  title: 'Contact us',
   description: `Report a problem, suggest an improvement or flag a rule that looks wrong in ${BRAND_NAME}.`,
-};
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (
