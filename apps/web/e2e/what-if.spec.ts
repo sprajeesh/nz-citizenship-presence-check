@@ -1,9 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { openPlanner } from './helpers';
+import { openPlannerWithPlan } from './helpers';
 
 test('adding a planned trip lowers the margin; removing it restores it', async ({ page }) => {
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   const verdict = page.getByRole('status').first();
   await expect(verdict).toContainText('10 Apr to 13 Jun 2027');
   await expect(verdict).toContainText('6 days to spare');
@@ -26,8 +25,7 @@ test('adding a planned trip lowers the margin; removing it restores it', async (
 });
 
 test('shifting a planned trip with the slider moves the window', async ({ page }) => {
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   const verdict = page.getByRole('status').first();
   const slider = page.getByRole('slider', { name: /^Trip 4/ });
 

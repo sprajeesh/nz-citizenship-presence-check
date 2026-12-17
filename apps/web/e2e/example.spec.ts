@@ -1,11 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { openPlanner } from './helpers';
+import { openPlannerWithPlan } from './helpers';
 
-test('load the example and see the 10 Apr to 13 Jun window', async ({ page }) => {
-  await openPlanner(page);
-  await expect(page.getByText(/240 days in each of the 5 years/)).toBeVisible();
-
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+test('a plan in the URL shows the 10 Apr to 13 Jun window', async ({ page }) => {
+  await openPlannerWithPlan(page);
 
   const verdict = page.getByRole('status').first();
   await expect(verdict).toContainText('You can apply from 10 Apr to 13 Jun 2027');
@@ -24,9 +21,8 @@ test('load the example and see the 10 Apr to 13 Jun window', async ({ page }) =>
   await expect(page.getByText(/Not met: year 5 is 1 day short of 240/)).toBeVisible();
 });
 
-test('the example survives a reload through the URL hash', async ({ page }) => {
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+test('the plan survives a reload through the URL hash', async ({ page }) => {
+  await openPlannerWithPlan(page);
   await expect(page).toHaveURL(/#.+/);
   await page.reload();
   await expect(page.getByRole('status').first()).toContainText('10 Apr to 13 Jun 2027');

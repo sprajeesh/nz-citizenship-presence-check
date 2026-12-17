@@ -8,7 +8,8 @@ import {
   saveRemembered,
   writeHash,
 } from './storage';
-import { encodeState, exampleState } from './state';
+import { encodeState } from './state';
+import { exampleState } from '@/lib/testState';
 
 afterEach(() => {
   localStorage.clear();

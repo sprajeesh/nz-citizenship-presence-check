@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { analyze } from '@/lib/analysis';
 import { buildDashboard } from '@/lib/dashboard';
-import { exampleState } from '@/lib/state';
+import { exampleState } from '@/lib/testState';
 import { AnnualPresenceBreakdown } from './AnnualPresenceBreakdown';
 
 const state = exampleState();

@@ -6,7 +6,8 @@ import {
   buildBackup,
   parseBackup,
 } from './backup';
-import { exampleState, emptyState } from './state';
+import { emptyState } from './state';
+import { exampleState } from '@/lib/testState';
 
 const NOW = new Date('2026-12-15T01:02:03.000Z');
 

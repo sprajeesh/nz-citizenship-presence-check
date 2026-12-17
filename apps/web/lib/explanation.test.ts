@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { analyze } from './analysis';
 import { buildDashboard } from './dashboard';
 import { buildExplanation } from './explanation';
-import { exampleState } from './state';
+import { exampleState } from '@/lib/testState';
 
 const explain = (patch: Partial<ReturnType<typeof exampleState>['settings']> = {}) => {
   const s = exampleState();

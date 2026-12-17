@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { addMonthsIso, analyze, buildVerdict, THIN_MARGIN } from './analysis';
-import { emptyState, exampleState } from './state';
+import { emptyState } from './state';
+import { exampleState } from '@/lib/testState';
 import { CALCULATOR_DISCLAIMER } from './links';
 
 const TODAY = '2026-12-08';

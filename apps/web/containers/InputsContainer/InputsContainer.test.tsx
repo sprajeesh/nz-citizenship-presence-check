@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { InputsContainer } from './InputsContainer';
 import { usePlannerState } from '@/containers/PlannerContainer/usePlannerState';
+import { seedPlan } from '@/lib/testState';
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -22,8 +23,8 @@ function Harness() {
 
 describe('InputsContainer', () => {
   it('loads the example into the form with trip lengths', async () => {
+    seedPlan();
     render(<Harness />);
-    await userEvent.click(screen.getByRole('button', { name: 'Load example' }));
     expect(screen.getByLabelText('Residence visa start date')).toHaveValue('05/04/2019');
     expect(screen.getByTestId('count')).toHaveTextContent('4');
     expect(screen.getByText('70 days')).toBeInTheDocument(); // 12 Mar to 21 May 2022
@@ -59,8 +60,8 @@ describe('InputsContainer', () => {
   });
 
   it('blocks overlapping and duplicate trips and names the conflict', async () => {
+    seedPlan();
     render(<Harness />);
-    await userEvent.click(screen.getByRole('button', { name: 'Load example' }));
     await userEvent.click(screen.getByRole('button', { name: 'Add trip' }));
     const dialog = screen.getByRole('dialog', { name: 'Add a trip' });
     fireEvent.change(within(dialog).getByLabelText('Departure date'), {
@@ -85,8 +86,8 @@ describe('InputsContainer', () => {
   });
 
   it('edits the chosen trip with its values prefilled', async () => {
+    seedPlan();
     render(<Harness />);
-    await userEvent.click(screen.getByRole('button', { name: 'Load example' }));
     await userEvent.click(screen.getByRole('button', { name: /Edit trip 12 Mar 2022/ }));
     const dialog = screen.getByRole('dialog', { name: 'Edit trip' });
     expect(within(dialog).getByLabelText('Departure date')).toHaveValue('12/03/2022');
@@ -99,8 +100,8 @@ describe('InputsContainer', () => {
   });
 
   it('deletes only the confirmed trip', async () => {
+    seedPlan();
     render(<Harness />);
-    await userEvent.click(screen.getByRole('button', { name: 'Load example' }));
     await userEvent.click(screen.getByRole('button', { name: /Delete trip 12 Mar 2022/ }));
     const dialog = screen.getByRole('dialog', { name: 'Delete this trip?' });
     expect(dialog).toHaveTextContent('12 Mar 2022 to 21 May 2022');
@@ -125,8 +126,8 @@ describe('InputsContainer', () => {
   });
 
   it('remembers on this device only when asked', async () => {
+    seedPlan();
     render(<Harness />);
-    await userEvent.click(screen.getByRole('button', { name: 'Load example' }));
     expect(localStorage.length).toBe(0);
     await userEvent.click(screen.getByRole('switch', { name: /Remember on this device/ }));
     expect(localStorage.getItem('kcp:state')).not.toBeNull();

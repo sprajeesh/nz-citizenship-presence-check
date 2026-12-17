@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { compressToEncodedURIComponent } from 'lz-string';
-import { decodeState, emptyState, encodeState, exampleState, validTrips } from './state';
+import { decodeState, emptyState, encodeState, validTrips } from './state';
+import { exampleState } from '@/lib/testState';
 
 describe('encode/decode', () => {
   it('round-trips the example state', () => {

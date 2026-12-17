@@ -2,7 +2,8 @@ import { evaluate, nextEligible } from '@kcp/domain';
 import { describe, expect, it } from 'vitest';
 import { analyze } from './analysis';
 import { buildDashboard, describeDistance, describeStatus, STATUS_DISCLAIMER } from './dashboard';
-import { emptyState, exampleState, type PlannerState } from './state';
+import { emptyState, type PlannerState } from './state';
+import { exampleState } from '@/lib/testState';
 
 const TODAY = '2026-12-08';
 const dashFor = (s: PlannerState) => buildDashboard(s, analyze(s, TODAY)!);

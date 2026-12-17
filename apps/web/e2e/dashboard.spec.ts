@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { openPlanner } from './helpers';
+import { openPlannerWithPlan } from './helpers';
 
 const scan = (page: Page) =>
   new AxeBuilder({ page })
@@ -8,8 +8,7 @@ const scan = (page: Page) =>
     .analyze();
 
 async function loadAndOpenEverything(page: Page) {
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   await page.getByText('Details for year 4').click();
   await page.getByText('How is this calculated?').click();
   await page.getByRole('textbox', { name: 'Hypothetical departure date' }).fill('01/01/2027');
@@ -17,8 +16,7 @@ async function loadAndOpenEverything(page: Page) {
 }
 
 test('the dashboard leads with the earliest date and explains each year', async ({ page }) => {
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   const card = page.getByRole('region', { name: 'Presence assessment' });
   await expect(card).toContainText('10 April 2027');
   await expect(card).toContainText('other requirements');
@@ -37,8 +35,7 @@ test('the what-if trip is separate from the travel history', async ({ page }) =>
 });
 
 test('the presence calendar navigates and shows a trip', async ({ page }) => {
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   const calendar = page.locator('section').filter({ hasText: 'Where you were, day by day' });
   await expect(calendar.getByRole('heading', { name: 'December 2026' })).toBeVisible();
   await calendar.getByRole('button', { name: 'Next month' }).click();
@@ -71,8 +68,7 @@ for (const [name, size] of [
 }
 
 test('print shows the summary and hides the controls', async ({ page }) => {
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   await page.emulateMedia({ media: 'print' });
   const doc = page.getByLabel('Printable summary');
   await expect(doc).toBeVisible();

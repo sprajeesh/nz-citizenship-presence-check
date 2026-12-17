@@ -1,5 +1,4 @@
 import { MAX_TRIPS, type Trip } from '@kcp/domain';
-import { EXAMPLE_RESIDENCE_START, EXAMPLE_TRIPS } from '@kcp/domain/testing';
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 
 /** A trip row as edited: dates may be empty while the user is typing. */
@@ -25,16 +24,6 @@ export const DEFAULT_SETTINGS: Settings = { strictCounting: false, buffer: 0, mo
 export const emptyState = (): PlannerState => ({
   residenceStart: '',
   trips: [],
-  settings: { ...DEFAULT_SETTINGS },
-});
-
-/** The documented example: three past trips plus one planned trip. */
-export const exampleState = (): PlannerState => ({
-  residenceStart: EXAMPLE_RESIDENCE_START,
-  trips: [
-    ...EXAMPLE_TRIPS.map((t) => ({ ...t, planned: false })),
-    { id: 'planned', left: '2026-11-25', returned: '2027-03-25', planned: true },
-  ],
   settings: { ...DEFAULT_SETTINGS },
 });
 

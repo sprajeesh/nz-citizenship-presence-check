@@ -88,7 +88,7 @@ in [rules.md](rules.md).
   never echoes file content in errors. `BackupContainer` previews it and asks before replacing a
   plan. It is separate from the paste-trips import (`lib/paste.ts`, `lib/importPreview.ts`).
   Change the format only by bumping `BACKUP_VERSION` and keeping the old reader.
-- Destructive actions (Reset, and Load example over an existing plan) are confirmed once, in
+- Destructive actions (Reset) is confirmed once, in
   `ConfirmationsContainer`, driven by `confirm` in `usePlannerState`. Reset is in the results
   summary, or in Your data while there is no summary.
 - A failure while rendering results is caught by `ErrorBoundaryContainer` (inputs stay usable);

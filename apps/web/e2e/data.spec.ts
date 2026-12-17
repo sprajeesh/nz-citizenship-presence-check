@@ -1,13 +1,12 @@
 import { Buffer } from 'node:buffer';
 import { readFile } from 'node:fs/promises';
 import { expect as baseExpect, test } from '@playwright/test';
-import { openPlanner } from './helpers';
+import { openPlanner, openPlannerWithPlan } from './helpers';
 
 const expect = baseExpect.configure({ timeout: 20_000 });
 
 async function loadExample(page: import('@playwright/test').Page) {
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   await expect(page.getByRole('status').first()).toContainText('10 Apr to 13 Jun 2027');
 }
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { CalendarDays, Database, Sparkles, Trash2 } from 'lucide-react';
+import { CalendarDays, Database, Trash2 } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
 import { Callout } from '@/components/Callout/Callout';
 import { Card } from '@/components/Card/Card';
@@ -37,9 +37,7 @@ export function InputsContainer({ planner }: InputsContainerProps) {
           revertOnInvalid
         />
         {state.residenceStart ? null : (
-          <p className="mt-3 text-sm text-muted">
-            Enter this date to see your results. You can load an example below to look around first.
-          </p>
+          <p className="mt-3 text-sm text-muted">Enter this date to see your results.</p>
         )}
       </Card>
       <TripsContainer planner={planner} />
@@ -67,9 +65,6 @@ export function InputsContainer({ planner }: InputsContainerProps) {
             onChange={setRemember}
           />
           <BackupContainer planner={planner} />
-          <Button icon={<Sparkles size={16} />} onClick={actions.requestExample}>
-            Load example
-          </Button>
           {clearHere ? (
             <Button variant="danger" icon={<Trash2 size={16} />} onClick={actions.requestReset}>
               Reset and clear data

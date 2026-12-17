@@ -1,3 +1,4 @@
+import { exampleState } from '@/lib/testState';
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -14,7 +15,7 @@ function Harness() {
   const planned = planner.state.trips.find((t) => t.planned);
   return (
     <>
-      <button onClick={planner.actions.loadExample}>load</button>
+      <button onClick={() => planner.actions.replaceState(exampleState())}>load</button>
       <output data-testid="dates">
         {planned ? `${planned.left}|${planned.returned}` : 'none'}
       </output>

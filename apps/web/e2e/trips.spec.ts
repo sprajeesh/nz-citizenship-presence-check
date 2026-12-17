@@ -1,13 +1,12 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { openPlanner } from './helpers';
+import { openPlanner, openPlannerWithPlan } from './helpers';
 
 const scan = (page: Page) =>
   new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
 
 test('Add trip dialog: validates, closes with Escape and returns focus', async ({ page }) => {
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   const add = page.getByRole('button', { name: 'Add trip' });
   await add.click();
   const dialog = page.getByRole('dialog', { name: 'Add a trip' });
@@ -54,8 +53,7 @@ for (const [name, size] of [
 ] as const) {
   test(`${name}: no horizontal scroll with trips and dialogs open`, async ({ page }) => {
     await page.setViewportSize(size);
-    await openPlanner(page);
-    await page.getByRole('button', { name: 'Load example' }).first().click();
+    await openPlannerWithPlan(page);
     const overflow = () =>
       page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
     expect(await overflow()).toBe(false);

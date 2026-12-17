@@ -8,7 +8,7 @@ import {
   describeTrip,
   shiftMonth,
 } from './presenceCalendar';
-import { exampleState } from './state';
+import { exampleState } from '@/lib/testState';
 
 const TODAY = '2026-12-08';
 const state = exampleState();

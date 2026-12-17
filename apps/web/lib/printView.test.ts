@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { analyze, buildVerdict } from './analysis';
 import { buildDashboard } from './dashboard';
 import { buildPrintView } from './printView';
-import { exampleState } from './state';
+import { exampleState } from '@/lib/testState';
 
 const state = exampleState();
 const analysis = analyze(state, '2026-12-08')!;

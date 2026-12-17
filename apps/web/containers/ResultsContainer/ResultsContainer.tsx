@@ -72,7 +72,7 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
         description="Your presence position and earliest application date appear here."
         className="print:hidden"
       >
-        <EmptyState onLoadExample={actions.requestExample} />
+        <EmptyState />
         <p className="mt-4 rounded-control bg-surface-2 p-3 text-sm" aria-live="polite">
           <strong>Still needed:</strong> your residence visa start date. Trips are optional, but add
           every trip outside New Zealand for an accurate result.
