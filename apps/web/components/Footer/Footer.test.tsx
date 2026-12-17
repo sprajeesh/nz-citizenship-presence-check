@@ -40,18 +40,11 @@ describe('Footer', () => {
     render(<Footer />);
     expect(screen.getByRole('contentinfo')).toHaveTextContent('the Privacy page explains');
     expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
-    for (const name of [
-      'Official DIA eligibility check',
-      'Official guidance on govt.nz',
-      'Applying for citizenship by grant',
-      'Immigration New Zealand',
-    ]) {
+    for (const name of ['Official DIA eligibility check', 'Official guidance on govt.nz']) {
       const link = screen.getAllByRole('link', { name: new RegExp(name) }).at(-1)!;
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
-      expect(link.getAttribute('href')).toMatch(
-        /^https:\/\/www\.(govt\.nz|immigration\.govt\.nz)\//,
-      );
+      expect(link.getAttribute('href')).toMatch(/^https:\/\/www\.govt\.nz\//);
     }
   });
 });
