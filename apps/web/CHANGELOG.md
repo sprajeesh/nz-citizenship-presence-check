@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.10.0...web@v0.10.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* **web:** set zone_name on the custom domain route ([#142](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/142)) ([21527f3](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/21527f3cfd6c04b35a3c288c257370811cabd80f))
+
 ## [0.10.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.9.0...web@v0.10.0) (2026-12-17)
 
 
