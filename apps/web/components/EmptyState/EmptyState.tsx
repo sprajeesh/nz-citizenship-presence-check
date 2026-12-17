@@ -1,9 +1,9 @@
 import { Sparkles } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
 import { TextLink } from '@/components/TextLink/TextLink';
-import { GOVT_NZ_PRESENCE_URL } from '@/lib/links';
+import { GOVT_NZ_ELIGIBILITY_CHECK_URL } from '@/lib/links';
 
-export { GOVT_NZ_PRESENCE_URL };
+export { GOVT_NZ_ELIGIBILITY_CHECK_URL };
 
 export type EmptyStateProps = { onLoadExample: () => void };
 
@@ -23,8 +23,8 @@ export function EmptyState({ onLoadExample }: EmptyStateProps) {
         <Button variant="primary" icon={<Sparkles size={16} />} onClick={onLoadExample}>
           Load example
         </Button>
-        <TextLink href={GOVT_NZ_PRESENCE_URL} external className="min-h-control text-sm">
-          Official presence requirements and self-check
+        <TextLink href={GOVT_NZ_ELIGIBILITY_CHECK_URL} external className="min-h-control text-sm">
+          Official DIA eligibility check
         </TextLink>
       </div>
     </div>
