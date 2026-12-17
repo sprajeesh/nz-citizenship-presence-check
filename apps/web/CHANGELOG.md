@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.10.1...web@v0.11.0) (2026-12-17)
+
+
+### Features
+
+* **web:** improve SEO for Google and AI search ([#145](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/145)) ([cb601a2](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/cb601a2c90faa126a637cd1f34bd0902b7c204cd))
+
 ## [0.10.1](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.10.0...web@v0.10.1) (2026-12-17)
 
 
