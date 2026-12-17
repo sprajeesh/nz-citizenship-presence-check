@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.10.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.9.0...web@v0.10.0) (2026-12-17)
+
+
+### Features
+
+* **web:** hide header site links on mobile ([#138](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/138)) ([69fa996](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/69fa996f58b9c60ccee01fa088dcb00fae4e6fc7))
+* **web:** serve from kcp.enteaashayam.org.nz ([#137](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/137)) ([93eaeac](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/93eaeac54973b5f541256b7513300fc41a859734))
+
 ## [0.9.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.8.0...web@v0.9.0) (2026-12-15)
 
 
