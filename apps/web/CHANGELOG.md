@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.11.0...web@v0.12.0) (2026-12-17)
+
+
+### Features
+
+* **web:** explain difference from DIA's eligibility check in footer ([#148](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/148)) ([e45da67](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/e45da67a463e02896714323f3baddc36a3208b16))
+
 ## [0.11.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.10.1...web@v0.11.0) (2026-12-17)
 
 
