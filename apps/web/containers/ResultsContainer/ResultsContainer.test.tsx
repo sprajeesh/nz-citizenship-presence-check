@@ -1,3 +1,4 @@
+import { exampleState } from '@/lib/testState';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -17,7 +18,7 @@ function Harness() {
   const planner = usePlannerState();
   return (
     <>
-      <button onClick={planner.actions.loadExample}>load</button>
+      <button onClick={() => planner.actions.replaceState(exampleState())}>load</button>
       <ConfirmationsContainer planner={planner} />
       <ResultsContainer planner={planner} today={TODAY} />
     </>
@@ -30,13 +31,10 @@ const loaded = async () => {
 };
 
 describe('ResultsContainer', () => {
-  it('explains the rule and offers the example before any data', async () => {
+  it('explains the rule before any data', () => {
     render(<Harness />);
     expect(screen.getByText(/240 days in each of the 5 years/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Load example' }));
-    expect(screen.getByRole('status')).toHaveTextContent(
-      'You can apply from 10 Apr to 13 Jun 2027',
-    );
+    expect(screen.queryByRole('status')).toBeNull();
   });
 
   it('shows the example verdict, a starred best date and its detail', async () => {

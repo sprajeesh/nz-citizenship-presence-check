@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { openPlanner } from './helpers';
+import { openPlanner, openPlannerWithPlan } from './helpers';
 
 const scan = (page: Page) =>
   new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
@@ -15,8 +15,7 @@ for (const scheme of ['light', 'dark'] as const) {
     });
 
     test('populated planner has no accessibility violations', async ({ page }) => {
-      await openPlanner(page);
-      await page.getByRole('button', { name: 'Load example' }).first().click();
+      await openPlannerWithPlan(page);
       await page.getByRole('button', { name: /^14 June 2027/ }).click();
       const result = await scan(page);
       expect(result.violations).toEqual([]);
@@ -26,8 +25,7 @@ for (const scheme of ['light', 'dark'] as const) {
 }
 
 test('the calendar is operable with the keyboard', async ({ page }) => {
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   await page.getByRole('button', { name: /^12 May 2027/ }).focus();
   await page.keyboard.press('ArrowRight');
   await expect(page.getByText(/13 May 2027:/).first()).toBeVisible();

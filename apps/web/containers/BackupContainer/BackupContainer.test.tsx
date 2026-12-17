@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildBackup } from '@/lib/backup';
 import * as download from '@/lib/download';
-import { exampleState } from '@/lib/state';
+import { exampleState } from '@/lib/testState';
 import { usePlannerState } from '@/containers/PlannerContainer/usePlannerState';
 import { BackupContainer } from './BackupContainer';
 
@@ -12,7 +12,7 @@ function Harness() {
   return (
     <>
       <BackupContainer planner={planner} />
-      <button onClick={planner.actions.loadExample}>seed</button>
+      <button onClick={() => planner.actions.replaceState(exampleState())}>seed</button>
       <button onClick={() => planner.actions.addTrip({ left: '2022-01-01' })}>half trip</button>
       <button onClick={() => planner.actions.updateSettings({ buffer: 7 })}>buffer</button>
       <output data-testid="buffer">{planner.state.settings.buffer}</output>

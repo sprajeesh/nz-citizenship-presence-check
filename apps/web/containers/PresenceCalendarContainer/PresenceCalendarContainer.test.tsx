@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { analyze } from '@/lib/analysis';
-import { exampleState } from '@/lib/state';
+import { exampleState } from '@/lib/testState';
 import { PresenceCalendarContainer } from './PresenceCalendarContainer';
 
 const input = analyze(exampleState(), '2026-12-08')!.input;

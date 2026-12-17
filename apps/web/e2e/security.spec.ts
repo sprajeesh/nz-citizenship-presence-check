@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openPlanner } from './helpers';
+import { openPlannerWithPlan } from './helpers';
 
 test('pages carry security headers and a nonce-based CSP', async ({ request }) => {
   const res = await request.get('/');
@@ -20,8 +20,7 @@ test('the app hydrates and works with the CSP enforced', async ({ page }) => {
   });
   page.on('pageerror', (e) => violations.push(e.message));
 
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   await expect(page.getByRole('status').first()).toContainText('10 Apr to 13 Jun 2027');
   expect(violations).toEqual([]);
 });

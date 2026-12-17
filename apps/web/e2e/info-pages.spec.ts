@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect as baseExpect, test } from '@playwright/test';
+import { openPlannerWithPlan } from './helpers';
 
 // `next dev` compiles each route on first visit, which can exceed the default 5s under load.
 const expect = baseExpect.configure({ timeout: 20_000 });
@@ -84,8 +85,7 @@ test('an FAQ answer opens from its question', async ({ page }) => {
 });
 
 test('the plan survives a round trip through About and FAQ without remember', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   await expect(page.getByRole('main').getByRole('listitem').first()).toContainText('12 Mar 2022');
   await expect.poll(() => page.evaluate(() => location.hash)).not.toBe('');
   const hash = await page.evaluate(() => location.hash);

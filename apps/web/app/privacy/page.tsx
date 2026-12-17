@@ -58,8 +58,7 @@ export default function PrivacyPage() {
           <p className="max-w-3xl">
             Yes. You choose what to enter. Without a residence start date the planner cannot work
             out any results. Without trips it assumes you were in New Zealand every day since then,
-            so add every trip for an accurate result. You can try the example instead, which uses
-            made-up dates.
+            so add every trip for an accurate result.
           </p>
         </Card>
         <Card title="Where your dates are kept" className="lg:col-span-2">

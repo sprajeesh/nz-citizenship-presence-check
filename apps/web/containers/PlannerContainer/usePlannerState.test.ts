@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { exampleState } from '@/lib/state';
+import { exampleState } from '@/lib/testState';
 import { saveRemembered, writeHash } from '@/lib/storage';
 import { plannerReducer, usePlannerState } from './usePlannerState';
 
@@ -61,7 +61,7 @@ describe('usePlannerState', () => {
 
   it('mirrors changes into the URL hash', () => {
     const { result } = renderHook(() => usePlannerState());
-    act(() => result.current.actions.loadExample());
+    act(() => result.current.actions.replaceState(exampleState()));
     expect(window.location.hash.length).toBeGreaterThan(10);
     act(() => result.current.actions.setResidenceStart('2020-02-02'));
     expect(result.current.state.residenceStart).toBe('2020-02-02');
@@ -76,7 +76,7 @@ describe('usePlannerState', () => {
 
   it('does not touch localStorage unless remembering is switched on', () => {
     const { result } = renderHook(() => usePlannerState());
-    act(() => result.current.actions.loadExample());
+    act(() => result.current.actions.replaceState(exampleState()));
     expect(localStorage.length).toBe(0);
     act(() => result.current.setRemember(true));
     expect(localStorage.getItem('kcp:state')).not.toBeNull();
@@ -86,7 +86,7 @@ describe('usePlannerState', () => {
 
   it('restores remembered state on a later visit', () => {
     const first = renderHook(() => usePlannerState());
-    act(() => first.result.current.actions.loadExample());
+    act(() => first.result.current.actions.replaceState(exampleState()));
     act(() => first.result.current.setRemember(true));
     first.unmount();
     window.history.replaceState(null, '', '/');
@@ -97,7 +97,7 @@ describe('usePlannerState', () => {
 
   it('reset clears state, hash and storage', () => {
     const { result } = renderHook(() => usePlannerState());
-    act(() => result.current.actions.loadExample());
+    act(() => result.current.actions.replaceState(exampleState()));
     act(() => result.current.setRemember(true));
     act(() => result.current.actions.reset());
     expect(result.current.state.trips).toEqual([]);

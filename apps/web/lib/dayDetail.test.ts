@@ -1,7 +1,8 @@
 import { evaluate } from '@kcp/domain';
 import { describe, expect, it } from 'vitest';
 import { buildDayDetail } from './dayDetail';
-import { exampleState, validTrips } from './state';
+import { validTrips } from './state';
+import { exampleState } from '@/lib/testState';
 
 const state = exampleState();
 const input = { residenceStart: state.residenceStart, trips: validTrips(state.trips) };

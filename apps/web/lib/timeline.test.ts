@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { exampleState, validTrips } from './state';
+import { validTrips } from './state';
+import { exampleState } from '@/lib/testState';
 import { buildTimeline } from './timeline';
 
 const s = exampleState();

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { analyze } from '@/lib/analysis';
 import { buildDashboard } from '@/lib/dashboard';
 import { buildExplanation } from '@/lib/explanation';
-import { exampleState } from '@/lib/state';
+import { exampleState } from '@/lib/testState';
 import { CalculationExplanation } from './CalculationExplanation';
 
 const s = exampleState();

@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PlannerContainer } from './PlannerContainer';
+import { seedPlan } from '@/lib/testState';
 
 afterEach(() => {
   localStorage.clear();
@@ -15,16 +16,16 @@ describe('PlannerContainer', () => {
   });
 
   it('loading the example shows the 10 Apr to 13 Jun 2027 window', async () => {
+    seedPlan();
     render(<PlannerContainer today="2026-12-08" />);
-    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
     expect(screen.getByRole('status')).toHaveTextContent(
       'You can apply from 10 Apr to 13 Jun 2027. Safest date: 12 May (6 days to spare, centred in the window).',
     );
   });
 
   it('editing a trip recalculates the verdict (what-if)', async () => {
+    seedPlan();
     render(<PlannerContainer today="2026-12-08" />);
-    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
     expect(screen.getByRole('status')).toHaveTextContent('6 days to spare');
     const setReturn = async (value: string) => {
       await userEvent.click(screen.getByRole('button', { name: /Edit trip 25 Nov 2026/ }));
@@ -39,8 +40,8 @@ describe('PlannerContainer', () => {
   });
 
   it('is restored from a shared URL', async () => {
+    seedPlan();
     const first = render(<PlannerContainer today="2026-12-08" />);
-    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
     const hash = window.location.hash;
     first.unmount();
     window.history.replaceState(null, '', `/${hash}`);
@@ -49,25 +50,27 @@ describe('PlannerContainer', () => {
   });
 
   it('offers print and reset only once a summary exists', async () => {
-    render(<PlannerContainer today="2026-12-08" />);
+    const empty = render(<PlannerContainer today="2026-12-08" />);
     expect(screen.queryByRole('button', { name: 'Print summary' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Reset and clear data' })).toBeNull();
-    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
+    empty.unmount();
+    seedPlan();
+    render(<PlannerContainer today="2026-12-08" />);
     expect(screen.getByRole('button', { name: 'Print summary' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Reset and clear data' })).toBeInTheDocument();
   });
 
   it('prints via the browser', async () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => {});
+    seedPlan();
     render(<PlannerContainer today="2026-12-08" />);
-    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
     await userEvent.click(screen.getByRole('button', { name: 'Print summary' }));
     expect(print).toHaveBeenCalledOnce();
   });
 
   it('reset clears everything', async () => {
+    seedPlan();
     render(<PlannerContainer today="2026-12-08" />);
-    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
     await userEvent.click(screen.getByRole('button', { name: 'Reset and clear data' }));
     // Nothing is cleared until the user confirms.
     expect(window.location.hash).not.toBe('');
@@ -80,8 +83,8 @@ describe('PlannerContainer', () => {
 
 describe('PlannerContainer reset confirmation', () => {
   it('keeps the data when the user cancels', async () => {
+    seedPlan();
     render(<PlannerContainer today="2026-12-08" />);
-    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
     await userEvent.click(screen.getByRole('button', { name: 'Reset and clear data' }));
     await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(screen.getByRole('status')).toHaveTextContent('10 Apr to 13 Jun 2027');
@@ -90,8 +93,8 @@ describe('PlannerContainer reset confirmation', () => {
 
 describe('PlannerContainer data deletion', () => {
   it('clears saved data and it does not come back after a reload', async () => {
+    seedPlan();
     const first = render(<PlannerContainer today="2026-12-08" />);
-    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
     await userEvent.click(screen.getByRole('switch', { name: /Remember on this device/ }));
     expect(localStorage.getItem('kcp:state')).not.toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Reset and clear data' }));
@@ -121,16 +124,5 @@ describe('PlannerContainer data deletion', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Reset and clear data' }));
     await userEvent.click(screen.getByRole('button', { name: 'Clear all data' }));
     expect(screen.queryByRole('button', { name: 'Reset and clear data' })).toBeNull();
-  });
-
-  it('asks before the example replaces a plan, and cancel keeps it', async () => {
-    render(<PlannerContainer today="2026-12-08" />);
-    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
-    // A plan now exists, so loading the example must ask first.
-    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
-    const dialog = screen.getByRole('dialog', { name: 'Replace your plan with the example?' });
-    await userEvent.click(within(dialog).getByRole('button', { name: 'Cancel' }));
-    expect(dialog).not.toBeVisible();
-    expect(screen.getByLabelText('Residence visa start date')).not.toHaveValue('');
   });
 });

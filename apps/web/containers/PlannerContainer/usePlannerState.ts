@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import {
   emptyState,
-  exampleState,
   MAX_TRIPS,
   newTrip,
   type PlannerState,
@@ -22,7 +21,7 @@ import {
 } from '@/lib/storage';
 
 /** A destructive action waiting for the user to confirm it. */
-export type PendingConfirm = 'reset' | 'example';
+export type PendingConfirm = 'reset';
 
 type Action =
   | { type: 'replace'; state: PlannerState }
@@ -138,7 +137,6 @@ export function usePlannerState() {
         dispatch({ type: 'updateTrip', id, patch }),
       deleteTrip: (id: string) => dispatch({ type: 'deleteTrip', id }),
       updateSettings: (patch: Partial<Settings>) => dispatch({ type: 'settings', patch }),
-      loadExample: () => dispatch({ type: 'replace', state: exampleState() }),
       /** Replace the whole plan, e.g. from a validated backup. */
       replaceState: (next: PlannerState) => dispatch({ type: 'replace', state: next }),
       dismissProblem: () => setProblem(null),
@@ -152,11 +150,6 @@ export function usePlannerState() {
       },
       /** Ask first. Nothing is removed until `confirmPending`. */
       requestReset: () => setConfirm('reset'),
-      /** Load the example, asking first if it would replace a plan the user has entered. */
-      requestExample: () =>
-        isBlank(stateRef.current)
-          ? dispatch({ type: 'replace', state: exampleState() })
-          : setConfirm('example'),
       cancelConfirm: () => setConfirm(null),
     }),
     [],
@@ -164,7 +157,6 @@ export function usePlannerState() {
 
   const confirmPending = useCallback(() => {
     if (confirm === 'reset') actions.reset();
-    if (confirm === 'example') actions.loadExample();
     setConfirm(null);
   }, [confirm, actions]);
 

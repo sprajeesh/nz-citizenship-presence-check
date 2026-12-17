@@ -117,7 +117,7 @@ links work on either host.
    is its own release.
 
 5. **Verify production.**
-   - Open `https://kcp.enteaashayam.org.nz` and load the example: the window should read 10 Apr to 13 Jun 2027.
+   - Open `https://kcp.enteaashayam.org.nz` and enter a test residence date and trip: the results should render without errors.
    - `GET /api/health` returns `{"ok":true,"version":"<new web version>"}`.
    - Check the response headers (CSP, HSTS) and Workers Logs in the Cloudflare dashboard.
 

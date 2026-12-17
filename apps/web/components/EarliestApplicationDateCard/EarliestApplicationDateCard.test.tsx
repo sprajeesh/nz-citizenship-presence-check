@@ -2,7 +2,8 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { analyze } from '@/lib/analysis';
 import { buildDashboard } from '@/lib/dashboard';
-import { emptyState, exampleState } from '@/lib/state';
+import { emptyState } from '@/lib/state';
+import { exampleState } from '@/lib/testState';
 import { EarliestApplicationDateCard } from './EarliestApplicationDateCard';
 
 const render_ = (s = exampleState()) => {

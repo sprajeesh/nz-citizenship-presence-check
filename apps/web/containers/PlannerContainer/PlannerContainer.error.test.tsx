@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PlannerContainer } from './PlannerContainer';
+import { seedPlan } from '@/lib/testState';
 
 vi.mock('@/lib/analysis', async (orig) => ({
   ...(await orig<typeof import('@/lib/analysis')>()),
@@ -19,9 +20,9 @@ afterEach(() => {
 
 describe('PlannerContainer when the calculation fails unexpectedly', () => {
   it('keeps the inputs, explains, hides the error and offers a reset', async () => {
+    seedPlan();
     render(<PlannerContainer today="2026-12-08" />);
     // Loading the example makes the results try to calculate, which now throws.
-    await userEvent.click(screen.getAllByRole('button', { name: 'Load example' })[0]!);
     expect(await screen.findByText('The results could not be shown')).toBeInTheDocument();
     expect(screen.queryByText(/boom/)).toBeNull();
     // The user's valid data is still in the form.

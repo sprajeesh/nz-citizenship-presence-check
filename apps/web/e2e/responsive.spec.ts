@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { openPlanner } from './helpers';
+import { openPlanner, openPlannerWithPlan } from './helpers';
 
 const VIEWPORTS = [
   { width: 320, height: 640 },
@@ -76,8 +76,7 @@ for (const vp of VIEWPORTS) {
     });
 
     test('populated planner: no overflow, targets >= 24px, no violations', async ({ page }) => {
-      await openPlanner(page);
-      await page.getByRole('button', { name: 'Load example' }).first().click();
+      await openPlannerWithPlan(page);
       await expect(page.getByRole('button', { name: /^14 June 2027/ })).toBeVisible();
       expect(await overflowing(page)).toEqual([]);
       expect(await smallTargets(page, 24)).toEqual([]);
@@ -85,8 +84,7 @@ for (const vp of VIEWPORTS) {
     });
 
     test('dialogs fit the viewport and keep actions visible', async ({ page }) => {
-      await openPlanner(page);
-      await page.getByRole('button', { name: 'Load example' }).first().click();
+      await openPlannerWithPlan(page);
       for (const [open, name, action] of [
         ['Add trip', 'Add a trip', 'Save trip'],
         ['Import trips', 'Import trips', 'Cancel'],
@@ -109,8 +107,7 @@ for (const vp of VIEWPORTS) {
 }
 
 test('print output shows the summary only and avoids page-splitting rows', async ({ page }) => {
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   await page.emulateMedia({ media: 'print' });
   const summary = page.getByRole('article', { name: 'Printable summary' });
   await expect(summary).toBeVisible();
@@ -131,8 +128,7 @@ test('print output shows the summary only and avoids page-splitting rows', async
 
 test('reduced motion removes dialog transitions', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await openPlanner(page);
-  await page.getByRole('button', { name: 'Load example' }).first().click();
+  await openPlannerWithPlan(page);
   await page.getByRole('button', { name: 'Add trip' }).click();
   const dialog = page.getByRole('dialog', { name: 'Add a trip' });
   await expect(dialog).toBeVisible();
@@ -147,8 +143,7 @@ for (const width of [390, 420, 480]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 800 });
-    await openPlanner(page);
-    await page.getByRole('button', { name: 'Load example' }).first().click();
+    await openPlannerWithPlan(page);
     const heading = page.getByRole('heading', { name: /^[A-Z][a-z]+ \d{4}$/ }).last();
     await expect(heading).toBeVisible();
     const boxes = [heading];

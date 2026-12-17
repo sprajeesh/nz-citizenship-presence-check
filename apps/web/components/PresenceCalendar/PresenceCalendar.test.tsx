@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { analyze } from '@/lib/analysis';
 import { buildPresenceMonth, describeTrip } from '@/lib/presenceCalendar';
-import { exampleState } from '@/lib/state';
+import { exampleState } from '@/lib/testState';
 import { PresenceCalendar } from './PresenceCalendar';
 
 const input = analyze(exampleState(), '2026-12-08')!.input;
