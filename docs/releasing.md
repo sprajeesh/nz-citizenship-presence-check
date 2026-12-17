@@ -48,13 +48,13 @@ Dependabot (`.github/dependabot.yml`) opens weekly dependency PRs. The Robin wor
 
 ## One-time setup
 
-| Secret or variable                                                                                    | Where                            | Used by                 |
-| ----------------------------------------------------------------------------------------------------- | -------------------------------- | ----------------------- |
-| `CLOUDFLARE_API_TOKEN` (Workers edit, plus zone Workers Routes and DNS edit on `enteaashayam.org.nz`) | secret, `production` environment | `deploy`                |
-| `CLOUDFLARE_ACCOUNT_ID`                                                                               | secret, `production` environment | `deploy`                |
-| `SNYK_TOKEN`                                                                                          | repository secret                | `security-scan`         |
-| `RELEASE_PLEASE_TOKEN`                                                                                | repository secret                | Release Please workflow |
-| `LLM_API_KEY`, variable `LLM_BASE_URL`                                                                | repository secret and variable   | Robin PR review         |
+| Secret or variable                                                                                          | Where                            | Used by                 |
+| ----------------------------------------------------------------------------------------------------------- | -------------------------------- | ----------------------- |
+| `CLOUDFLARE_API_TOKEN` (Workers edit, plus zone Read, Workers Routes and DNS edit on `enteaashayam.org.nz`) | secret, `production` environment | `deploy`                |
+| `CLOUDFLARE_ACCOUNT_ID`                                                                                     | secret, `production` environment | `deploy`                |
+| `SNYK_TOKEN`                                                                                                | repository secret                | `security-scan`         |
+| `RELEASE_PLEASE_TOKEN`                                                                                      | repository secret                | Release Please workflow |
+| `LLM_API_KEY`, variable `LLM_BASE_URL`                                                                      | repository secret and variable   | Robin PR review         |
 
 `RELEASE_PLEASE_TOKEN` must be a personal access token, not `GITHUB_TOKEN`, so that the release PRs
 trigger CI. Give it Contents (read and write), Pull requests (read and write) and Actions (read).

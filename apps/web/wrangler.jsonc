@@ -6,7 +6,13 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // Custom domain. The zone must be active in the same Cloudflare account; wrangler creates the DNS record and certificate on deploy.
-  "routes": [{ "pattern": "kcp.enteaashayam.org.nz", "custom_domain": true }],
+  "routes": [
+    {
+      "pattern": "kcp.enteaashayam.org.nz",
+      "custom_domain": true,
+      "zone_name": "enteaashayam.org.nz",
+    },
+  ],
   "assets": {
     "binding": "ASSETS",
     "directory": ".open-next/assets",
