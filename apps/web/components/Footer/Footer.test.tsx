@@ -21,6 +21,8 @@ describe('Footer', () => {
     render(<Footer />);
     const note = screen.getByRole('contentinfo');
     expect(note).toHaveTextContent("How this differs from DIA's eligibility check.");
+    expect(note).toHaveTextContent('official self-check gives an indicator');
+    expect(note).toHaveTextContent('separate presence check');
     expect(note).toHaveTextContent('shows a message instead of a date');
     expect(note).toHaveTextContent('This planner works forward');
     expect(screen.getByRole('link', { name: /Official DIA eligibility check/ })).toHaveAttribute(
