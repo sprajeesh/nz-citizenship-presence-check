@@ -3,12 +3,14 @@ import { Card } from '@/components/Card/Card';
 import { TextLink } from '@/components/TextLink/TextLink';
 import { InfoPageShell } from '@/components/InfoPageShell/InfoPageShell';
 import { BRAND_NAME } from '@/lib/brand';
+import { pageMetadata } from '@/lib/seo';
 import { GOVT_NZ_PRESENCE_URL } from '@/lib/links';
 
-export const metadata: Metadata = {
-  title: `About | ${BRAND_NAME}`,
+export const metadata: Metadata = pageMetadata({
+  title: 'About',
   description: `What ${BRAND_NAME} checks, who it is for, how it works, and what it does not do.`,
-};
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (

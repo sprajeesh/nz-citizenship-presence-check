@@ -103,6 +103,15 @@ in [rules.md](rules.md).
   ([ADR 0008](adr/0008-security-headers.md)).
 - CI, release and deploy are described in [releasing.md](releasing.md).
 
+## SEO
+
+- Page metadata: root defaults in `app/layout.tsx`; each info page uses `pageMetadata()` from
+  `lib/seo.ts` (canonical URL, Open Graph, Twitter).
+- `app/robots.ts` and `app/sitemap.ts` build `/robots.txt` and `/sitemap.xml` from `getSiteUrl()`
+  and `SITE_PAGES`; `public/llms.txt` summarises the site for AI crawlers.
+- JSON-LD (`WebSite`, `WebApplication`, `FAQPage` from `lib/faq.ts`) is rendered by
+  `components/JsonLd` with the CSP nonce. It holds no user data.
+
 ## UI primitives
 
 Screens are built from the shared components in `apps/web/components/`; do not hand-roll a

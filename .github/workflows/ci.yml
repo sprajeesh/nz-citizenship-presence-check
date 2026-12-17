@@ -90,6 +90,8 @@ jobs:
       - run: npm ci
       - name: Build for Cloudflare (OpenNext)
         run: npx opennextjs-cloudflare build
+        env:
+          NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
         working-directory: apps/web
       - name: Deploy via Wrangler
         uses: cloudflare/wrangler-action@v4

@@ -1,0 +1,11 @@
+# Kiwi Citizen Planner
+
+> A free tool that checks the New Zealand citizenship-by-grant physical presence rule (at least 240 days in New Zealand in each of the five 12-month periods before applying, and at least 1,350 days in total) and suggests the best application date. It runs entirely in the browser; no dates are sent to a server. It is not legal advice.
+
+## Pages
+
+- [Planner](https://kcp.enteaashayam.org.nz/): enter residence start date and trips, see eligibility, margin and suggested dates
+- [FAQ](https://kcp.enteaashayam.org.nz/faq): how periods are counted, edge days, margin, privacy
+- [About](https://kcp.enteaashayam.org.nz/about): what it checks, who it is for, limits
+- [Privacy](https://kcp.enteaashayam.org.nz/privacy): what is stored and where
+- [Contact](https://kcp.enteaashayam.org.nz/contact): report a problem or a rule that looks wrong
