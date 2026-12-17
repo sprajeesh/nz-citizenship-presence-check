@@ -1,12 +1,7 @@
 import Link from 'next/link';
 import { BrandMark, BrandName } from '@/components/BrandMark/BrandMark';
 import { TextLink } from '@/components/TextLink/TextLink';
-import {
-  GOVT_NZ_ELIGIBILITY_CHECK_URL,
-  GOVT_NZ_GRANT_URL,
-  GOVT_NZ_PRESENCE_URL,
-  IMMIGRATION_NZ_URL,
-} from '@/lib/links';
+import { GOVT_NZ_ELIGIBILITY_CHECK_URL, GOVT_NZ_PRESENCE_URL } from '@/lib/links';
 import { SiteNav } from '@/components/SiteNav/SiteNav';
 
 export type FooterProps = {
@@ -57,12 +52,6 @@ export function Footer({ current }: FooterProps) {
         </TextLink>
         <TextLink href={GOVT_NZ_PRESENCE_URL} external className="min-h-control">
           Official guidance on govt.nz
-        </TextLink>
-        <TextLink href={GOVT_NZ_GRANT_URL} external className="min-h-control">
-          Applying for citizenship by grant
-        </TextLink>
-        <TextLink href={IMMIGRATION_NZ_URL} external className="min-h-control">
-          Immigration New Zealand
         </TextLink>
       </p>
     </footer>
