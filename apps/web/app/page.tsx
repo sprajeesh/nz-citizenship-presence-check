@@ -23,7 +23,9 @@ export default function Home() {
             to apply. Your dates stay in your browser.
           </p>
           <p className="mt-3">
-            <LinkButton href="/faq">Read the FAQ</LinkButton>
+            <LinkButton href="/faq" data-carry-plan>
+              Read the FAQ
+            </LinkButton>
           </p>
         </Card>
       </section>

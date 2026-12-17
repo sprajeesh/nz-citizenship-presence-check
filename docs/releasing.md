@@ -61,7 +61,7 @@ trigger CI. Give it Contents (read and write), Pull requests (read and write) an
 Without the Actions scope the API rejects it (release-please-action issue 1048).
 
 The app itself needs no secrets. The one optional build-time setting is `NEXT_PUBLIC_SITE_URL`,
-the absolute site URL used in page metadata (default in `apps/web/lib/siteUrl.ts`). `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` optionally adds the Google Search Console verification meta tag. If the app ever
+the absolute site URL used in page metadata (default in `apps/web/lib/siteUrl.ts`). `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (set as a GitHub repository or environment variable; the deploy job passes it to the build) optionally adds the Google Search Console verification meta tag. If the app ever
 needs a runtime secret, add it with `wrangler secret put`, and bindings in `apps/web/wrangler.jsonc`.
 
 ## Production release runbook
