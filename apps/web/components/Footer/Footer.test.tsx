@@ -17,6 +17,18 @@ describe('Footer', () => {
     expect(note).toHaveTextContent('checks physical presence only');
   });
 
+  it('explains how it differs from the official DIA eligibility check', () => {
+    render(<Footer />);
+    const note = screen.getByRole('contentinfo');
+    expect(note).toHaveTextContent("How this differs from DIA's eligibility check.");
+    expect(note).toHaveTextContent('shows a message instead of a date');
+    expect(note).toHaveTextContent('This planner works forward');
+    expect(screen.getByRole('link', { name: /Official DIA eligibility check/ })).toHaveAttribute(
+      'href',
+      'https://www.govt.nz/check-your-eligibility-for-citizenship/',
+    );
+  });
+
   it('shows the app version', () => {
     render(<Footer />);
     expect(screen.getByText(formatVersion())).toBeInTheDocument();
@@ -27,6 +39,7 @@ describe('Footer', () => {
     expect(screen.getByRole('contentinfo')).toHaveTextContent('the Privacy page explains');
     expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
     for (const name of [
+      'Official DIA eligibility check',
       'Official guidance on govt.nz',
       'Applying for citizenship by grant',
       'Immigration New Zealand',
