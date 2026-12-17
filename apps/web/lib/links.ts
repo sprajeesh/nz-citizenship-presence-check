@@ -2,6 +2,10 @@
 export const GOVT_NZ_PRESENCE_URL =
   'https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/';
 
+/** DIA's official eligibility check on govt.nz. Checked 17 Dec 2026. */
+export const GOVT_NZ_ELIGIBILITY_CHECK_URL =
+  'https://www.govt.nz/check-your-eligibility-for-citizenship/';
+
 /** Citizenship by grant on govt.nz: who can apply and how. Checked 15 Dec 2026. */
 export const GOVT_NZ_GRANT_URL =
   'https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/apply-for-nz-citizenship-by-grant/';
