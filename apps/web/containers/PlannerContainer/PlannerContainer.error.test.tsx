@@ -31,4 +31,11 @@ describe('PlannerContainer when the calculation fails unexpectedly', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Clear all data' }));
     expect(screen.getByLabelText('Residence visa start date')).toHaveValue('');
   });
+
+  it('still shows the explainer under the error panel', async () => {
+    seedPlan();
+    render(<PlannerContainer today="2026-12-08" about={<p>About the rule</p>} />);
+    expect(await screen.findByText('The results could not be shown')).toBeInTheDocument();
+    expect(screen.getByText('About the rule')).toBeInTheDocument();
+  });
 });
