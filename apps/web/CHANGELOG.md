@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.13.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.12.0...web@v0.13.0) (2026-12-18)
+
+
+### Features
+
+* **web:** animate page content in on initial load ([#155](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/155)) ([24cf777](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/24cf777194f446949682ca24d7619f5e71295c4d))
+* **web:** show the presence rule explainer under the empty Results card ([#156](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/156)) ([6f0cfe9](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/6f0cfe9c625666df342bc049b9698b26b4a6ac65))
+
+
+### Bug Fixes
+
+* **web:** align the printed report with the on-page disclaimer ([#157](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/157)) ([dc65131](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/dc651318a9925b6a3215a83f67a093a74689dc77))
+* **web:** use the printed report disclaimer in Copy summary ([#158](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/158)) ([0b691ee](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/0b691ee39c15c7af51305e66a6c0c871fadf6f6d))
+
 ## [0.12.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.11.0...web@v0.12.0) (2026-12-17)
 
 
