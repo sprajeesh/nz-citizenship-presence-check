@@ -90,6 +90,16 @@ describe('TripDialog planned toggle', () => {
     expect(planned()).not.toBeChecked();
   });
 
+  it('uses the current day when a date changes, even if the dialog was open past midnight', () => {
+    setup({ mode: 'add', initial: { left: '', returned: '', planned: false } });
+    fireEvent.change(screen.getByLabelText('Departure date'), { target: { value: '10/06/2026' } });
+    fireEvent.change(screen.getByLabelText('Return date'), { target: { value: '20/06/2026' } });
+    expect(planned()).toBeChecked();
+    vi.setSystemTime(new Date(2026, 5, 11, 0, 5));
+    fireEvent.change(screen.getByLabelText('Return date'), { target: { value: '21/06/2026' } });
+    expect(planned()).not.toBeChecked();
+  });
+
   it('stays off for a trip that started in the past but ends later', () => {
     setup({ mode: 'add', initial: { left: '', returned: '', planned: false } });
     fireEvent.change(screen.getByLabelText('Departure date'), { target: { value: '01/06/2026' } });

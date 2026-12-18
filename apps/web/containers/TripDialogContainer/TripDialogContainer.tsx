@@ -56,11 +56,11 @@ function TripFormContainer({
   const formRef = useRef<HTMLFormElement>(null);
   const conflictId = useId();
 
-  const today = todayIso();
   /** Dates changed: a trip that is wholly in the future becomes planned; any other trip is not. */
   const withDates = (v: TripValues, dates: Partial<TripValues>): TripValues => {
     const next = { ...v, ...dates };
-    return { ...next, planned: isFutureTrip(next.left, next.returned, today) };
+    // Read the day now, not at render, so a dialog left open past midnight is not a day behind.
+    return { ...next, planned: isFutureTrip(next.left, next.returned, todayIso()) };
   };
 
   const result = validateTrip(values, others, residenceStart);
@@ -120,7 +120,7 @@ function TripFormContainer({
       }
       planned={values.planned}
       onPlannedChange={(planned) => setValues((v) => ({ ...v, planned }))}
-      plannedDisabled={!canBePlanned(values.returned, today) && !values.planned}
+      plannedDisabled={!canBePlanned(values.returned, todayIso()) && !values.planned}
       days={tripLength(values)}
       conflict={conflictShown}
       conflictId={conflictId}
