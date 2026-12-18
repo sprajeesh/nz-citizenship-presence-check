@@ -36,14 +36,15 @@ export function PlannerContainer({ today, about }: PlannerContainerProps) {
     }
   }, [planner.state, now]);
   const hasResults = Boolean(analysis);
+  // print:hidden keeps this marketing explainer out of the printed report (PrintSummary has its own content).
   const aboutSection = about ? (
     <section
       aria-labelledby="how-rule-works"
       className={
         hasResults
           ? // --i:6 puts this after the capped 5-step column cascade (delay = base + 6 x 320ms).
-            'kcp-rise mx-auto max-w-page px-4 pb-10 [--i:6] [--kcp-base:300ms] sm:px-6'
-          : 'kcp-rise [--i:1] [--kcp-base:300ms]'
+            'kcp-rise mx-auto max-w-page px-4 pb-10 print:hidden [--i:6] [--kcp-base:300ms] sm:px-6'
+          : 'kcp-rise print:hidden [--i:1] [--kcp-base:300ms]'
       }
     >
       {about}

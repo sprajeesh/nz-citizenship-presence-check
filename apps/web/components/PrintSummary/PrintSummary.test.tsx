@@ -27,6 +27,7 @@ const view: PrintView = {
     absentTotal: 100,
   },
   disclaimer: 'Planning aid only. Other requirements apply.',
+  diaDifference: 'How this differs from DIA. Run the official check.',
   officialUrl: 'https://example.test/official',
   bestDate: {
     date: '12 May 2027',
