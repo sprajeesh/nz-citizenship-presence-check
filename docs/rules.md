@@ -45,6 +45,10 @@ Constants: `REQUIRED_DAYS_PER_PERIOD`, `REQUIRED_DAYS_TOTAL` in `src/rules/const
   departure day stays present.
 - A trip returning before it departs is rejected (`TripError`).
 - Planned trips count exactly like past trips. Days that are not inside any trip count as present.
+  In the trip form, the toggle is off by default and switches on by itself when both dates are
+  today or later (the user can switch it off). It can be turned on by hand only while the return date
+  is today or later, and switches off when a date change leaves the trip not wholly in the future.
+  Saved trips are never rewritten.
 
 ## Dates
 

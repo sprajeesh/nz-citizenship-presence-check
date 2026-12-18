@@ -6,7 +6,14 @@ import { TripForm } from '@/components/TripForm/TripForm';
 import { DateFieldContainer } from '@/containers/DateFieldContainer/DateFieldContainer';
 import { useModalDialog } from '@/containers/DialogContainer/useModalDialog';
 import type { TripDraft } from '@/lib/state';
-import { hasBlockingIssue, tripLength, validateTrip } from '@/lib/trips';
+import { todayIso } from '@/lib/today';
+import {
+  canBePlanned,
+  hasBlockingIssue,
+  isFutureTrip,
+  tripLength,
+  validateTrip,
+} from '@/lib/trips';
 
 export type TripValues = Pick<TripDraft, 'left' | 'returned' | 'planned'>;
 
@@ -49,6 +56,13 @@ function TripFormContainer({
   const formRef = useRef<HTMLFormElement>(null);
   const conflictId = useId();
 
+  const today = todayIso();
+  /** Dates changed: a trip that is wholly in the future becomes planned; any other trip is not. */
+  const withDates = (v: TripValues, dates: Partial<TripValues>): TripValues => {
+    const next = { ...v, ...dates };
+    return { ...next, planned: isFutureTrip(next.left, next.returned, today) };
+  };
+
   const result = validateTrip(values, others, residenceStart);
   const showErrors = attempts > 0;
   const edited = values.left !== initial.left || values.returned !== initial.returned;
@@ -86,7 +100,7 @@ function TripFormContainer({
         <DateFieldContainer
           label="Departure date"
           value={values.left}
-          onChange={(left) => setValues((v) => ({ ...v, left }))}
+          onChange={(left) => setValues((v) => withDates(v, { left }))}
           error={showErrors ? result.left : undefined}
           invalid={conflictInvalid}
           describedByExtra={conflictId}
@@ -97,7 +111,7 @@ function TripFormContainer({
         <DateFieldContainer
           label="Return date"
           value={values.returned}
-          onChange={(returned) => setValues((v) => ({ ...v, returned }))}
+          onChange={(returned) => setValues((v) => withDates(v, { returned }))}
           error={showErrors ? result.returned : undefined}
           invalid={conflictInvalid}
           describedByExtra={conflictId}
@@ -106,6 +120,7 @@ function TripFormContainer({
       }
       planned={values.planned}
       onPlannedChange={(planned) => setValues((v) => ({ ...v, planned }))}
+      plannedDisabled={!canBePlanned(values.returned, today) && !values.planned}
       days={tripLength(values)}
       conflict={conflictShown}
       conflictId={conflictId}

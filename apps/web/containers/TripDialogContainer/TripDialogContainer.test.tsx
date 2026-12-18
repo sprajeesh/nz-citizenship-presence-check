@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { TripDialogContainer } from './TripDialogContainer';
 
 const others = [{ id: 'o', left: '2022-03-12', returned: '2022-05-21', planned: false }];
@@ -58,5 +58,66 @@ describe('TripDialog', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(onClose).toHaveBeenCalledOnce();
     expect(onSave).not.toHaveBeenCalled();
+  });
+});
+
+describe('TripDialog planned toggle', () => {
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 5, 10, 12) });
+  });
+  afterEach(() => vi.useRealTimers());
+
+  const planned = () => screen.getByRole('switch', { name: /Planned trip/ });
+
+  it('is disabled for a past trip and while the return date is blank', () => {
+    setup();
+    expect(planned()).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Return date'), { target: { value: '' } });
+    expect(planned()).toBeDisabled();
+  });
+
+  it('is enabled when the trip ends today or later', () => {
+    setup({ initial: { left: '2026-06-01', returned: '2026-06-10', planned: false } });
+    expect(planned()).toBeEnabled();
+  });
+
+  it('switches on by itself when both dates are in the future, and can be switched off', async () => {
+    setup({ mode: 'add', initial: { left: '', returned: '', planned: false } });
+    fireEvent.change(screen.getByLabelText('Departure date'), { target: { value: '11/06/2026' } });
+    fireEvent.change(screen.getByLabelText('Return date'), { target: { value: '20/06/2026' } });
+    expect(planned()).toBeChecked();
+    await userEvent.click(planned());
+    expect(planned()).not.toBeChecked();
+  });
+
+  it('stays off for a trip that started in the past but ends later', () => {
+    setup({ mode: 'add', initial: { left: '', returned: '', planned: false } });
+    fireEvent.change(screen.getByLabelText('Departure date'), { target: { value: '01/06/2026' } });
+    fireEvent.change(screen.getByLabelText('Return date'), { target: { value: '20/06/2026' } });
+    expect(planned()).not.toBeChecked();
+    expect(planned()).toBeEnabled();
+  });
+
+  it('switches off when the dates move into the past', () => {
+    setup({ initial: { left: '2026-06-11', returned: '2026-07-10', planned: true } });
+    expect(planned()).toBeChecked();
+    fireEvent.change(screen.getByLabelText('Return date'), { target: { value: '09/06/2026' } });
+    expect(planned()).not.toBeChecked();
+    expect(planned()).toBeDisabled();
+  });
+
+  it('lets a saved past planned trip be switched off, without altering it on open', async () => {
+    const { onSave } = setup({
+      initial: { left: '2026-01-01', returned: '2026-01-10', planned: true },
+    });
+    expect(planned()).toBeChecked();
+    expect(planned()).toBeEnabled();
+    await userEvent.click(planned());
+    fireEvent.submit(screen.getByRole('button', { name: 'Save changes' }));
+    expect(onSave).toHaveBeenCalledWith({
+      left: '2026-01-01',
+      returned: '2026-01-10',
+      planned: false,
+    });
   });
 });
