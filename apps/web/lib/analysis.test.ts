@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { addMonthsIso, analyze, buildVerdict, THIN_MARGIN } from './analysis';
 import { emptyState } from './state';
 import { exampleState } from '@/lib/testState';
-import { CALCULATOR_DISCLAIMER } from './links';
+import { DIA_DIFFERENCE_HEADING, DIA_DIFFERENCE_TEXT, SITE_DISCLAIMER } from './links';
 
 const TODAY = '2026-12-08';
 
@@ -69,7 +69,8 @@ describe('buildVerdict', () => {
     expect(v.detail).toContain('32 days after the window opens and 32 days before it closes');
     expect(v.tone).toBe('warn');
     expect(v.summary).toContain('Planning aid only');
-    expect(v.summary).toContain(CALCULATOR_DISCLAIMER);
+    expect(v.summary).toContain(SITE_DISCLAIMER);
+    expect(v.summary).toContain(`${DIA_DIFFERENCE_HEADING} ${DIA_DIFFERENCE_TEXT}`);
   });
 
   it('reports the earliest later date when nothing qualifies in range', () => {
