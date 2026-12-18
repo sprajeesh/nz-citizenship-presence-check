@@ -149,6 +149,7 @@ export function PrintSummary({ view, explanation }: PrintSummaryProps) {
 
       <h2 className="mt-4 font-semibold">Assumptions and disclaimer</h2>
       <p>{view.disclaimer}</p>
+      <p className="mt-2">{view.diaDifference}</p>
       <p>Official guidance: {view.officialUrl}</p>
     </article>
   );

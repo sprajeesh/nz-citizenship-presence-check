@@ -3,7 +3,12 @@ import { periodSpan, type Dashboard } from './dashboard';
 import { buildDayDetail } from './dayDetail';
 import { formatDate, plural } from './format';
 import { tripLength } from './trips';
-import { GOVT_NZ_PRESENCE_URL, SITE_DISCLAIMER } from './links';
+import {
+  DIA_DIFFERENCE_HEADING,
+  DIA_DIFFERENCE_TEXT,
+  GOVT_NZ_PRESENCE_URL,
+  SITE_DISCLAIMER,
+} from './links';
 import type { PlannerState } from './state';
 
 export type PrintView = {
@@ -33,6 +38,7 @@ export type PrintView = {
     absentTotal: number;
   };
   disclaimer: string;
+  diaDifference: string;
   officialUrl: string;
   /** Period table for the safest date, when there is one. */
   bestDate: null | {
@@ -93,6 +99,7 @@ export function buildPrintView(
       absentTotal: basis.absentTotal,
     },
     disclaimer: SITE_DISCLAIMER,
+    diaDifference: `${DIA_DIFFERENCE_HEADING} ${DIA_DIFFERENCE_TEXT}`,
     officialUrl: GOVT_NZ_PRESENCE_URL,
     bestDate:
       best && view

@@ -1,7 +1,13 @@
 import Link from 'next/link';
 import { BrandMark, BrandName } from '@/components/BrandMark/BrandMark';
 import { TextLink } from '@/components/TextLink/TextLink';
-import { GOVT_NZ_ELIGIBILITY_CHECK_URL, GOVT_NZ_PRESENCE_URL, SITE_DISCLAIMER } from '@/lib/links';
+import {
+  GOVT_NZ_ELIGIBILITY_CHECK_URL,
+  GOVT_NZ_PRESENCE_URL,
+  SITE_DISCLAIMER,
+  DIA_DIFFERENCE_HEADING,
+  DIA_DIFFERENCE_TEXT,
+} from '@/lib/links';
 import { SiteNav } from '@/components/SiteNav/SiteNav';
 
 export type FooterProps = {
@@ -27,15 +33,8 @@ export function Footer({ current }: FooterProps) {
       </div>
       <p>{SITE_DISCLAIMER}</p>
       <p className="mt-2">
-        <strong className="font-medium text-text">
-          How this differs from DIA&apos;s eligibility check.
-        </strong>{' '}
-        The official self-check gives an indicator of whether you meet the requirements today (it
-        may point you to a separate presence check), and if it cannot confirm that it shows a
-        message instead of a date. This planner works forward: it tests possible application dates,
-        shows each 12-month period, the window you could apply in and a safer date inside it, and
-        lets you try planned trips. It covers physical presence only and runs in your browser. Run
-        the official check before you apply.
+        <strong className="font-medium text-text">{DIA_DIFFERENCE_HEADING}</strong>{' '}
+        {DIA_DIFFERENCE_TEXT}
       </p>
       <p className="mt-2 flex flex-wrap gap-x-6">
         <TextLink href={GOVT_NZ_ELIGIBILITY_CHECK_URL} external className="min-h-control">
