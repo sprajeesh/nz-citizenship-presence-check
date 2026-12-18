@@ -10,6 +10,7 @@ export default function Home() {
     <>
       <JsonLd data={homeJsonLd()} />
       <PlannerContainer />
+      {/* --i:6 puts this after the capped 5-step column cascade (delay = base + 6 x 320ms). */}
       <section
         aria-labelledby="how-rule-works"
         className="kcp-rise mx-auto max-w-page px-4 pb-10 [--i:6] [--kcp-base:300ms] sm:px-6"

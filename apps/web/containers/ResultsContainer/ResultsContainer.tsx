@@ -70,7 +70,7 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
       <Card
         title="Results"
         description="Your presence position and earliest application date appear here."
-        className="print:hidden"
+        className="kcp-rise [--kcp-base:300ms] print:hidden"
       >
         <EmptyState />
         <p className="mt-4 rounded-control bg-surface-2 p-3 text-sm" aria-live="polite">
@@ -150,7 +150,7 @@ export function ResultsContainer({ planner, today }: ResultsContainerProps) {
         view={buildPrintView(state, analysis, verdict, today, dash)}
         explanation={explanation}
       />
-      <div className="flex flex-col gap-6 print:hidden">
+      <div className="kcp-stagger flex flex-col gap-6 [--kcp-base:300ms] print:hidden">
         <PresenceAssessmentCard
           status={dash.status}
           earliestDate={dash.dates.earliest ? formatDate(dash.dates.earliest.date, 'long') : null}

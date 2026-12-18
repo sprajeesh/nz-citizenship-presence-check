@@ -27,10 +27,7 @@ export function PlannerLayout({ inputs, results, onSkipToContent }: PlannerLayou
           >
             {inputs}
           </div>
-          <div
-            className="kcp-stagger flex min-w-0 flex-col gap-6 [--kcp-base:300ms]"
-            data-testid="results-column"
-          >
+          <div className="flex min-w-0 flex-col gap-6" data-testid="results-column">
             {results}
           </div>
         </div>

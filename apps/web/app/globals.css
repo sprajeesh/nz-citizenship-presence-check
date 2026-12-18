@@ -183,8 +183,9 @@ body {
 
 /*
  * Page-load entrance: the header eases down, then the cards in each column rise and fade in one
- * after another, top to bottom. Pure CSS (no JS, so nothing waits on hydration), transform and opacity only, and
- * `backwards` fill so no transform lingers afterwards. Skipped for reduced motion and print.
+ * after another, top to bottom. Pure CSS (no JS, so nothing waits on hydration), transform and opacity only.
+ * `backwards` fill holds the start state during each delay; there is no `forwards` fill, so no
+ * transform lingers once an item has finished. Skipped for reduced motion and print.
  */
 @keyframes kcp-rise {
   from {
@@ -220,6 +221,7 @@ body {
   --i: 4;
 }
 .kcp-stagger > :nth-child(n + 6) {
+  /* Cap the cascade at 5 steps so the total entrance time stays bounded. */
   --i: 5;
 }
 @media (prefers-reduced-motion: reduce), print {
