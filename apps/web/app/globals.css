@@ -181,6 +181,55 @@ body {
   }
 }
 
+/*
+ * Page-load entrance: the header eases down, then the cards in each column rise and fade in one
+ * after another, top to bottom. Pure CSS (no JS, so nothing waits on hydration), transform and opacity only, and
+ * `backwards` fill so no transform lingers afterwards. Skipped for reduced motion and print.
+ */
+@keyframes kcp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+@keyframes kcp-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+}
+.kcp-drop {
+  animation: kcp-drop 450ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+/* Cascade: each item starts as the one above it finishes (step is a little under the duration). */
+.kcp-stagger > *,
+.kcp-rise {
+  animation: kcp-rise 500ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--kcp-base, 0ms) + var(--i, 0) * 320ms);
+}
+.kcp-stagger > :nth-child(2) {
+  --i: 1;
+}
+.kcp-stagger > :nth-child(3) {
+  --i: 2;
+}
+.kcp-stagger > :nth-child(4) {
+  --i: 3;
+}
+.kcp-stagger > :nth-child(5) {
+  --i: 4;
+}
+.kcp-stagger > :nth-child(n + 6) {
+  --i: 5;
+}
+@media (prefers-reduced-motion: reduce), print {
+  .kcp-drop,
+  .kcp-stagger > *,
+  .kcp-rise {
+    animation: none;
+  }
+}
+
 /* Stop the page scrolling behind an open modal. */
 body:has(dialog[open]) {
   overflow: hidden;

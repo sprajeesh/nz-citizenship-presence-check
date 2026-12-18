@@ -21,10 +21,16 @@ export function PlannerLayout({ inputs, results, onSkipToContent }: PlannerLayou
         className="mx-auto max-w-page focus:outline-none px-4 py-6 sm:px-6 sm:py-8"
       >
         <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:items-start print:block">
-          <div className="flex flex-col gap-6 print:hidden" data-testid="inputs-column">
+          <div
+            className="kcp-stagger flex flex-col gap-6 [--kcp-base:300ms] print:hidden"
+            data-testid="inputs-column"
+          >
             {inputs}
           </div>
-          <div className="flex min-w-0 flex-col gap-6" data-testid="results-column">
+          <div
+            className="kcp-stagger flex min-w-0 flex-col gap-6 [--kcp-base:300ms]"
+            data-testid="results-column"
+          >
             {results}
           </div>
         </div>
