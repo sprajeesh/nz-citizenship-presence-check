@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { BrandMark, BrandName } from '@/components/BrandMark/BrandMark';
 import { TextLink } from '@/components/TextLink/TextLink';
-import { GOVT_NZ_ELIGIBILITY_CHECK_URL, GOVT_NZ_PRESENCE_URL } from '@/lib/links';
+import { GOVT_NZ_ELIGIBILITY_CHECK_URL, GOVT_NZ_PRESENCE_URL, SITE_DISCLAIMER } from '@/lib/links';
 import { SiteNav } from '@/components/SiteNav/SiteNav';
 
 export type FooterProps = {
@@ -25,16 +25,7 @@ export function Footer({ current }: FooterProps) {
         </Link>
         <SiteNav label="Footer" current={current} className="-mr-3" />
       </div>
-      <p>
-        Planning aid only. This is not an official government service, legal advice or an official
-        assessment, and it checks physical presence only: other requirements apply. Any eligibility
-        date shown is an estimate from what you entered and the counting settings you chose, and a
-        safety buffer is your own planning aid, not a government requirement. Double-check it in the
-        official NZ presence calculator before you start your application. The rules may change (a
-        citizenship test is planned for late 2027). Confirm with Immigration New Zealand or the
-        Department of Internal Affairs before you apply. Your dates are never sent to a server: the
-        Privacy page explains what is stored and where.
-      </p>
+      <p>{SITE_DISCLAIMER}</p>
       <p className="mt-2">
         <strong className="font-medium text-text">
           How this differs from DIA&apos;s eligibility check.

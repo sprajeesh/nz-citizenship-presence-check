@@ -1,9 +1,9 @@
 import type { Analysis, Verdict } from './analysis';
-import { periodSpan, STATUS_DISCLAIMER, type Dashboard } from './dashboard';
+import { periodSpan, type Dashboard } from './dashboard';
 import { buildDayDetail } from './dayDetail';
 import { formatDate, plural } from './format';
 import { tripLength } from './trips';
-import { GOVT_NZ_PRESENCE_URL } from './links';
+import { GOVT_NZ_PRESENCE_URL, SITE_DISCLAIMER } from './links';
 import type { PlannerState } from './state';
 
 export type PrintView = {
@@ -92,7 +92,7 @@ export function buildPrintView(
       totalSpare: basis.total.spare,
       absentTotal: basis.absentTotal,
     },
-    disclaimer: STATUS_DISCLAIMER,
+    disclaimer: SITE_DISCLAIMER,
     officialUrl: GOVT_NZ_PRESENCE_URL,
     bestDate:
       best && view
