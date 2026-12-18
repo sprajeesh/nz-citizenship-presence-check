@@ -9,7 +9,7 @@ import {
   type Input,
 } from '@kcp/domain';
 import { formatDate, plural } from './format';
-import { CALCULATOR_DISCLAIMER } from './links';
+import { DIA_DIFFERENCE_HEADING, DIA_DIFFERENCE_TEXT, SITE_DISCLAIMER } from './links';
 import { validTrips, type PlannerState } from './state';
 
 /** Margins below this many days show as "thin" (amber). */
@@ -138,7 +138,8 @@ export type Verdict = {
   summary: string;
 };
 
-const DISCLAIMER = `Planning aid only, not an official assessment. ${CALCULATOR_DISCLAIMER}`;
+// Same wording as the printed report (see printView.ts).
+const DISCLAIMER = `${SITE_DISCLAIMER} ${DIA_DIFFERENCE_HEADING} ${DIA_DIFFERENCE_TEXT}`;
 
 export function buildVerdict(a: Analysis): Verdict {
   const { best, bestWindow } = a;
