@@ -10,7 +10,13 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
-  use: { baseURL: EXTERNAL ?? `http://localhost:${PORT}`, trace: 'on-first-retry' },
+  use: {
+    baseURL: EXTERNAL ?? `http://localhost:${PORT}`,
+    trace: 'on-first-retry',
+    // The page-load entrance animation is skipped under reduced motion. Without this, axe samples
+    // colours mid-fade and reports false contrast failures.
+    reducedMotion: 'reduce',
+  },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: EXTERNAL
     ? undefined

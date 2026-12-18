@@ -10,7 +10,11 @@ export default function Home() {
     <>
       <JsonLd data={homeJsonLd()} />
       <PlannerContainer />
-      <section aria-labelledby="how-rule-works" className="mx-auto max-w-page px-4 pb-10 sm:px-6">
+      {/* --i:6 puts this after the capped 5-step column cascade (delay = base + 6 x 320ms). */}
+      <section
+        aria-labelledby="how-rule-works"
+        className="kcp-rise mx-auto max-w-page px-4 pb-10 [--i:6] [--kcp-base:300ms] sm:px-6"
+      >
         <Card title="How the NZ citizenship presence rule works">
           <h2 id="how-rule-works" className="sr-only">
             How the NZ citizenship presence rule works
