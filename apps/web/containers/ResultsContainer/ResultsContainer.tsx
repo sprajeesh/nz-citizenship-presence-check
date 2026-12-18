@@ -30,7 +30,7 @@ import { formatDate } from '@/lib/format';
 import { GOVT_NZ_PRESENCE_URL } from '@/lib/links';
 import { PresenceCalendarContainer } from '@/containers/PresenceCalendarContainer/PresenceCalendarContainer';
 import { TravelImpactContainer } from '@/containers/TravelImpactContainer/TravelImpactContainer';
-import { analyze, buildVerdict } from '@/lib/analysis';
+import { analyze, buildVerdict, type Analysis } from '@/lib/analysis';
 import { buildMonths } from '@/lib/calendar';
 import { buildDayDetail } from '@/lib/dayDetail';
 import { buildPrintView } from '@/lib/printView';
@@ -42,11 +42,19 @@ export type ResultsContainerProps = {
   planner: PlannerApi;
   /** Today as ISO `YYYY-MM-DD`. */
   today: string;
+  /**
+   * The analysis for `planner.state` and `today`, when the caller already has it. Left out, it is
+   * computed here, inside the caller's error boundary.
+   */
+  analysis?: Analysis | null;
 };
 
-export function ResultsContainer({ planner, today }: ResultsContainerProps) {
+export function ResultsContainer({ planner, today, analysis: provided }: ResultsContainerProps) {
   const { state, actions } = planner;
-  const analysis = useMemo(() => analyze(state, today), [state, today]);
+  const analysis = useMemo(
+    () => (provided !== undefined ? provided : analyze(state, today)),
+    [provided, state, today],
+  );
   const verdict = useMemo(() => (analysis ? buildVerdict(analysis) : null), [analysis]);
   const months = useMemo(() => (analysis ? buildMonths(analysis.cells) : []), [analysis]);
   const dash = useMemo(

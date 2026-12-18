@@ -26,15 +26,16 @@ export type PlannerContainerProps = {
 export function PlannerContainer({ today, about }: PlannerContainerProps) {
   const planner = usePlannerState();
   const [now] = useState(() => today ?? todayIso());
-  // Outside the error boundary, so a failing calculation counts as "no results" here and the
-  // boundary inside the results column reports it.
-  const hasResults = useMemo(() => {
+  // Computed once and shared with the results. A failure is left for ResultsContainer to rethrow
+  // inside the error boundary, so here it counts as "no results" (`undefined`: not computed).
+  const analysis = useMemo(() => {
     try {
-      return analyze(planner.state, now) !== null;
+      return analyze(planner.state, now);
     } catch {
-      return false;
+      return undefined;
     }
   }, [planner.state, now]);
+  const hasResults = Boolean(analysis);
   const aboutSection = about ? (
     <section
       aria-labelledby="how-rule-works"
@@ -56,33 +57,34 @@ export function PlannerContainer({ today, about }: PlannerContainerProps) {
         onSkipToContent={() => document.getElementById('main')?.focus()}
         inputs={<InputsContainer planner={planner} />}
         results={
-          <ErrorBoundaryContainer
-            resetKey={planner.state}
-            fallback={(retry) => (
-              <ErrorPanel
-                title="The results could not be shown"
-                actions={
-                  <>
-                    <Button variant="primary" onClick={retry}>
-                      Try again
-                    </Button>
-                    <Button variant="danger" onClick={planner.actions.requestReset}>
-                      Reset and clear data
-                    </Button>
-                  </>
-                }
-              >
-                Something went wrong while working out your results. Your dates are still in the
-                form on this page and nothing was sent anywhere. Check them, then try again. If it
-                keeps happening, download a backup, reset, and tell us on the Contact page.
-              </ErrorPanel>
-            )}
-          >
-            <>
-              <ResultsContainer planner={planner} today={now} />
-              {hasResults ? null : aboutSection}
-            </>
-          </ErrorBoundaryContainer>
+          <>
+            <ErrorBoundaryContainer
+              resetKey={planner.state}
+              fallback={(retry) => (
+                <ErrorPanel
+                  title="The results could not be shown"
+                  actions={
+                    <>
+                      <Button variant="primary" onClick={retry}>
+                        Try again
+                      </Button>
+                      <Button variant="danger" onClick={planner.actions.requestReset}>
+                        Reset and clear data
+                      </Button>
+                    </>
+                  }
+                >
+                  Something went wrong while working out your results. Your dates are still in the
+                  form on this page and nothing was sent anywhere. Check them, then try again. If it
+                  keeps happening, download a backup, reset, and tell us on the Contact page.
+                </ErrorPanel>
+              )}
+            >
+              <ResultsContainer planner={planner} today={now} analysis={analysis} />
+            </ErrorBoundaryContainer>
+            {/* Outside the boundary, so it still shows under the error panel. */}
+            {hasResults ? null : aboutSection}
+          </>
         }
       />
       {hasResults ? aboutSection : null}
