@@ -36,6 +36,7 @@ export function PlannerContainer({ today, about }: PlannerContainerProps) {
     }
   }, [planner.state, now]);
   const hasResults = Boolean(analysis);
+  // print:hidden keeps this marketing explainer out of the printed report (PrintSummary has its own content).
   const aboutSection = about ? (
     <section
       aria-labelledby="how-rule-works"
