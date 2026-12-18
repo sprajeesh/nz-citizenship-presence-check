@@ -16,6 +16,8 @@ export type TripFormProps = {
   returnField: ReactNode;
   planned: boolean;
   onPlannedChange: (planned: boolean) => void;
+  /** True when the dates rule out a planned trip (it ends in the past or the return date is missing). */
+  plannedDisabled: boolean;
   /** Length of the trip, or null while the dates are incomplete. */
   days: number | null;
   /** Duplicate/overlap message and the id the date fields point at. */
@@ -35,6 +37,7 @@ export function TripForm({
   returnField,
   planned,
   onPlannedChange,
+  plannedDisabled,
   days,
   conflict,
   conflictId,
@@ -55,9 +58,14 @@ export function TripForm({
       </div>
       <Toggle
         label="Planned trip"
-        hint="Turn on for a trip you have not taken yet."
+        hint={
+          plannedDisabled
+            ? 'Only trips that end today or later can be planned.'
+            : 'Turn on for a trip you have not taken yet.'
+        }
         checked={planned}
         onChange={onPlannedChange}
+        disabled={plannedDisabled}
       />
       {days !== null ? (
         <p className="flex items-center gap-2 text-sm text-muted" aria-live="polite">

@@ -16,4 +16,12 @@ describe('Toggle', () => {
     expect(onChange).toHaveBeenCalledWith(true);
     expect(screen.getByText('Future trip')).toBeInTheDocument();
   });
+
+  it('cannot be changed while disabled', async () => {
+    const onChange = vi.fn();
+    render(<Toggle label="Planned" checked={false} onChange={onChange} disabled />);
+    await userEvent.click(screen.getByRole('switch'));
+    expect(screen.getByRole('switch')).toBeDisabled();
+    expect(onChange).not.toHaveBeenCalled();
+  });
 });

@@ -11,6 +11,14 @@ export function tripLength(trip: Pick<TripDraft, 'left' | 'returned'>): number |
   return days >= 0 ? days : null;
 }
 
+/** A trip can be marked planned only if it ends today or later. `today` is an argument to stay testable. */
+export const canBePlanned = (returned: string, today: string) =>
+  ISO.test(returned) && returned >= today;
+
+/** Both dates are today or later, so the whole trip is still ahead. */
+export const isFutureTrip = (left: string, returned: string, today: string) =>
+  ISO.test(left) && left >= today && canBePlanned(returned, today);
+
 /** Inline problems per trip id: missing dates, reversed dates, overlaps. */
 export function tripIssues(trips: TripDraft[]): Record<string, string> {
   const issues: Record<string, string> = {};
