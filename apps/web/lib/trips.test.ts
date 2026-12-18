@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  canBePlanned,
+  isFutureTrip,
   findConflict,
   hasBlockingIssue,
   sortTrips,
@@ -104,5 +106,24 @@ describe('validateTrip', () => {
     const v = validateTrip({ left: '2018-01-01', returned: '2018-01-10' }, [], '2019-04-05');
     expect(v.warning).toMatch(/before your residence visa started/);
     expect(hasBlockingIssue(v)).toBe(false);
+  });
+});
+
+describe('canBePlanned', () => {
+  it('needs a return date of today or later', () => {
+    expect(canBePlanned('', '2026-06-10')).toBe(false);
+    expect(canBePlanned('2026-6-10', '2026-06-10')).toBe(false);
+    expect(canBePlanned('2026-06-09', '2026-06-10')).toBe(false);
+    expect(canBePlanned('2026-06-10', '2026-06-10')).toBe(true);
+    expect(canBePlanned('2026-06-11', '2026-06-10')).toBe(true);
+  });
+});
+
+describe('isFutureTrip', () => {
+  it('needs both dates today or later', () => {
+    expect(isFutureTrip('2026-06-10', '2026-06-12', '2026-06-10')).toBe(true);
+    expect(isFutureTrip('2026-06-09', '2026-06-12', '2026-06-10')).toBe(false);
+    expect(isFutureTrip('', '2026-06-12', '2026-06-10')).toBe(false);
+    expect(isFutureTrip('2026-06-11', '', '2026-06-10')).toBe(false);
   });
 });
