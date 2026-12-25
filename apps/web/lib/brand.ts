@@ -1,7 +1,7 @@
 /** Product name, tagline and colours: the one place the brand is defined. */
 export const BRAND_NAME = 'Kiwi Citizen Planner';
 export const BRAND_DESCRIPTION =
-  'Check NZ citizenship presence requirements and find the best dates to apply.';
+  'Free NZ citizenship calculator: check the 1,350-day and 240-day presence rule, count your days in New Zealand and find the best date to apply.';
 export const BRAND_TAGLINE =
   'NZ citizenship by grant: check your presence days and find the best date to apply.';
 

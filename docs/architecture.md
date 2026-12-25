@@ -105,6 +105,8 @@ in [rules.md](rules.md).
 
 ## SEO
 
+- The planner's `h1` includes the tagline, and the home page explainer (`app/page.tsx`) repeats
+  selected answers from `lib/faq.ts`, so search engines get descriptive text.
 - Page metadata: root defaults in `app/layout.tsx`; each info page uses `pageMetadata()` from
   `lib/seo.ts` (canonical URL, Open Graph, Twitter).
 - `app/robots.ts` and `app/sitemap.ts` build `/robots.txt` and `/sitemap.xml` from `getSiteUrl()`

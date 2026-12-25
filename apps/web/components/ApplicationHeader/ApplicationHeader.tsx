@@ -20,17 +20,23 @@ export function ApplicationHeader({ variant = 'planner', current }: ApplicationH
           <BrandMark />
           <div className="min-w-0">
             {isPlanner ? (
+              // The tagline is part of the h1 so the page heading says what the planner is for.
               <h1 className="font-display text-xl font-bold tracking-tight sm:text-2xl">
-                <BrandName hideVersion />
+                <BrandName hideVersion />{' '}
+                <span className="block text-sm font-normal tracking-normal text-muted">
+                  {BRAND_TAGLINE}
+                </span>
               </h1>
             ) : (
-              <p className="font-display text-xl font-bold tracking-tight sm:text-2xl">
-                <Link href="/" data-carry-plan className="hover:text-accent">
-                  <BrandName hideVersion />
-                </Link>
-              </p>
+              <>
+                <p className="font-display text-xl font-bold tracking-tight sm:text-2xl">
+                  <Link href="/" data-carry-plan className="hover:text-accent">
+                    <BrandName hideVersion />
+                  </Link>
+                </p>
+                <p className="font-display text-sm text-muted">{BRAND_TAGLINE}</p>
+              </>
             )}
-            <p className="font-display text-sm text-muted">{BRAND_TAGLINE}</p>
           </div>
         </div>
         <SiteNav label="Site" current={current} className="hidden sm:block" />
