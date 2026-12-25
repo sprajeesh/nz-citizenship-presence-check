@@ -125,6 +125,7 @@ function TripFormContainer({
       conflict={conflictShown}
       conflictId={conflictId}
       warning={result.warning}
+      residenceMissing={!residenceStart}
       onSubmit={submit}
       onCancel={onClose}
     />
