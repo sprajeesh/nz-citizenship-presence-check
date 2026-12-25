@@ -3,6 +3,7 @@
 import { CircleCheck, Plane } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Badge } from '@/components/Badge/Badge';
+import { Callout } from '@/components/Callout/Callout';
 import { Card } from '@/components/Card/Card';
 import { ConfirmDialog } from '@/components/ConfirmDialog/ConfirmDialog';
 import { TripList } from '@/components/TripList/TripList';
@@ -90,6 +91,11 @@ export function TripsContainer({ planner }: { planner: PlannerApi }) {
       }
     >
       <div ref={bodyRef} tabIndex={-1} className="flex flex-col gap-3 focus:outline-none">
+        {state.trips.length > 0 && !state.residenceStart ? (
+          <Callout>
+            Enter your residence visa start date under Residence information to see your results.
+          </Callout>
+        ) : null}
         <TripList
           trips={sorted}
           lengths={lengths}

@@ -24,6 +24,8 @@ export type TripFormProps = {
   conflict?: string;
   conflictId: string;
   warning?: string;
+  /** True while there is no residence start date, so trips cannot be assessed yet. */
+  residenceMissing?: boolean;
   onSubmit: FormEventHandler<HTMLFormElement>;
   onCancel: () => void;
 };
@@ -42,6 +44,7 @@ export function TripForm({
   conflict,
   conflictId,
   warning,
+  residenceMissing,
   onSubmit,
   onCancel,
 }: TripFormProps) {
@@ -52,6 +55,12 @@ export function TripForm({
         title={mode === 'add' ? 'Add a trip' : 'Edit trip'}
         description="The day you left New Zealand and the day you came back. Planned trips count too."
       />
+      {residenceMissing ? (
+        <Callout>
+          You have not entered your residence visa start date yet. You can still save trips, but you
+          need that date to see your results.
+        </Callout>
+      ) : null}
       <div className="grid gap-4 sm:grid-cols-2">
         {departureField}
         {returnField}

@@ -126,3 +126,25 @@ describe('PlannerContainer data deletion', () => {
     expect(screen.queryByRole('button', { name: 'Reset and clear data' })).toBeNull();
   });
 });
+
+describe('PlannerContainer trips before the residence date', () => {
+  it('shows a helper once a trip exists and removes it when the date is entered', async () => {
+    render(<PlannerContainer today="2026-12-08" />);
+    const helper = /under Residence information to see your results/;
+    expect(screen.queryByText(helper)).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Add your first trip' }));
+    const dialog = screen.getByRole('dialog', { name: 'Add a trip' });
+    fireEvent.change(within(dialog).getByLabelText('Departure date'), {
+      target: { value: '01/04/2022' },
+    });
+    fireEvent.change(within(dialog).getByLabelText('Return date'), {
+      target: { value: '10/04/2022' },
+    });
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Save trip' }));
+    expect(screen.getByText(helper)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Residence visa start date'), {
+      target: { value: '05/04/2019' },
+    });
+    expect(screen.queryByText(helper)).not.toBeInTheDocument();
+  });
+});

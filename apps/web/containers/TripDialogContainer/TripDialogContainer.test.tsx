@@ -53,6 +53,18 @@ describe('TripDialog', () => {
     expect(onSave).toHaveBeenCalledOnce();
   });
 
+  it('explains that the residence date is needed, only while it is missing', async () => {
+    const { onSave } = setup({ residenceStart: '' });
+    expect(screen.getByText(/have not entered your residence visa start date/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+    expect(onSave).toHaveBeenCalledOnce();
+  });
+
+  it('shows no residence date helper once the date is set', () => {
+    setup();
+    expect(screen.queryByText(/have not entered your residence visa/)).not.toBeInTheDocument();
+  });
+
   it('cancels without saving', async () => {
     const { onSave, onClose } = setup();
     await userEvent.click(screen.getByRole('button', { name: 'Cancel' }));
