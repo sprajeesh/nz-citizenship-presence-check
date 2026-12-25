@@ -7,7 +7,10 @@ describe('PlannerLayout', () => {
   it('puts inputs and results in their own columns under one h1', () => {
     render(<PlannerLayout inputs={<p>in</p>} results={<p>out</p>} onSkipToContent={() => {}} />);
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Kiwi Citizen Planner' }),
+      screen.getByRole('heading', {
+        level: 1,
+        name: /^Kiwi Citizen Planner NZ citizenship by grant/,
+      }),
     ).toBeInTheDocument();
     expect(within(screen.getByTestId('inputs-column')).getByText('in')).toBeInTheDocument();
     expect(within(screen.getByTestId('results-column')).getByText('out')).toBeInTheDocument();

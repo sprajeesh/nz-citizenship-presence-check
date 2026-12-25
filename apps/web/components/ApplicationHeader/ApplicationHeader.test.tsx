@@ -6,7 +6,12 @@ import { ApplicationHeader } from './ApplicationHeader';
 describe('ApplicationHeader', () => {
   it('shows the title and subtitle as a banner with no actions', () => {
     render(<ApplicationHeader />);
-    expect(screen.getByRole('heading', { level: 1, name: 'Kiwi Citizen Planner' })).toBeVisible();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: /^Kiwi Citizen Planner NZ citizenship by grant/,
+      }),
+    ).toBeVisible();
     expect(screen.getByText(/check your presence days/)).toBeInTheDocument();
     expect(screen.queryByRole('button')).toBeNull();
   });
