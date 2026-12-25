@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.14.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.13.0...web@v0.14.0) (2026-12-25)
+
+
+### Features
+
+* **web:** make the planner easier to find in search ([#165](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/165)) ([ba3065c](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/ba3065ca83dda993a56d9f0600ea15a714b233c0))
+* **web:** show a helper when trips are added before the residence date ([#164](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/164)) ([87df766](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/87df766f37b237be847b61e24ccf2135c2836ac3))
+
+
+### Bug Fixes
+
+* **web:** allow Planned trip only for trips that reach the future ([#161](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/161)) ([6180a65](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/6180a6576266400f3850a117b01bbd7d7d646efc))
+
 ## [0.13.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.12.0...web@v0.13.0) (2026-12-18)
 
 
