@@ -1,5 +1,6 @@
 import { Card } from '@/components/Card/Card';
 import { Badge } from '@/components/Badge/Badge';
+import { Panel } from '@/components/Panel/Panel';
 import type { Breakdown, EarliestDates } from '@/lib/dashboard';
 import { describeDistance, periodSpan } from '@/lib/dashboard';
 import { formatDate, plural } from '@/lib/format';
@@ -91,14 +92,14 @@ export function EarliestApplicationDateCard({
           Earliest date or buffered date
         </h3>
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-control bg-surface-2 p-3">
+          <Panel>
             <Badge>Earliest potential</Badge>
             <p className="mt-2 text-lg font-semibold">
               {earliest ? formatDate(earliest.date, 'long') : 'Not found'}
             </p>
             <p className="text-sm text-muted">The first day all requirements are met.</p>
-          </div>
-          <div className="rounded-control bg-surface-2 p-3">
+          </Panel>
+          <Panel>
             <Badge tone="neutral">Buffered planning date</Badge>
             <p className="mt-2 text-lg font-semibold">
               {buffer === 0
@@ -112,7 +113,7 @@ export function EarliestApplicationDateCard({
                 ? 'Set a safety buffer in the settings to compare.'
                 : `The first day you would have at least ${plural(buffer, 'spare day')} beyond every requirement.`}
             </p>
-          </div>
+          </Panel>
         </div>
         <p className="mt-3 text-sm text-muted">
           {buffer > 0 && earliest && buffered

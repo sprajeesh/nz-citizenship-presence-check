@@ -8,6 +8,7 @@ import {
   Star,
 } from 'lucide-react';
 import { Button } from '@/components/Button/Button';
+import { Panel } from '@/components/Panel/Panel';
 import { cn } from '@/lib/cn';
 import { formatDate } from '@/lib/format';
 import type { PresenceDay, PresenceMonth, TripDetail } from '@/lib/presenceCalendar';
@@ -213,7 +214,7 @@ export function PresenceCalendar({
 
       <div aria-live="polite" className="min-h-12 text-sm">
         {trip ? (
-          <div className="rounded-control bg-surface-2 p-3">
+          <Panel>
             <p className="font-semibold">
               {trip.planned ? 'Planned trip' : 'Trip'}: {trip.duration}
             </p>
@@ -221,7 +222,7 @@ export function PresenceCalendar({
               Departed {formatDate(trip.left, 'long')}, returned {formatDate(trip.returned, 'long')}
               .
             </p>
-          </div>
+          </Panel>
         ) : (
           <p className="text-muted">Select a day inside a trip to see its dates and length.</p>
         )}

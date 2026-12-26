@@ -128,7 +128,7 @@ primitives themselves.
 | Link                             | `TextLink` (`external` for off-site); skip link: `SkipLink`                            |
 | Text, date, area, select, slider | `TextField`, `DateField`, `TextArea`, `Select`, `RangeField` (all on `FormField`)      |
 | Switch, segmented choice         | `Toggle`, `SegmentedControl`                                                           |
-| Surface, message, label          | `Card` (with `tone`), `Callout`, `Badge`, `IconTile`                                   |
+| Surface, message, label          | `Card` (with `tone`), `Panel`, `Callout`, `Badge`, `IconTile`                          |
 | Expand and collapse              | `Disclosure`                                                                           |
 | Modal                            | `Dialog` + `DialogHeader` + `DialogActions` (`ConfirmDialog` for deletes)              |
 | Brand, width, headings           | `BrandMark`/`BrandName` and `lib/brand.ts`, `max-w-page`, `text-title`/`text-subtitle` |
