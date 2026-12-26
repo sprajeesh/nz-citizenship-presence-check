@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
 export type ButtonVariant =
-  'primary' | 'secondary' | 'ghost' | 'subtle' | 'danger' | 'danger-solid';
+  'primary' | 'secondary' | 'ghost' | 'subtle' | 'segment' | 'danger' | 'danger-solid';
 
 const VARIANTS: Record<ButtonVariant, string> = {
   primary: 'bg-accent text-accent-contrast hover:bg-accent-hover',
@@ -11,6 +11,8 @@ const VARIANTS: Record<ButtonVariant, string> = {
   ghost: 'text-text hover:bg-surface-2',
   /** Quiet icon actions that sit inside another control. */
   subtle: 'text-muted hover:bg-surface-2 hover:text-text',
+  /** Unselected choice on a `bg-surface-2` track. */
+  segment: 'text-text hover:bg-border',
   danger: 'border border-bad/50 text-bad hover:bg-bad-bg',
   'danger-solid': 'bg-bad text-bg hover:opacity-90',
 };

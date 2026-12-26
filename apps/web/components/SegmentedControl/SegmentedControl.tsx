@@ -1,4 +1,4 @@
-import { cn } from '@/lib/cn';
+import { Button } from '@/components/Button/Button';
 
 export type SegmentedOption<T extends string> = { value: T; label: string };
 
@@ -20,18 +20,14 @@ export function SegmentedControl<T extends string>({
   return (
     <div role="group" aria-label={label} className="flex gap-1 rounded-control bg-surface-2 p-1">
       {options.map((o) => (
-        <button
+        <Button
           key={o.value}
-          type="button"
+          variant={value === o.value ? 'primary' : 'segment'}
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}
-          className={cn(
-            'min-h-control rounded-control px-3 text-sm font-semibold transition-colors duration-150',
-            value === o.value ? 'bg-accent text-accent-contrast' : 'text-text hover:bg-border',
-          )}
         >
           {o.label}
-        </button>
+        </Button>
       ))}
     </div>
   );
