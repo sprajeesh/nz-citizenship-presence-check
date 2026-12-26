@@ -9,6 +9,16 @@ describe('Card', () => {
     expect(screen.getByText('content')).toBeInTheDocument();
   });
 
+  it('puts titleId on its one heading', () => {
+    render(
+      <Card title="Trips" titleId="trips-heading">
+        content
+      </Card>,
+    );
+    expect(screen.getByRole('heading', { name: 'Trips' })).toHaveAttribute('id', 'trips-heading');
+    expect(screen.getAllByRole('heading')).toHaveLength(1);
+  });
+
   it('omits the heading without a title', () => {
     render(<Card>only</Card>);
     expect(screen.queryByRole('heading')).toBeNull();

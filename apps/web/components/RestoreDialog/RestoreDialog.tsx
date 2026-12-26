@@ -5,6 +5,7 @@ import { Dialog, type DialogBindings } from '@/components/Dialog/Dialog';
 import { DialogActions } from '@/components/DialogActions/DialogActions';
 import { DialogHeader } from '@/components/DialogHeader/DialogHeader';
 import { FileField } from '@/components/FileField/FileField';
+import { Panel } from '@/components/Panel/Panel';
 import type { ParseResult } from '@/lib/backup';
 import { formatDate, plural } from '@/lib/format';
 
@@ -100,10 +101,7 @@ export function RestoreDialog({
             </div>
           ) : null}
           {ok && s ? (
-            <section
-              aria-label="Backup contents"
-              className="rounded-control bg-surface-2 p-3 text-sm"
-            >
+            <Panel as="section" aria-label="Backup contents" className="text-sm">
               <h3 className="font-semibold">This backup contains</h3>
               <ul className="mt-1 list-disc space-y-1 pl-5">
                 <li>
@@ -132,7 +130,7 @@ export function RestoreDialog({
               ) : (
                 <p className="mt-2 text-muted">You have no plan yet, so nothing is replaced.</p>
               )}
-            </section>
+            </Panel>
           ) : null}
         </div>
       )}

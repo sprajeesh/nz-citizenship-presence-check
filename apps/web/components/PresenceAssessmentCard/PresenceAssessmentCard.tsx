@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { CalendarCheck } from 'lucide-react';
 import { Card, type CardTone } from '@/components/Card/Card';
 import { EligibilityStatus } from '@/components/EligibilityStatus/EligibilityStatus';
+import { Panel } from '@/components/Panel/Panel';
 import type { StatusView, Tone } from '@/lib/dashboard';
 import { plural } from '@/lib/format';
 
@@ -37,11 +38,11 @@ const TONE: Record<Tone, CardTone> = {
 
 function Stat({ label, value, note }: { label: string; value: ReactNode; note?: string }) {
   return (
-    <div className="rounded-control bg-surface-2 p-3">
+    <Panel>
       <dt className="text-xs font-medium text-muted">{label}</dt>
       <dd className="mt-0.5 text-lg font-semibold tabular-nums">{value}</dd>
       {note ? <dd className="text-xs text-muted">{note}</dd> : null}
-    </div>
+    </Panel>
   );
 }
 

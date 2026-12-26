@@ -17,6 +17,7 @@ import { EarliestApplicationDateCard } from '@/components/EarliestApplicationDat
 import { PresenceAssessmentCard } from '@/components/PresenceAssessmentCard/PresenceAssessmentCard';
 import { SummaryActions } from '@/components/SummaryActions/SummaryActions';
 import { TotalPresenceSummary } from '@/components/TotalPresenceSummary/TotalPresenceSummary';
+import { Panel } from '@/components/Panel/Panel';
 import {
   buildBreakdown,
   buildDashboard,
@@ -81,10 +82,10 @@ export function ResultsContainer({ planner, today, analysis: provided }: Results
         className="kcp-rise [--kcp-base:300ms] print:hidden"
       >
         <EmptyState />
-        <p className="mt-4 rounded-control bg-surface-2 p-3 text-sm" aria-live="polite">
+        <Panel as="p" className="mt-4 text-sm" aria-live="polite">
           <strong>Still needed:</strong> your residence visa start date. Trips are optional, but add
           every trip outside New Zealand for an accurate result.
-        </p>
+        </Panel>
       </Card>
     );
   }

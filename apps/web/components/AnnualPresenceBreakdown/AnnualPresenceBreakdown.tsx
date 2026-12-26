@@ -5,6 +5,7 @@ import { PresenceProgressIndicator } from '@/components/PresenceProgressIndicato
 import type { Breakdown, PeriodBreakdown } from '@/lib/dashboard';
 import { formatDate, plural } from '@/lib/format';
 import { TimelineStrip } from '@/components/TimelineStrip/TimelineStrip';
+import { Panel } from '@/components/Panel/Panel';
 import type { Timeline } from '@/lib/timeline';
 
 export type Basis = 'earliest' | 'today' | 'selected';
@@ -32,7 +33,7 @@ const status = (p: PeriodBreakdown) => (p.pass ? 'Passed' : `${plural(-p.spare, 
 
 function PeriodDetails({ p }: { p: PeriodBreakdown }) {
   return (
-    <div className="mt-2 flex flex-col gap-2 rounded-control bg-surface-2 p-3 text-sm">
+    <Panel className="mt-2 flex flex-col gap-2 text-sm">
       <p>
         {formatDate(p.start, 'long')} to {formatDate(p.end, 'long')} (
         {plural(p.calendarDays, 'day')}
@@ -74,7 +75,7 @@ function PeriodDetails({ p }: { p: PeriodBreakdown }) {
           ? `Passes: ${p.daysPresent} days is at least ${p.required}, ${plural(p.spare, 'day')} to spare.`
           : `Fails: ${p.daysPresent} days is ${plural(-p.spare, 'day')} below the ${p.required} required. Each extra day in New Zealand in this period, or a trip moved out of it, closes the gap.`}
       </p>
-    </div>
+    </Panel>
   );
 }
 
