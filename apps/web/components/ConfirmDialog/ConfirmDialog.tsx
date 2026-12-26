@@ -11,6 +11,8 @@ export type ConfirmDialogProps = {
   title: string;
   description: string;
   confirmLabel: string;
+  /** Tooltip for the confirm button: what happens when it is pressed. */
+  confirmHint: string;
   onConfirm: () => void;
   onCancel: () => void;
 };
@@ -21,6 +23,7 @@ export function ConfirmDialog({
   title,
   description,
   confirmLabel,
+  confirmHint,
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
@@ -41,10 +44,10 @@ export function ConfirmDialog({
       />
       <div className="mt-6">
         <DialogActions>
-          <Button autoFocus onClick={onCancel}>
+          <Button title="Close and change nothing" autoFocus onClick={onCancel}>
             Cancel
           </Button>
-          <Button variant="danger-solid" onClick={onConfirm}>
+          <Button title={confirmHint} variant="danger-solid" onClick={onConfirm}>
             {confirmLabel}
           </Button>
         </DialogActions>

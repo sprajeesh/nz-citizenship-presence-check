@@ -83,6 +83,7 @@ export function DateField({
           className={cn(CONTROL_CLASS, controlBorder(isInvalid), 'pr-12')}
         />
         <Button
+          title="Pick the date from a calendar"
           variant="subtle"
           onClick={onOpenPicker}
           aria-label={`Choose ${label.toLowerCase()} from a calendar`}

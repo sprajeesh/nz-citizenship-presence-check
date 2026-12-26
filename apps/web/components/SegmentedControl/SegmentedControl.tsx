@@ -1,6 +1,6 @@
 import { Button } from '@/components/Button/Button';
 
-export type SegmentedOption<T extends string> = { value: T; label: string };
+export type SegmentedOption<T extends string> = { value: T; label: string; hint: string };
 
 export type SegmentedControlProps<T extends string> = {
   /** Accessible name of the group. */
@@ -22,6 +22,7 @@ export function SegmentedControl<T extends string>({
       {options.map((o) => (
         <Button
           key={o.value}
+          title={o.hint}
           variant={value === o.value ? 'primary' : 'segment'}
           aria-pressed={value === o.value}
           onClick={() => onChange(o.value)}

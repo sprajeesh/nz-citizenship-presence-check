@@ -4,21 +4,33 @@ import { describe, expect, it, vi } from 'vitest';
 import { Button } from './Button';
 
 describe('Button', () => {
+  it('shows its tooltip without changing its name', () => {
+    render(<Button title="Keep your changes">Save</Button>);
+    expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute(
+      'title',
+      'Keep your changes',
+    );
+  });
+
   it('renders its label and defaults to type=button', () => {
-    render(<Button>Save</Button>);
+    render(<Button title="Tip">Save</Button>);
     expect(screen.getByRole('button', { name: 'Save' })).toHaveAttribute('type', 'button');
   });
 
   it('calls onClick', async () => {
     const onClick = vi.fn();
-    render(<Button onClick={onClick}>Go</Button>);
+    render(
+      <Button title="Tip" onClick={onClick}>
+        Go
+      </Button>,
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Go' }));
     expect(onClick).toHaveBeenCalledOnce();
   });
 
   it('hides the icon from assistive tech and respects disabled', () => {
     render(
-      <Button icon={<svg data-testid="i" />} disabled>
+      <Button title="Tip" icon={<svg data-testid="i" />} disabled>
         Go
       </Button>,
     );
@@ -31,8 +43,8 @@ describe('Button padding', () => {
   it('pads text buttons and squares icon-only buttons', () => {
     render(
       <>
-        <Button>Save</Button>
-        <Button aria-label="Next" icon={<svg />} />
+        <Button title="Tip">Save</Button>
+        <Button title="Tip" aria-label="Next" icon={<svg />} />
       </>,
     );
     expect(screen.getByRole('button', { name: 'Save' })).toHaveClass('px-4');

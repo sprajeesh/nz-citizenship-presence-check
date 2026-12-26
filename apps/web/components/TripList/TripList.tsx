@@ -46,6 +46,11 @@ export function TripList({
         </p>
         <div className="mt-1 flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
           <Button
+            title={
+              disableAdd
+                ? 'You have reached the trip limit'
+                : 'Enter the dates of a past or planned trip'
+            }
             variant="primary"
             icon={<Plus size={16} />}
             onClick={onAddTrip}
@@ -53,7 +58,11 @@ export function TripList({
           >
             Add your first trip
           </Button>
-          <Button icon={<ClipboardPaste size={16} />} onClick={onImport}>
+          <Button
+            title="Paste a list of trip dates"
+            icon={<ClipboardPaste size={16} />}
+            onClick={onImport}
+          >
             Import trips
           </Button>
         </div>
@@ -71,6 +80,11 @@ export function TripList({
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-2 sm:flex-row-reverse [&>*]:sm:flex-1">
         <Button
+          title={
+            disableAdd
+              ? 'You have reached the trip limit'
+              : 'Enter the dates of a past or planned trip'
+          }
           variant="primary"
           icon={<Plus size={16} />}
           onClick={onAddTrip}
@@ -78,7 +92,12 @@ export function TripList({
         >
           Add trip
         </Button>
-        <Button icon={<ClipboardPaste size={16} />} onClick={onImport} disabled={disableAdd}>
+        <Button
+          title={disableAdd ? 'You have reached the trip limit' : 'Paste a list of trip dates'}
+          icon={<ClipboardPaste size={16} />}
+          onClick={onImport}
+          disabled={disableAdd}
+        >
           Import trips
         </Button>
       </div>
