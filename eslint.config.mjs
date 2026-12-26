@@ -53,7 +53,7 @@ export default tseslint.config(
     ],
     ignores: [
       '**/*.test.tsx',
-      'apps/web/components/{Button,LinkButton,TextLink,SkipLink,AnchorNav,SegmentedControl,Toggle,Dialog,FormField,TextField,TextArea,FileField,Select,RangeField,DateField,PresenceCalendar,HeatmapCell}/**',
+      'apps/web/components/{Button,LinkButton,TextLink,SkipLink,AnchorNav,Toggle,Dialog,FormField,TextField,TextArea,FileField,Select,RangeField,DateField,PresenceCalendar,HeatmapCell}/**',
     ],
     rules: {
       'no-restricted-syntax': [

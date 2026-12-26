@@ -88,7 +88,7 @@ export function TripForm({
       ) : null}
       {warning ? <Callout>{warning}</Callout> : null}
       <DialogActions>
-        <Button type="button" variant="ghost" onClick={onCancel}>
+        <Button variant="ghost" onClick={onCancel}>
           Cancel
         </Button>
         <Button variant="primary" type="submit">
