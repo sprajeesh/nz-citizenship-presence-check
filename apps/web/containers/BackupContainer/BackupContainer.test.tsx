@@ -14,6 +14,7 @@ function Harness() {
       <BackupContainer planner={planner} />
       <button onClick={() => planner.actions.replaceState(exampleState())}>seed</button>
       <button onClick={() => planner.actions.addTrip({ left: '2022-01-01' })}>half trip</button>
+      <button onClick={() => planner.actions.setResidenceStart('2019-04-05')}>residence</button>
       <button onClick={() => planner.actions.updateSettings({ buffer: 7 })}>buffer</button>
       <output data-testid="buffer">{planner.state.settings.buffer}</output>
       <output data-testid="residence">{planner.state.residenceStart}</output>
@@ -56,8 +57,20 @@ describe('BackupContainer: download', () => {
     expect(screen.getByText(/not encrypted, so keep it private/)).toBeInTheDocument();
   });
 
+  it('is disabled until the residence date is entered, even with trips', async () => {
+    render(<Harness />);
+    const button = screen.getByRole('button', { name: 'Download backup' });
+    await userEvent.click(screen.getByRole('button', { name: 'half trip' }));
+    expect(button).toBeDisabled();
+    expect(button).toHaveAccessibleDescription(/Enter your residence visa start date/);
+    await userEvent.click(screen.getByRole('button', { name: 'residence' }));
+    expect(button).toBeEnabled();
+    expect(screen.queryByText(/to download a backup/)).not.toBeInTheDocument();
+  });
+
   it('refuses while a trip has a problem', async () => {
     render(<Harness />);
+    await userEvent.click(screen.getByRole('button', { name: 'residence' }));
     await userEvent.click(screen.getByRole('button', { name: 'half trip' }));
     await userEvent.click(screen.getByRole('button', { name: 'Download backup' }));
     expect(download.downloadText).not.toHaveBeenCalled();
@@ -67,6 +80,7 @@ describe('BackupContainer: download', () => {
   it('reports a download the browser could not start', async () => {
     vi.mocked(download.downloadText).mockReturnValue(false);
     render(<Harness />);
+    await userEvent.click(screen.getByRole('button', { name: 'residence' }));
     await userEvent.click(screen.getByRole('button', { name: 'Download backup' }));
     expect(screen.getByRole('alert')).toHaveTextContent(/could not start the download/);
   });

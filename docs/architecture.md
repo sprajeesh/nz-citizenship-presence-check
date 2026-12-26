@@ -85,7 +85,8 @@ in [rules.md](rules.md).
 - `lib/backup.ts` is the full-plan backup (format in
   [production-readiness.md](production-readiness.md#backup-format)). Parsing is strict and all or
   nothing, uses the same date, duplicate and overlap rules as manual entry, ignores file ids, and
-  never echoes file content in errors. `BackupContainer` previews it and asks before replacing a
+  never echoes file content in errors. Download is disabled until there is a residence start date.
+  `BackupContainer` previews it and asks before replacing a
   plan. It is separate from the paste-trips import (`lib/paste.ts`, `lib/importPreview.ts`).
   Change the format only by bumping `BACKUP_VERSION` and keeping the old reader.
 - Destructive actions (Reset) is confirmed once, in
