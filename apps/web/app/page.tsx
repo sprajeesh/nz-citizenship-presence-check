@@ -20,10 +20,7 @@ export default function Home() {
       <JsonLd data={homeJsonLd()} />
       <PlannerContainer
         about={
-          <Card title="How the NZ citizenship presence rule works">
-            <h2 id="how-rule-works" className="sr-only">
-              How the NZ citizenship presence rule works
-            </h2>
+          <Card title="How the NZ citizenship presence rule works" titleId="how-rule-works">
             <p className="max-w-3xl text-muted">
               For New Zealand citizenship by grant you need at least 240 days in New Zealand in each
               of the five 12-month periods before you apply, and at least 1,350 days across all
