@@ -1,7 +1,7 @@
 'use client';
 
 import { Download, Upload } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Button } from '@/components/Button/Button';
 import { Callout } from '@/components/Callout/Callout';
 import { RestoreDialog } from '@/components/RestoreDialog/RestoreDialog';
@@ -29,6 +29,9 @@ export function BackupContainer({ planner }: { planner: PlannerApi }) {
   const [result, setResult] = useState<ParseResult | null>(null);
   const [confirming, setConfirming] = useState(false);
   const readId = useRef(0);
+  const hintId = useId();
+  // Trips alone are not a usable plan: nothing can be worked out without the residence date.
+  const canDownload = state.residenceStart !== '';
 
   const customSettings = (
     Object.keys(DEFAULT_SETTINGS) as Array<keyof typeof DEFAULT_SETTINGS>
@@ -93,7 +96,12 @@ export function BackupContainer({ planner }: { planner: PlannerApi }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Button icon={<Download size={16} />} onClick={download}>
+        <Button
+          icon={<Download size={16} />}
+          onClick={download}
+          disabled={!canDownload}
+          aria-describedby={canDownload ? undefined : hintId}
+        >
           Download backup
         </Button>
         <Button
@@ -106,6 +114,11 @@ export function BackupContainer({ planner }: { planner: PlannerApi }) {
           Restore backup
         </Button>
       </div>
+      {canDownload ? null : (
+        <p id={hintId} className="text-sm text-muted">
+          Enter your residence visa start date to download a backup.
+        </p>
+      )}
       <p className="text-sm text-muted">
         A backup is a JSON file of your residence date, trips and settings. It holds personal travel
         dates and is not encrypted. To add trips from a spreadsheet, use Import in your trips list
