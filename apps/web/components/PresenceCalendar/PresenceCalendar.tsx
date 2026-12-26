@@ -74,7 +74,7 @@ function Cell({
   return d.tripId ? (
     <button
       type="button"
-      title={`${d.label}. Select to see this trip.`}
+      title="See this trip"
       aria-label={d.label}
       aria-pressed={selected}
       onClick={() => onSelect(selected ? null : d.tripId)}
