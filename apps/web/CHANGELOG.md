@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.14.1](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.14.0...web@v0.14.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **web:** add a tooltip to every button ([#171](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/171)) ([5ab1bb1](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/5ab1bb1c8978c0ec5c2b5e90d78297270a17264d))
+* **web:** don't repeat the date in day cell tooltips ([#172](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/172)) ([18164e3](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/18164e3d5dada9ffe0c99e3f1c861516e8d0131a))
+* **web:** enable backup download only once the residence date is set ([#170](https://github.com/sprajeesh/nz-citizenship-presence-check/issues/170)) ([054ea7b](https://github.com/sprajeesh/nz-citizenship-presence-check/commit/054ea7b2fd4d25f0fa74708b7129505313dac14f))
+
 ## [0.14.0](https://github.com/sprajeesh/nz-citizenship-presence-check/compare/web@v0.13.0...web@v0.14.0) (2026-12-25)
 
 
