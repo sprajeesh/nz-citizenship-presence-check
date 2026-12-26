@@ -97,6 +97,11 @@ export function BackupContainer({ planner }: { planner: PlannerApi }) {
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-2 sm:flex-row">
         <Button
+          title={
+            canDownload
+              ? 'Save your residence date, trips and settings to a file'
+              : 'Enter your residence visa start date first'
+          }
           icon={<Download size={16} />}
           onClick={download}
           disabled={!canDownload}
@@ -105,6 +110,7 @@ export function BackupContainer({ planner }: { planner: PlannerApi }) {
           Download backup
         </Button>
         <Button
+          title="Load a plan from a backup file"
           icon={<Upload size={16} />}
           onClick={() => {
             setMessage(null);

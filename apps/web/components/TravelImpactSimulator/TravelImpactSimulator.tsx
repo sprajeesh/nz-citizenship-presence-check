@@ -39,7 +39,12 @@ export function TravelImpactSimulator({
       <div className="grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
         {departureField}
         {returnField}
-        <Button variant="secondary" onClick={onReset} disabled={empty}>
+        <Button
+          title="Remove the hypothetical trip; your recorded trips stay"
+          variant="secondary"
+          onClick={onReset}
+          disabled={empty}
+        >
           Clear what-if trip
         </Button>
       </div>

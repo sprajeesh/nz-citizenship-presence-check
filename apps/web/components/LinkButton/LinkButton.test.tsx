@@ -5,7 +5,7 @@ import { LinkButton } from './LinkButton';
 describe('LinkButton', () => {
   it('is a link styled like a button', () => {
     render(
-      <LinkButton href="/faq" variant="primary">
+      <LinkButton title="Tip" href="/faq" variant="primary">
         Read the FAQ
       </LinkButton>,
     );
@@ -16,7 +16,7 @@ describe('LinkButton', () => {
 
   it('opens external destinations in a new tab and says so', () => {
     render(
-      <LinkButton href="https://example.com" external>
+      <LinkButton title="Tip" href="https://example.com" external>
         Open
       </LinkButton>,
     );

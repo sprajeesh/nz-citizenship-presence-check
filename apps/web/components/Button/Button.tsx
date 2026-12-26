@@ -27,6 +27,8 @@ export const buttonClasses = (variant: ButtonVariant, iconOnly: boolean) =>
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: ButtonVariant;
   icon?: ReactNode;
+  /** Tooltip saying what pressing it does. Required so that no button is left without one. */
+  title: string;
 };
 
 export function Button({

@@ -18,6 +18,7 @@ const setup = (open = true) => {
       title="Clear it?"
       description="Cannot be undone."
       confirmLabel="Yes, clear"
+      confirmHint="Clears it"
       onConfirm={onConfirm}
       onCancel={onCancel}
     />,

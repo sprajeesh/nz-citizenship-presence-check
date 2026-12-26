@@ -5,6 +5,8 @@ import { cn } from '@/lib/cn';
 
 export type LinkButtonProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & {
   href: string;
+  /** Tooltip saying where the link leads. */
+  title: string;
   variant?: ButtonVariant;
   icon?: ReactNode;
   /** Opens in a new tab, with a screen-reader note. */

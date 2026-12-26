@@ -17,14 +17,29 @@ export function SummaryActions({ onPrint, onCopy, onReset, copied }: SummaryActi
       className="flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between print:hidden"
     >
       <div className="flex flex-col gap-2 sm:flex-row">
-        <Button variant="primary" icon={<Printer size={16} />} onClick={onPrint}>
+        <Button
+          title="Print your results or save them as a PDF"
+          variant="primary"
+          icon={<Printer size={16} />}
+          onClick={onPrint}
+        >
           Print summary
         </Button>
-        <Button variant="secondary" icon={<Copy size={16} />} onClick={onCopy}>
+        <Button
+          title="Copy your results as text to paste elsewhere"
+          variant="secondary"
+          icon={<Copy size={16} />}
+          onClick={onCopy}
+        >
           {copied ? 'Copied' : 'Copy summary'}
         </Button>
       </div>
-      <Button variant="danger" icon={<Trash2 size={16} />} onClick={onReset}>
+      <Button
+        title="Delete your dates and settings from this page and browser (asks first)"
+        variant="danger"
+        icon={<Trash2 size={16} />}
+        onClick={onReset}
+      >
         Reset and clear data
       </Button>
     </div>

@@ -53,7 +53,7 @@ export function InputsContainer({ planner }: InputsContainerProps) {
               <Callout tone={notice.tone} alert>
                 {notice.text}
               </Callout>
-              <Button variant="ghost" onClick={actions.dismissProblem}>
+              <Button title="Hide this message" variant="ghost" onClick={actions.dismissProblem}>
                 Dismiss
               </Button>
             </div>
@@ -66,7 +66,12 @@ export function InputsContainer({ planner }: InputsContainerProps) {
           />
           <BackupContainer planner={planner} />
           {clearHere ? (
-            <Button variant="danger" icon={<Trash2 size={16} />} onClick={actions.requestReset}>
+            <Button
+              title="Delete your dates and settings from this page and browser (asks first)"
+              variant="danger"
+              icon={<Trash2 size={16} />}
+              onClick={actions.requestReset}
+            >
               Reset and clear data
             </Button>
           ) : null}

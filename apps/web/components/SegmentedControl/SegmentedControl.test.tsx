@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { SegmentedControl } from './SegmentedControl';
 
 const options = [
-  { value: 'today', label: 'Today' },
-  { value: 'earliest', label: 'Earliest' },
+  { value: 'today', label: 'Today', hint: 'Count to today' },
+  { value: 'earliest', label: 'Earliest', hint: 'Count to the earliest date' },
 ] as const;
 
 describe('SegmentedControl', () => {

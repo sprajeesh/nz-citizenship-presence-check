@@ -16,6 +16,12 @@ const BASIS_LABEL: Record<Basis, string> = {
   selected: 'Selected date',
 };
 
+const BASIS_HINT: Record<Basis, string> = {
+  earliest: 'Count the periods back from the earliest date you could apply',
+  today: 'Count the periods back from today',
+  selected: 'Count the periods back from the date you selected',
+};
+
 export type AnnualPresenceBreakdownProps = {
   breakdown: Breakdown;
   basis: Basis;
@@ -103,7 +109,11 @@ export function AnnualPresenceBreakdown({
           <SegmentedControl
             label="Count to"
             value={basis}
-            options={available.map((b) => ({ value: b, label: BASIS_LABEL[b] }))}
+            options={available.map((b) => ({
+              value: b,
+              label: BASIS_LABEL[b],
+              hint: BASIS_HINT[b],
+            }))}
             onChange={onBasisChange}
           />
         ) : null}
@@ -137,7 +147,11 @@ export function AnnualPresenceBreakdown({
         <ul aria-label="Trips reducing this result" className="flex flex-wrap gap-2">
           {blamedTrips.map((t) => (
             <li key={t.id}>
-              <Button variant="secondary" onClick={() => onJumpToTrip(t.id)}>
+              <Button
+                title="Show this trip in your travel history"
+                variant="secondary"
+                onClick={() => onJumpToTrip(t.id)}
+              >
                 Go to {t.label}
               </Button>
             </li>

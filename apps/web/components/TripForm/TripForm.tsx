@@ -88,10 +88,18 @@ export function TripForm({
       ) : null}
       {warning ? <Callout>{warning}</Callout> : null}
       <DialogActions>
-        <Button variant="ghost" onClick={onCancel}>
+        <Button title="Close without saving this trip" variant="ghost" onClick={onCancel}>
           Cancel
         </Button>
-        <Button variant="primary" type="submit">
+        <Button
+          title={
+            mode === 'add'
+              ? 'Add this trip to your travel history'
+              : 'Update this trip with these dates'
+          }
+          variant="primary"
+          type="submit"
+        >
           {mode === 'add' ? 'Save trip' : 'Save changes'}
         </Button>
       </DialogActions>

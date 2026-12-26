@@ -66,10 +66,14 @@ export function PlannerContainer({ today, about }: PlannerContainerProps) {
                   title="The results could not be shown"
                   actions={
                     <>
-                      <Button variant="primary" onClick={retry}>
+                      <Button title="Work out the results again" variant="primary" onClick={retry}>
                         Try again
                       </Button>
-                      <Button variant="danger" onClick={planner.actions.requestReset}>
+                      <Button
+                        title="Delete your dates and settings from this page and browser (asks first)"
+                        variant="danger"
+                        onClick={planner.actions.requestReset}
+                      >
                         Reset and clear data
                       </Button>
                     </>

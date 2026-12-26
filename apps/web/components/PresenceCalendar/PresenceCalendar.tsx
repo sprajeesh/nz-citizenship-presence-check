@@ -74,6 +74,7 @@ function Cell({
   return d.tripId ? (
     <button
       type="button"
+      title={`${d.label}. Select to see this trip.`}
       aria-label={d.label}
       aria-pressed={selected}
       onClick={() => onSelect(selected ? null : d.tripId)}
@@ -144,6 +145,7 @@ export function PresenceCalendar({
       <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <div className="flex gap-1">
           <Button
+            title="Show the same month a year earlier"
             variant="secondary"
             aria-label="Previous year"
             disabled={!canPrev}
@@ -151,6 +153,7 @@ export function PresenceCalendar({
             icon={<ChevronsLeft size={16} />}
           />
           <Button
+            title="Show the month before"
             variant="secondary"
             aria-label="Previous month"
             disabled={!canPrev}
@@ -166,6 +169,7 @@ export function PresenceCalendar({
         </h3>
         <div className="flex gap-1">
           <Button
+            title="Show the month after"
             variant="secondary"
             aria-label="Next month"
             disabled={!canNext}
@@ -173,6 +177,7 @@ export function PresenceCalendar({
             icon={<ChevronRight size={16} />}
           />
           <Button
+            title="Show the same month a year later"
             variant="secondary"
             aria-label="Next year"
             disabled={!canNext}

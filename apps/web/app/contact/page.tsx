@@ -28,7 +28,12 @@ export default function ContactPage() {
             most.
           </p>
           <p className="mt-4">
-            <LinkButton href={GITHUB_NEW_ISSUE_URL} external variant="primary">
+            <LinkButton
+              title="Report a problem on the public GitHub page (opens in a new tab)"
+              href={GITHUB_NEW_ISSUE_URL}
+              external
+              variant="primary"
+            >
               Open an issue on GitHub
             </LinkButton>
           </p>

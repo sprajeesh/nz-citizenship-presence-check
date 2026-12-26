@@ -15,10 +15,15 @@ export default function PageError({ retry }: { error: unknown; retry: () => void
         title="Something went wrong"
         actions={
           <>
-            <Button variant="primary" onClick={() => retry()}>
+            <Button
+              title="Load the planner again with what you entered"
+              variant="primary"
+              onClick={() => retry()}
+            >
               Try again
             </Button>
             <Button
+              title="Delete your dates from this page and browser, then start again"
               variant="danger"
               onClick={() => {
                 clearRemembered();

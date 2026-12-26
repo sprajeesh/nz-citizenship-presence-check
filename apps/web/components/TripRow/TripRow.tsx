@@ -59,14 +59,14 @@ export function TripRow({ trip, lengthDays, error, active, onEdit, onDelete }: T
         icon={<Pencil size={16} />}
         onClick={onEdit}
         aria-label={`Edit trip ${name}`}
-        title="Edit"
+        title="Change the dates of this trip"
       />
       <Button
         variant="danger"
         icon={<Trash2 size={16} />}
         onClick={onDelete}
         aria-label={`Delete trip ${name}`}
-        title="Delete"
+        title="Remove this trip (asks first)"
       />
     </li>
   );

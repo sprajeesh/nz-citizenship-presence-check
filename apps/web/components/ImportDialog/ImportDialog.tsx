@@ -99,10 +99,19 @@ export function ImportDialog({
       ) : null}
       <div className="mt-6">
         <DialogActions>
-          <Button variant="ghost" onClick={onClose}>
+          <Button title="Close without importing anything" variant="ghost" onClick={onClose}>
             Cancel
           </Button>
-          <Button variant="primary" disabled={ready === 0} onClick={onImport}>
+          <Button
+            title={
+              ready === 0
+                ? 'Paste at least one valid trip first'
+                : 'Add the valid rows to your travel history'
+            }
+            variant="primary"
+            disabled={ready === 0}
+            onClick={onImport}
+          >
             {ready === 1 ? 'Import 1 trip' : `Import ${ready} trips`}
           </Button>
         </DialogActions>

@@ -40,7 +40,11 @@ export default function Home() {
               </div>
             ))}
             <p className="mt-4">
-              <LinkButton href="/faq" data-carry-plan>
+              <LinkButton
+                title="Answers about the presence rule, the planner and your privacy"
+                href="/faq"
+                data-carry-plan
+              >
                 Read the FAQ
               </LinkButton>
             </p>

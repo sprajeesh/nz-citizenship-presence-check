@@ -138,19 +138,34 @@ export function RestoreDialog({
         <DialogActions>
           {confirming ? (
             <>
-              <Button autoFocus onClick={onBack}>
+              <Button title="Return to the backup preview" autoFocus onClick={onBack}>
                 Back
               </Button>
-              <Button variant="danger-solid" onClick={onRestore}>
+              <Button
+                title="Overwrite your current plan with this backup"
+                variant="danger-solid"
+                onClick={onRestore}
+              >
                 Replace my plan
               </Button>
             </>
           ) : (
             <>
-              <Button variant="ghost" onClick={onClose}>
+              <Button title="Close and keep your current plan" variant="ghost" onClick={onClose}>
                 Cancel
               </Button>
-              <Button variant="primary" disabled={!ok} onClick={replacing ? onContinue : onRestore}>
+              <Button
+                title={
+                  !ok
+                    ? 'Choose a valid backup file first'
+                    : replacing
+                      ? 'Review before replacing your plan'
+                      : 'Load the plan from this backup'
+                }
+                variant="primary"
+                disabled={!ok}
+                onClick={replacing ? onContinue : onRestore}
+              >
                 {replacing ? 'Continue' : 'Restore backup'}
               </Button>
             </>

@@ -142,6 +142,7 @@ export function TripsContainer({ planner }: { planner: PlannerApi }) {
             : 'This trip will be removed and your results will update.'
         }
         confirmLabel="Delete trip"
+        confirmHint="Remove this trip from your travel history"
         onConfirm={confirmDelete}
         onCancel={() => setDeleteId(null)}
       />

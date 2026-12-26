@@ -34,6 +34,7 @@ export function HeatmapCell({ cell, selected, tabbable, onSelect }: HeatmapCellP
   ]
     .filter(Boolean)
     .join(', ');
+  const label = notes ? `${cell.label}, ${notes}` : cell.label;
   return (
     <button
       type="button"
@@ -41,7 +42,8 @@ export function HeatmapCell({ cell, selected, tabbable, onSelect }: HeatmapCellP
       data-status={cell.status}
       tabIndex={tabbable ? 0 : -1}
       aria-pressed={selected}
-      aria-label={notes ? `${cell.label}, ${notes}` : cell.label}
+      aria-label={label}
+      title={`${label}. Select to see the details.`}
       onClick={() => onSelect(cell.date)}
       className={cn(
         'relative flex aspect-square motion-safe:transition-colors motion-safe:duration-300 min-h-9 flex-col items-center justify-center rounded-cell border text-xs leading-none',

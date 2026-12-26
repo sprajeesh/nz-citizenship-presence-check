@@ -13,7 +13,7 @@ export default function GlobalError({ retry }: { error: unknown; retry: () => vo
           <ErrorPanel
             title="Something went wrong"
             actions={
-              <Button variant="primary" onClick={() => retry()}>
+              <Button title="Start the planner again" variant="primary" onClick={() => retry()}>
                 Try again
               </Button>
             }

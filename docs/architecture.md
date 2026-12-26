@@ -125,7 +125,7 @@ primitives themselves.
 
 | Need                             | Use                                                                                    |
 | -------------------------------- | -------------------------------------------------------------------------------------- |
-| Action                           | `Button`; a link that looks like one: `LinkButton`                                     |
+| Action                           | `Button`; a link that looks like one: `LinkButton`. Both require a `title` tooltip     |
 | Link                             | `TextLink` (`external` for off-site); skip link: `SkipLink`                            |
 | Text, date, area, select, slider | `TextField`, `DateField`, `TextArea`, `Select`, `RangeField` (all on `FormField`)      |
 | Switch, segmented choice         | `Toggle`, `SegmentedControl`                                                           |
