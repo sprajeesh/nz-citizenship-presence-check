@@ -30,7 +30,7 @@ export default function Home() {
             </p>
             {SECTIONS.map((section) => (
               <div key={section.heading}>
-                <h3 className="mt-5 font-semibold">{section.heading}</h3>
+                <h3 className="mt-5 text-subtitle">{section.heading}</h3>
                 {section.items.map((item) => (
                   <div key={item.id} className="mt-3">
                     <h4 className="font-medium">{item.question}</h4>
