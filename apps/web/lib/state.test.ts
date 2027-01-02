@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { compressToEncodedURIComponent } from 'lz-string';
-import { decodeState, emptyState, encodeState, validTrips } from './state';
+import { decodeState, emptyState, encodeState, parseState, validTrips } from './state';
 import { exampleState } from '@/lib/testState';
 
 describe('encode/decode', () => {
@@ -49,5 +49,21 @@ describe('validTrips', () => {
 
   it('starts empty', () => {
     expect(emptyState().trips).toEqual([]);
+  });
+});
+
+describe('parseState: impossible dates', () => {
+  const state = (residenceStart: string, left: string) => ({
+    residenceStart,
+    trips: [{ id: 'a', left, returned: '2022-03-05' }],
+  });
+
+  it.each(['2022-02-30', '2022-13-01', '2023-02-29'])('rejects %s', (bad) => {
+    expect(parseState(state(bad, '2022-03-01'))).toBeNull();
+    expect(parseState(state('2019-04-05', bad))).toBeNull();
+  });
+
+  it('accepts a leap day and dates still being entered', () => {
+    expect(parseState(state('2024-02-29', ''))).not.toBeNull();
   });
 });

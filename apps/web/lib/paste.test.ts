@@ -64,3 +64,12 @@ describe('parseTrips', () => {
     expect(parseTrips('  \n ')).toEqual([]);
   });
 });
+
+describe('parseDate: year typos', () => {
+  it('rejects years outside the supported range', () => {
+    expect(parseDate('01/01/0202')).toBeNull();
+    expect(parseDate('01/01/9999')).toBeNull();
+    expect(parseDate('01/01/1900')).toBe('1900-01-01');
+    expect(parseDate('31/12/2200')).toBe('2200-12-31');
+  });
+});

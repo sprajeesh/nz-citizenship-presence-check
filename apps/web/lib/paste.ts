@@ -1,4 +1,4 @@
-import { toDayNumber } from '@kcp/domain';
+import { MAX_DATE, MIN_DATE, toDayNumber } from '@kcp/domain';
 
 export type ParsedRow = {
   /** 1-based line number in the pasted text. */
@@ -15,7 +15,8 @@ function iso(y: number, m: number, d: number): string | null {
   const s = `${String(y).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
   try {
     toDayNumber(s);
-    return s;
+    // A year outside this range is a typo, not a date to calculate with.
+    return s >= MIN_DATE && s <= MAX_DATE ? s : null;
   } catch {
     return null;
   }

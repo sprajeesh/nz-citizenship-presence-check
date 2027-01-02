@@ -1,4 +1,4 @@
-import { MAX_TRIPS, type Trip } from '@kcp/domain';
+import { MAX_TRIPS, toDayNumber, type Trip } from '@kcp/domain';
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 
 /** A trip row as edited: dates may be empty while the user is typing. */
@@ -39,8 +39,17 @@ export const newTrip = (): TripDraft => ({
 });
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
-const isIsoOrEmpty = (v: unknown): v is string =>
-  typeof v === 'string' && (v === '' || ISO.test(v));
+/** Empty, or a date that exists: `2022-02-30` would make the calculation throw. */
+function isIsoOrEmpty(v: unknown): v is string {
+  if (v === '') return true;
+  if (typeof v !== 'string') return false;
+  try {
+    toDayNumber(v);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 /** Trips that are complete and in order, ready for `@kcp/domain`. */
 export function validTrips(trips: TripDraft[]): Trip[] {
